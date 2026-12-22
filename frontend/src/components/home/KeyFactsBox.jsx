@@ -13,8 +13,8 @@ export function KeyFactsBox() {
     {
       icon: BookOpen,
       label: "Medium of Instruction",
-      value: "100% English Medium",
-      subtext: "Dedicated International Faculty for Indian Students"
+      value: "English, Turkish & Uzbek",
+      subtext: "Per iuts.org.uz/eng — obtain written English-cohort confirmation"
     },
     {
       icon: DollarSign,
@@ -36,9 +36,9 @@ export function KeyFactsBox() {
     },
     {
       icon: ShieldCheck,
-      label: "Regulatory Recognition",
-      value: "NMC, WHO, WDOMS, FAIMER",
-      subtext: "Eligible for NExT (India), USMLE (USA), and PLAB (UK)"
+      label: "Regulatory Checks",
+      value: "NEET & FMGL 2021",
+      subtext: "Verify WDOMS/FAIMER listing & NMC 1 April 2026 alert criteria"
     }
   ];
 

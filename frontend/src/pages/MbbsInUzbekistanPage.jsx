@@ -89,7 +89,7 @@ export function MbbsInUzbekistanPage({ onOpenLeadModal }) {
           </h1>
 
           <p className="text-sm sm:text-lg text-slate-200 max-w-3xl mx-auto leading-relaxed">
-            A comprehensive, verified guide on medical universities, 100% English-medium instruction, NMC FMGL 2021 compliance, real 6-year fees in INR & USD, and clinical hospital exposure.
+            A comprehensive 2027 guide on medical universities in Uzbekistan (including Non-Governmental IUTS Tashkent and state universities), real 6-year fees in INR & USD, and NMC FMGL 2021 checks.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-3.5 pt-2">
@@ -136,8 +136,8 @@ export function MbbsInUzbekistanPage({ onOpenLeadModal }) {
 
           <div className="bg-white p-5 rounded-2xl border border-[#D9E2EC] shadow-2xs space-y-1">
             <span className="text-[11px] text-[#475569] font-semibold uppercase">Medium of Instruction</span>
-            <p className="text-lg sm:text-xl font-extrabold text-[#063280]">100% English Medium</p>
-            <p className="text-xs text-[#1558A9]">Dedicated International Faculty</p>
+            <p className="text-lg sm:text-xl font-extrabold text-[#0B2C5A]">English / Multilingual</p>
+            <p className="text-xs text-[#1558A9]">Verify cohort language in writing</p>
           </div>
 
           <div className="bg-white p-5 rounded-2xl border border-[#D9E2EC] shadow-2xs space-y-1">
@@ -180,7 +180,7 @@ export function MbbsInUzbekistanPage({ onOpenLeadModal }) {
           </p>
           <ul className="list-disc pl-5 space-y-2 text-xs sm:text-sm text-[#0F172A]">
             <li><strong>Duration:</strong> 54 months of theoretical & clinical coursework + 12 months in-house clinical internship (Total 6 Years).</li>
-            <li><strong>Medium:</strong> 100% English language throughout all 6 years.</li>
+            <li><strong>Medium:</strong> English-medium instruction for international cohorts (verify in writing before enrollment; IUTS lists English, Turkish &amp; Uzbek on iuts.org.uz/eng).</li>
             <li><strong>Internship Location:</strong> Mandatory 1-year internship in the same institution / teaching hospital in Uzbekistan.</li>
             <li><strong>Host Country Registration:</strong> Graduates receive registration/license to practice as physicians in Uzbekistan.</li>
           </ul>

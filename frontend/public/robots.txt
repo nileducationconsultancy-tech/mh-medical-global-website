@@ -6,20 +6,29 @@ Allow: /
 Disallow: /admin
 Disallow: /api/
 
-# Explicit AI Search Engine & Retrieval Bots
+# Explicit Search Engine & AI Retrieval Bots
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
 User-agent: GPTBot
 Allow: /
 
 User-agent: ClaudeBot
 Allow: /
 
-User-agent: PerplexityBot
-Allow: /
-
 User-agent: Google-Extended
-Allow: /
-
-User-agent: OAI-SearchBot
 Allow: /
 
 Sitemap: https://www.mhglobalmedical.in/sitemap.xml

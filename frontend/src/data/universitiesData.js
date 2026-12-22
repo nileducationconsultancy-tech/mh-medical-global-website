@@ -67,20 +67,20 @@ export const universitiesData = [
       "iuts-tashkent",
       "iuts"
     ],
-    clinicalBeds: 1800,
-    sourceUrl: "https://iuts.org.uz",
-    last_verified: "2026-11-11",
-    lastVerifiedFormatted: "November 2026",
-    verificationMethod: "Verified via Presidential Decree PQ-24 (Jan 24, 2025) and direct institutional tie-up with MH Global Medical",
+    clinicalBeds: null,
+    sourceUrl: "https://iuts.org.uz/eng",
+    last_verified: "2026-12-22",
+    lastVerifiedFormatted: "December 2026",
+    verificationMethod: "Verified against Presidential Decree PQ-24 (Jan 24, 2025) and official site https://iuts.org.uz/eng",
     comparisonSlugs: ["tashkent-medical-academy", "central-asian-university", "samarkand-state-medical-university"],
     name: "International University of Turkic States (IUTS)",
     officialName: "Turkiy davlatlar xalqaro universiteti (IUTS)",
-    type: "International / State Partnership",
+    type: "Non-Governmental",
     establishedYear: 2025,
     city: "Tashkent",
     region: "Tashkent City (Uchtepa District)",
-    rating: 4.8,
-    ranking: "Bilateral Flagship University (Uzbekistan - Türkiye)",
+    rating: null,
+    ranking: "Non-Governmental International University (Uzbekistan – Türkiye)",
     featured: true,
     coverImage: "https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3?auto=format&fit=crop&w=1200&q=80",
     campusImage: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80",
@@ -107,39 +107,39 @@ export const universitiesData = [
 
     // 3. Affiliation and Recognition
     affiliationRecognition: {
-      universityType: "International Higher Education Institution (State-Partnered)",
-      parentInstitution: "Ministry of Higher Education, Science and Innovations of Uzbekistan",
-      ministryAffiliation: "Council of Higher Education of Türkiye (YÖK) Strategic Partnership",
-      accreditation: "State Licensing & Accreditation, Republic of Uzbekistan (Decree PQ-24)",
-      internationalListings: "International Bilateral Charter (Uzbekistan - Türkiye); Academic Collaboration with Hacettepe University",
-      nmcCompliance: "Structured 6-Year Coursework & Internship adhering to statutory requirements. Indian students must clear NEET-UG and comply with NMC FMGL 2021 regulations and NExT screening guidelines.",
-      officialWebsite: "https://iuts.org.uz"
+      universityType: "Non-Governmental International Higher Education Institution",
+      parentInstitution: "Ministry of Higher Education, Science and Innovations of Uzbekistan (Licensed)",
+      ministryAffiliation: "Council of Higher Education of Türkiye (YÖK) Academic Cooperation",
+      accreditation: "State Licensing in Republic of Uzbekistan (Decree PQ-24); WDOMS/FAIMER/ECFMG status requires independent verification before enrollment",
+      internationalListings: "Academic Collaboration with Hacettepe University (Türkiye); check WDOMS directory directly for program listing",
+      nmcCompliance: "Students must qualify NEET-UG and independently verify all NMC FMGL 2021 rules (54-month coursework + 12-month internship at the same institution, English medium, and local licensure). MH Global Medical does not guarantee FMGE/NExT outcomes.",
+      officialWebsite: "https://iuts.org.uz/eng"
     },
 
     // 4. Quick Highlights
     quickHighlights: [
-      { label: "University Type", value: "International State-Partnered University" },
+      { label: "University Type", value: "Non-Governmental International University" },
       { label: "Location", value: "Tashkent, Uzbekistan (Uchtepa District)" },
       { label: "Founded Under", value: "Presidential Decree PQ-24 (January 2025)" },
       { label: "Academic Partner", value: "Hacettepe University (Türkiye) & Turkish YÖK" },
       { label: "Medical Program", value: "General Medicine (Davolash Ishi / MD Physician)" },
-      { label: "Program Duration", value: "6 Years (5 Years Academic + 1 Year Rotating Internship)" },
-      { label: "Medium of Instruction", value: "100% English Medium for International Students" },
+      { label: "Program Duration", value: "6 Years (5 Years Academic + 1 Year Internship)" },
+      { label: "Medium of Instruction", value: "English, Turkish & Uzbek (per iuts.org.uz/eng)" },
       { label: "Direct Partnership", value: "MH Global Medical (Official Admission Assistance)" },
-      { label: "Estimated Annual Tuition", value: "~$3,500 – $4,200 USD (Pending University Decree)" },
+      { label: "Estimated Annual Tuition", value: "$3,800 USD/Year (Indicative — confirm via official invoice)" },
       { label: "Hostel & Indian Mess", value: "Available on/near campus" },
-      { label: "Admission Intake", value: "Autumn 2026–2027 (Admissions Open)" },
+      { label: "Admission Intake", value: "2027 Intake (Applications Open)" },
       { label: "NEET Requirement", value: "Mandatory Qualified Score for Indian Students" }
     ],
 
     // 5. Advantages
     advantages: [
-      "Direct University Partnership: MH Global Medical coordinates directly with IUTS, providing verified application handling with zero middlemen.",
-      "International Academic Benchmarking: Academic collaboration with Türkiye's premier medical faculties, including Hacettepe University.",
-      "Prime Capital City Setting: Located in Tashkent with modern urban amenities, multi-specialty hospitals, and 3-hour direct flights from New Delhi.",
-      "English-Medium Curriculum: Lectures, textbooks, and examinations conducted in English with medical Uzbek training for patient clinics.",
-      "Modern Facilities: Newly equipped digital lecture theatres, modern anatomy and diagnostic laboratories, and student study spaces.",
-      "Transparent Admissions & Pastoral Care: Comprehensive on-ground assistance by MH Global Medical in Tashkent for hostel, visa, and student welfare."
+      "Direct University Partnership: MH Global Medical coordinates directly with IUTS for transparent application handling.",
+      "International Academic Benchmarking: Academic collaboration with Türkiye's Hacettepe University under YÖK coordination.",
+      "Prime Capital City Setting: Located in Tashkent with modern urban amenities and ~3.5-hour direct flights from New Delhi.",
+      "Multilingual Academic Environment: Official site lists English, Turkish, and Uzbek; confirm written English-medium cohort commitment before fee payment.",
+      "Modern Facilities: Newly equipped lecture theatres, anatomy and diagnostic laboratories, and student study spaces.",
+      "On-Ground Pastoral Care: Assistance by MH Global Medical in Tashkent for hostel, visa registration, and student welfare."
     ],
 
     // 6. MBBS Fee Structure
@@ -150,11 +150,11 @@ export const universitiesData = [
       annualMedicalInsuranceUSD: 180,
       annualVisaRenewalUSD: 150,
       firstYearOneTimeChargesUSD: 1100,
-      estimatedTotal6YearsUSD: 35000,
-      estimatedTotal6YearsINR: 2957500,
-      academicYear: "2026-2027",
+      estimatedTotal6YearsUSD: 36680,
+      estimatedTotal6YearsINR: 3099460,
+      academicYear: "2027",
       currency: "USD ($) / INR (₹)",
-      feeNote: "Contact MH Global Medical for the latest official fee structure. Tuition fees are payable directly to the official university bank account."
+      feeNote: "Indicative 2027 estimate ($36,680 USD / ~₹30.99 Lakhs total 6-year package including tuition, hostel, mess, insurance, visa renewal & 1st-year charges). Confirm exact 2027 rectorate fee schedule via official university invoice before payment."
     },
 
     // 7. MBBS Syllabus

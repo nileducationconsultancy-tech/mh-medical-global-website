@@ -94,28 +94,24 @@ export function WhatsAppFloat({ onOpenLeadModal }) {
         </div>
       )}
 
-      {/* Pill Styled WhatsApp Floating Trigger matching Reference */}
+      {/* Compact Icon on Mobile, Pill on Desktop — never covers text or cards */}
       <a
         href={whatsappUrl}
         target={isWaPlaceholder ? "_self" : "_blank"}
         rel="noopener noreferrer"
         onClick={handleWhatsAppClick}
         aria-label="Chat with Our Expert on WhatsApp"
-        className="group flex items-center gap-2.5 bg-white pl-2 pr-4 sm:pr-5 py-2 rounded-full shadow-xl hover:shadow-2xl border border-slate-200/90 hover:border-emerald-300 transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
+        className="group flex items-center gap-2.5 bg-white p-1.5 sm:pl-2 sm:pr-4 sm:py-2 rounded-full shadow-lg hover:shadow-xl border border-slate-200/90 hover:border-emerald-300 transition-all duration-200 cursor-pointer"
       >
-        <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-md group-hover:rotate-6 transition-transform shrink-0">
-          <MessageCircle className="w-5 h-5 sm:w-6 sm:h-6 fill-white text-white" />
-          <span className="absolute -top-0.5 -right-0.5 flex h-3 w-3">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-400 border-2 border-white"></span>
-          </span>
+        <div className="relative w-10 h-10 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-sm shrink-0">
+          <MessageCircle className="w-5 h-5 fill-white text-white" />
         </div>
-        <div className="text-left leading-tight">
-          <p className="text-xs sm:text-[13px] font-black text-[#082B57] tracking-tight group-hover:text-[#0752B8] transition-colors">
-            Chat with Our Expert
+        <div className="hidden sm:block text-left leading-tight">
+          <p className="text-xs font-black text-[#0B2C5A] tracking-tight group-hover:text-[#1558A9] transition-colors">
+            WhatsApp Expert
           </p>
-          <p className="text-[10px] sm:text-[11px] font-bold text-emerald-600">
-            Get Instant Guidance
+          <p className="text-[10px] font-bold text-emerald-600">
+            Instant Guidance
           </p>
         </div>
       </a>

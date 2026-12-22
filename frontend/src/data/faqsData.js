@@ -9,15 +9,15 @@ export const faqsData = [
     questions: [
       {
         q: "Is Uzbekistan good for MBBS for Indian students?",
-        a: "Yes. Uzbekistan has emerged as a premier medical study destination due to its 100% English-medium curriculum, strict alignment with NMC FMGL 2021 regulations (54 months coursework + 12 months in-house internship), government university tuition starting from ₹15.2 Lakhs ($18,000 USD) for 6 years, safe secular living conditions, and direct 3.5-hour flights from New Delhi to Tashkent."
+        a: "Uzbekistan is a popular medical study destination for Indian students due to its structured 6-year MD Physician programs, affordable tuition compared to Indian private medical colleges, and direct ~3.5-hour flights from New Delhi to Tashkent. However, students must independently verify NMC FMGL 2021 compliance (including English medium instruction, duration, and local licensure) for their chosen university before applying."
       },
       {
         q: "What is the duration of the MBBS program in Uzbekistan?",
-        a: "The standard medical program (MD Physician, recognized as equivalent to MBBS in India) is 6 years in total. This strictly comprises 54 months (4.5 years) of continuous theoretical and bedside clinical training followed by 12 full months (1 year) of mandatory clinical internship in affiliated state teaching hospitals, fully conforming to NMC Foreign Medical Graduate Licentiate (FMGL) Regulations 2021."
+        a: "The standard medical program (MD Physician, equivalent to MBBS) is 6 years in total: 54 months (4.5 years) of theoretical and clinical coursework followed by 12 months (1 year) of mandatory clinical internship at the same institution, aligning with NMC FMGL Regulations 2021."
       },
       {
-        q: "Is the medium of instruction really 100% English?",
-        a: "Yes. Recognized medical universities in Uzbekistan have dedicated International Medical Faculties where lectures, laboratory practicals, case presentations, and semester examinations are conducted 100% in English. Basic conversational Uzbek/Russian is taught as a medical terminology subject during the first two years to help students comfortably interact with local patients during clinical postings."
+        q: "What is the medium of instruction at IUTS and other Uzbekistan universities?",
+        a: "At International University of Turkic States (IUTS), the official website (iuts.org.uz/eng) lists English, Turkish, and Uzbek. Students should obtain written confirmation of the English-medium cohort and examination language before paying fees. Other universities vary by faculty, and conversational Uzbek/Russian is typically taught for patient interaction during clinical postings."
       },
       {
         q: "How long is the flight from India to Uzbekistan?",

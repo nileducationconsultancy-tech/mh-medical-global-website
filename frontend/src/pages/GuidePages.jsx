@@ -206,6 +206,17 @@ export function VisaGuidePage({ onOpenLeadModal }) {
               <p className="text-slate-600 text-xs mt-0.5">Within 3 business days of landing in Uzbekistan, the university registers the student's address with local migration authorities (OVIR) valid for 1 academic year.</p>
             </div>
           </div>
+          <div className="p-5 rounded-2xl bg-rose-50 border border-rose-200 space-y-2 mt-4">
+            <h3 className="text-base font-extrabold text-[#D50032]">NMC Public Alert (1 April 2026) — Uzbekistan Caution</h3>
+            <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              Based on feedback from the Embassy of India in Tashkent, the NMC issued an alert on 1 April 2026 warning Indian students against over-admissions beyond sanctioned capacity, non-English teaching, inadequate clinical training, and unauthorized franchise/offshore setups. Always verify WDOMS listing and FMGL 2021 compliance directly before enrollment.
+            </p>
+            <div className="flex flex-wrap gap-3 pt-1 text-xs font-bold">
+              <Link to="/universities/international-university-of-turkic-states-uzbekistan" className="text-[#0B2C5A] underline">IUTS Tashkent Guide →</Link>
+              <Link to="/mbbs-in-uzbekistan" className="text-[#0B2C5A] underline">MBBS in Uzbekistan 2027 →</Link>
+              <Link to="/government-vs-private-medical-universities-uzbekistan" className="text-[#0B2C5A] underline">Country &amp; University Comparison →</Link>
+            </div>
+          </div>
         </div>
 
         <DisclaimerBanner />
@@ -258,8 +269,8 @@ export function NmcGuidelinesPage({ onOpenLeadModal }) {
             </div>
 
             <div className="p-4 rounded-xl bg-blue-50/50 border border-blue-200 space-y-1">
-              <span className="font-extrabold text-[#082B57]">3. 100% English Medium</span>
-              <p className="text-slate-600 text-xs">The entire instruction, laboratory experiments, and examinations must be in English.</p>
+              <span className="font-extrabold text-[#0B2C5A]">3. English Medium Instruction</span>
+              <p className="text-slate-600 text-xs">The entire instruction, laboratory experiments, and examinations must be in English. Always get written confirmation from the university before paying fees.</p>
             </div>
 
             <div className="p-4 rounded-xl bg-blue-50/50 border border-blue-200 space-y-1">
@@ -270,6 +281,17 @@ export function NmcGuidelinesPage({ onOpenLeadModal }) {
             <div className="p-4 rounded-xl bg-blue-50/50 border border-blue-200 space-y-1">
               <span className="font-extrabold text-[#082B57]">5. Mandatory NEET-UG Qualification</span>
               <p className="text-slate-600 text-xs">NEET-UG qualification is legally mandatory before departing India.</p>
+            </div>
+          </div>
+          <div className="p-5 rounded-2xl bg-rose-50 border border-rose-200 space-y-2 mt-4">
+            <h3 className="text-base font-extrabold text-[#D50032]">NMC Public Alert (1 April 2026) — Uzbekistan Caution</h3>
+            <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              Based on feedback from the Embassy of India in Tashkent, the NMC issued an alert on 1 April 2026 warning Indian students against over-admissions beyond sanctioned capacity, non-English teaching, inadequate clinical training, and unauthorized franchise/offshore setups. Always verify WDOMS listing and FMGL 2021 compliance directly before enrollment.
+            </p>
+            <div className="flex flex-wrap gap-3 pt-1 text-xs font-bold">
+              <Link to="/universities/international-university-of-turkic-states-uzbekistan" className="text-[#0B2C5A] underline">IUTS Tashkent Guide →</Link>
+              <Link to="/mbbs-in-uzbekistan" className="text-[#0B2C5A] underline">MBBS in Uzbekistan 2027 →</Link>
+              <Link to="/government-vs-private-medical-universities-uzbekistan" className="text-[#0B2C5A] underline">Country &amp; University Comparison →</Link>
             </div>
           </div>
         </div>
@@ -338,23 +360,78 @@ export function GovtVsPrivatePage({ onOpenLeadModal }) {
                   <td className="p-3.5 text-slate-600">Ultra-modern digital architecture & USMLE simulation labs</td>
                 </tr>
                 <tr>
-                  <td className="p-3.5 font-bold text-[#082B57]">NMC & WHO Status</td>
-                  <td className="p-3.5 text-emerald-700 font-semibold">100% WHO-WDOMS & NMC FMGL Compliant</td>
-                  <td className="p-3.5 text-emerald-700 font-semibold">100% WHO-WDOMS & NMC FMGL Compliant</td>
+                  <td className="p-3.5 font-bold text-[#0B2C5A]">FMGL 2021 &amp; WDOMS Check</td>
+                  <td className="p-3.5 text-slate-700 font-semibold">Verify WDOMS listing &amp; English-cohort confirmation individually</td>
+                  <td className="p-3.5 text-slate-700 font-semibold">Non-governmental (e.g., IUTS, CAU, EMU): confirm WDOMS &amp; cohort language in writing</td>
                 </tr>
               </tbody>
             </table>
           </div>
         </div>
 
+        {/* Uzbekistan vs Russia, Kazakhstan, Kyrgyzstan */}
+        <div className="bg-white p-8 rounded-3xl border border-slate-200 shadow-xs space-y-5">
+          <h2 className="text-xl font-black text-[#0B2C5A]">Uzbekistan vs Russia, Kazakhstan &amp; Kyrgyzstan (2027 Comparison)</h2>
+          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Indian students comparing MBBS abroad in 2027 typically weigh Uzbekistan against Russia, Kazakhstan, and Kyrgyzstan on course duration, travel time from New Delhi, climate, and NMC FMGL 2021 structure.
+          </p>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs border-collapse min-w-[600px]">
+              <thead>
+                <tr className="bg-[#0B2C5A] text-white font-bold">
+                  <th className="p-3">Parameter</th>
+                  <th className="p-3">Uzbekistan</th>
+                  <th className="p-3">Russia</th>
+                  <th className="p-3">Kazakhstan</th>
+                  <th className="p-3">Kyrgyzstan</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200 text-slate-700">
+                <tr>
+                  <td className="p-3 font-bold text-[#0B2C5A]">Standard Duration</td>
+                  <td className="p-3">6 Years (5+1)</td>
+                  <td className="p-3">6 Years (incl. internship)</td>
+                  <td className="p-3">5–6 Years (check 54+12 mo. rule)</td>
+                  <td className="p-3">5–6 Years (check 54+12 mo. rule)</td>
+                </tr>
+                <tr>
+                  <td className="p-3 font-bold text-[#0B2C5A]">Direct Flight (DEL)</td>
+                  <td className="p-3">~3.5 hrs (DEL–TAS)</td>
+                  <td className="p-3">~6.5–7 hrs (to Moscow)</td>
+                  <td className="p-3">~3.5–4 hrs (Almaty/Astana)</td>
+                  <td className="p-3">~3 hrs (Bishkek)</td>
+                </tr>
+                <tr>
+                  <td className="p-3 font-bold text-[#0B2C5A]">Language Verification</td>
+                  <td className="p-3">Verify English cohort in writing</td>
+                  <td className="p-3">Many bilingual/Russian tracks</td>
+                  <td className="p-3">Verify English cohort in writing</td>
+                  <td className="p-3">Verify English cohort in writing</td>
+                </tr>
+                <tr>
+                  <td className="p-3 font-bold text-[#0B2C5A]">NMC Caution</td>
+                  <td className="p-3" colSpan={4}>No country is blanket-approved; verify WDOMS, FMGL 2021 rules, and NMC 1 April 2026 alert criteria for the specific university.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div className="flex flex-wrap gap-3 pt-2 text-xs font-bold">
+            <Link to="/universities/international-university-of-turkic-states-uzbekistan" className="text-[#D50032] underline">IUTS Tashkent Guide →</Link>
+            <Link to="/mbbs-in-uzbekistan" className="text-[#0B2C5A] underline">MBBS in Uzbekistan 2027 →</Link>
+            <Link to="/nmc-guidelines-for-mbbs-abroad" className="text-[#0B2C5A] underline">NMC / FMGL Checklist →</Link>
+            <Link to="/uzbekistan-mbbs-fees" className="text-[#0B2C5A] underline">Uzbekistan MBBS Fees →</Link>
+            <Link to="/uzbekistan-mbbs-eligibility" className="text-[#0B2C5A] underline">NEET &amp; Eligibility →</Link>
+          </div>
+        </div>
+
         <div className="bg-blue-50/60 p-6 rounded-3xl border border-blue-200 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="text-xs text-slate-600">
-            <p className="font-bold text-[#082B57]">Need personalized counselling on which fits your budget?</p>
+            <p className="font-bold text-[#0B2C5A]">Need personalized counselling on which fits your budget?</p>
             <p>Our advisors help you choose based on your NEET score, financial plan, and career aspirations.</p>
           </div>
           <button
             onClick={() => onOpenLeadModal("Govt vs Private University Guidance")}
-            className="px-5 py-2.5 bg-[#D90436] hover:bg-[#B8032D] text-white font-bold rounded-xl text-xs transition-colors shrink-0 cursor-pointer shadow-xs active:scale-98"
+            className="px-5 py-2.5 bg-[#D50032] hover:bg-[#B00029] text-white font-bold rounded-xl text-xs transition-colors shrink-0 cursor-pointer shadow-xs active:scale-98"
           >
             Get Free Guidance
           </button>

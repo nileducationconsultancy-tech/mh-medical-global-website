@@ -15,13 +15,13 @@ export function Footer({ onOpenLeadModal }) {
   const isPhonePlaceholder = !siteConfig.phone || siteConfig.phone.startsWith("TODO_REPLACE");
   const isIndiaOfficePlaceholder = !siteConfig.indiaOffice.streetAddress || siteConfig.indiaOffice.streetAddress.startsWith("TODO_REPLACE");
   return (
-    <footer className="bg-[#041B44] text-slate-300 font-sans pt-16 pb-12 border-t border-[#0B2D64]">
+    <footer className="bg-[#0B2C5A] text-slate-300 font-sans pt-16 pb-24 sm:pb-12 border-t border-[#153E75]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top CTA Banner inside footer */}
-        <div className="bg-linear-to-r from-[#063280] via-[#0E438D] to-[#1558A9] rounded-3xl p-8 sm:p-10 mb-14 text-white shadow-xl relative overflow-hidden border border-[#9ABAD9]/20">
+        <div className="bg-linear-to-r from-[#071E3E] via-[#0B2C5A] to-[#154586] rounded-3xl p-8 sm:p-10 mb-14 text-white shadow-xl relative overflow-hidden border border-[#C59B27]/30">
           <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-6">
             <div className="space-y-2 text-center lg:text-left">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#9B193A] text-white text-xs font-bold uppercase tracking-wider">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#D50032] text-white text-xs font-bold uppercase tracking-wider">
                 <Sparkles className="w-3.5 h-3.5" />
                 NMC FMGL 2021 Eligibility Guidance
               </span>
@@ -36,13 +36,13 @@ export function Footer({ onOpenLeadModal }) {
             <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
               <Link
                 to="/mbbs-fee-calculator"
-                className="px-5 py-3 rounded-xl bg-white text-[#063280] hover:bg-slate-100 font-bold text-xs sm:text-sm transition-all shadow-md"
+                className="px-5 py-3 rounded-xl bg-white text-[#0B2C5A] hover:bg-slate-100 font-bold text-xs sm:text-sm transition-all shadow-md"
               >
                 Calculate 6-Yr Budget
               </Link>
               <button
                 onClick={() => onOpenLeadModal("Footer Banner Counselling")}
-                className="px-5 py-3 rounded-xl bg-[#9B193A] hover:bg-[#7E142F] text-white font-bold text-xs sm:text-sm transition-all shadow-md cursor-pointer"
+                className="px-5 py-3 rounded-xl bg-[#D50032] hover:bg-[#B00029] text-white font-bold text-xs sm:text-sm transition-all shadow-md cursor-pointer"
               >
                 Talk to Senior Counsellor
               </button>

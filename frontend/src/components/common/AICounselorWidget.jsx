@@ -21,20 +21,24 @@ const defaultAiKnowledge = [
     reply: "MBBS in Uzbekistan costs between $3,200 and $3,900 USD per year for tuition (~₹2.7L to ₹3.3L/yr) in top government universities. The complete 6-year package (including tuition, hostel, and Indian mess) is approximately ₹18 Lakhs to ₹26 Lakhs INR."
   },
   {
+    keywords: ["iuts", "turkic", "hacettepe"],
+    reply: "International University of Turkic States (IUTS) in Tashkent is a non-governmental international university established in Jan 2025 under Decree PQ-24 in partnership with Türkiye's YÖK and Hacettepe University. Its official site (iuts.org.uz/eng) lists English, Turkish, and Uzbek instruction."
+  },
+  {
     keywords: ["tashkent", "tma"],
-    reply: "Tashkent Medical Academy (TMA) is Uzbekistan's Rank #1 government medical academy (est. 1919). It has over 3,500+ hospital beds across republican specialized centers, 100% English medium faculty, and tuition is ~$3,900 USD/year."
+    reply: "Tashkent Medical Academy (TMA) is a leading government medical university in Tashkent (est. 1919). Tuition is ~$3,900 USD/year. Always verify current FMGL 2021 compliance and batch capacity before applying."
   },
   {
     keywords: ["samarkand", "ssmu"],
-    reply: "Samarkand State Medical University (est. 1930) is one of the oldest in Central Asia with over 1,500+ Indian students, a newly renovated digital campus, 2,800+ beds, and tuition of ~$3,600 USD/year."
+    reply: "Samarkand State Medical University (est. 1930) is one of the oldest medical universities in Central Asia, with tuition around ~$3,600 USD/year."
   },
   {
     keywords: ["bukhara", "bsmi"],
-    reply: "Bukhara State Medical Institute (named after Avicenna) features a brand-new 11-hectare 2023 campus with an on-site 400-bed hospital and hostel complex. Tuition is ~$3,400 USD/year."
+    reply: "Bukhara State Medical Institute (named after Avicenna) has a modern campus and hospital complex in Bukhara. Tuition is ~$3,400 USD/year."
   },
   {
     keywords: ["nmc", "fmgl", "next", "fmge", "rule", "valid"],
-    reply: "Uzbekistan medical programs are 100% compliant with NMC FMGL 2021 regulations: 54 months of academic coursework + 12 months of mandatory clinical internship in the same university teaching hospital, taught entirely in English."
+    reply: "Under NMC FMGL Regulations 2021 (and reiterated in the NMC alert of 1 April 2026), Indian students must qualify NEET-UG, complete 54 months of study + 12 months of internship at the same foreign institution, study in English, and obtain local licensure. No consultancy can guarantee FMGE/NExT results."
   },
   {
     keywords: ["neet", "score", "cutoff", "qualify", "mark"],
@@ -250,14 +254,11 @@ export function AICounselorWidget({ onOpenLeadModal }) {
         <div className="flex items-center gap-2">
           <button
             onClick={() => setIsOpen(true)}
-            className="group flex items-center gap-2.5 bg-[#0F172A] hover:bg-slate-800 text-white px-4 py-3 rounded-full shadow-xl hover:shadow-slate-900/40 transition-all duration-300 hover:scale-105 active:scale-95 border border-slate-700 cursor-pointer"
+            aria-label="Open AI Medical Counselor"
+            className="group flex items-center gap-2.5 bg-[#0B2C5A] hover:bg-[#154586] text-white p-3 sm:px-4 sm:py-2.5 rounded-full shadow-lg transition-all duration-200 border border-[#C59B27]/40 cursor-pointer"
           >
             <div className="relative">
-              <Bot className="w-5 h-5 text-rose-300 group-hover:rotate-12 transition-transform" />
-              <span className="absolute -top-1 -right-1 flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#9B193A] opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#9B193A]"></span>
-              </span>
+              <Bot className="w-5 h-5 text-[#E5B94C]" />
             </div>
             <div className="text-left hidden sm:block">
               <p className="text-xs font-bold leading-tight">AI Medical Counselor</p>

@@ -40,7 +40,7 @@ export function IutsUniversityPage({ onOpenLeadModal }) {
     neetScore: "",
     pcbPercentage: "",
     currentCity: "",
-    admissionYear: "2026",
+    admissionYear: "2027",
     message: "",
     consent: true
   });
@@ -162,7 +162,7 @@ export function IutsUniversityPage({ onOpenLeadModal }) {
     },
     {
       q: "Is IUTS recognised by NMC?",
-      a: "Under the National Medical Commission (NMC) Foreign Medical Graduate Licentiate (FMGL) Regulations 2021, foreign medical universities must meet statutory criteria: a minimum 54-month academic course, a 12-month clinical internship in the same institution, 100% English-medium instruction, and license eligibility in the host country. While the IUTS curriculum is structured around these standards, Indian students should note that official NMC listing and eligibility verifications are subject to ongoing bilateral updates. Students should verify the latest regulatory notifications with MH Global Medical and the official authorities before enrolment."
+      a: "No foreign university is 'NMC approved' in advance. Under the National Medical Commission (NMC) Foreign Medical Graduate Licentiate (FMGL) Regulations 2021 (and the NMC alert of 1 April 2026), Indian students must qualify NEET-UG, complete 54 months of coursework plus 12 months of internship at the same institution, study in English, and obtain local licensure. Students should also independently verify WDOMS/FAIMER listing for IUTS before enrolling."
     },
     {
       q: "Is NEET required for Indian students applying to IUTS?",
@@ -174,7 +174,7 @@ export function IutsUniversityPage({ onOpenLeadModal }) {
     },
     {
       q: "What is the medium of instruction at IUTS?",
-      a: "The entire undergraduate General Medicine program for international students is conducted in 100% English medium. Lectures, laboratory practicals, textbooks, assessments, and clinical seminars are taught in English by experienced bilingual and foreign professors. Introductory conversational Uzbek/Russian is taught in the first two years to help students communicate effectively with local patients during hospital bedside rotations."
+      a: "According to the official IUTS website (https://iuts.org.uz/eng), the university lists English, Turkish, and Uzbek as languages of instruction. Indian applicants should obtain written confirmation from IUTS that their entire General Medicine coursework and examinations will be delivered in English."
     },
     {
       q: "Does IUTS provide hostel facilities?",
@@ -378,7 +378,7 @@ export function IutsUniversityPage({ onOpenLeadModal }) {
                 </div>
                 <div className="bg-white/95 p-3 rounded-xl border border-slate-200 shadow-2xs">
                   <p className="text-[11px] text-slate-500 uppercase font-bold tracking-wider">Instruction</p>
-                  <p className="text-xs sm:text-sm font-extrabold text-[#082B57]">100% English Medium</p>
+                  <p className="text-xs sm:text-sm font-extrabold text-[#0B2C5A]">English, Turkish &amp; Uzbek</p>
                 </div>
                 <div className="bg-white/95 p-3 rounded-xl border border-slate-200 shadow-2xs">
                   <p className="text-[11px] text-slate-500 uppercase font-bold tracking-wider">Flight Time</p>
@@ -493,7 +493,7 @@ export function IutsUniversityPage({ onOpenLeadModal }) {
                   </div>
                   <div className="flex justify-between py-1.5 border-b border-slate-200">
                     <dt className="text-slate-500 font-medium">Instruction Language</dt>
-                    <dd className="font-bold text-[#082B57] text-right">100% English Medium</dd>
+                    <dd className="font-bold text-[#0B2C5A] text-right">English, Turkish &amp; Uzbek (per iuts.org.uz/eng)</dd>
                   </div>
                   <div className="flex justify-between py-1.5">
                     <dt className="text-slate-500 font-medium">Admission Partner</dt>
@@ -507,7 +507,7 @@ export function IutsUniversityPage({ onOpenLeadModal }) {
                   className="w-full py-3 px-4 bg-[#D90436] hover:bg-[#B8032D] text-white font-bold text-xs rounded-xl transition-all text-center flex items-center justify-center gap-1.5 cursor-pointer shadow-xs active:scale-98"
                 >
                   <Send className="w-3.5 h-3.5" />
-                  <span>Enquire for IUTS 2026 Admissions</span>
+                  <span>Enquire for IUTS 2027 Admissions</span>
                 </button>
               </div>
             </div>
@@ -572,9 +572,9 @@ export function IutsUniversityPage({ onOpenLeadModal }) {
               <div className="w-12 h-12 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                 <GraduationCap className="w-6 h-6" />
               </div>
-              <h3 className="text-base font-bold text-[#082B57] mb-2">100% English-Medium Curriculum</h3>
+              <h3 className="text-base font-bold text-[#0B2C5A] mb-2">Multilingual Campus (English, Turkish &amp; Uzbek)</h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                International student cohorts study with English textbooks, lecture series, laboratory demonstrations, and clinical vivas, with introductory medical Uzbek for bedside patient rapport.
+                The official IUTS site (iuts.org.uz/eng) lists English, Turkish, and Uzbek. We assist Indian students in requesting written confirmation of their English-medium cohort before admission.
               </p>
             </div>
 
@@ -642,8 +642,8 @@ export function IutsUniversityPage({ onOpenLeadModal }) {
 
               <div className="space-y-1">
                 <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Medium of Instruction</p>
-                <p className="text-sm font-extrabold text-[#0752B8]">100% English Medium</p>
-                <p className="text-xs text-slate-500">Taught by experienced bilingual & international faculty</p>
+                <p className="text-sm font-extrabold text-[#0B2C5A]">English, Turkish &amp; Uzbek (per iuts.org.uz/eng)</p>
+                <p className="text-xs text-slate-500">Obtain written English-cohort confirmation before fee payment</p>
               </div>
 
               <div className="space-y-1">
