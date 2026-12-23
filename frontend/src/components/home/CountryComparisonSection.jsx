@@ -15,7 +15,7 @@ export function CountryComparisonSection({ onOpenLeadModal }) {
     {
       country: "Uzbekistan 🇺🇿",
       status: "Recommended (Govt Academies)",
-      statusColor: "bg-[#9B193A] text-white",
+      statusColor: "bg-[#057A55] text-white",
       tuitionBudget: "₹15.2L – ₹19.8L ($18k–$23.4k)",
       totalBudget: "₹24.9L – ₹31.7L (All-Inclusive)",
       duration: "6 Years (54 Mo. + 12 Mo. Internship)",
@@ -29,7 +29,7 @@ export function CountryComparisonSection({ onOpenLeadModal }) {
     {
       country: "Russia 🇷🇺",
       status: "High Budget",
-      statusColor: "bg-[#1558A9] text-white",
+      statusColor: "bg-[#057A55] text-white",
       tuitionBudget: "₹22.0L – ₹38.0L",
       totalBudget: "₹35.0L – ₹52.0L",
       duration: "6 Years",
@@ -43,7 +43,7 @@ export function CountryComparisonSection({ onOpenLeadModal }) {
     {
       country: "Kazakhstan 🇰🇿",
       status: "Moderate Budget",
-      statusColor: "bg-[#063280] text-white",
+      statusColor: "bg-[#046C4E] text-white",
       tuitionBudget: "₹18.0L – ₹25.0L",
       totalBudget: "₹28.0L – ₹38.0L",
       duration: "5 Years / 6 Years (Check 54m)",
@@ -71,7 +71,7 @@ export function CountryComparisonSection({ onOpenLeadModal }) {
     {
       country: "Georgia 🇬🇪",
       status: "European Tier",
-      statusColor: "bg-[#1558A9] text-white",
+      statusColor: "bg-[#057A55] text-white",
       tuitionBudget: "₹28.0L – ₹42.0L",
       totalBudget: "₹42.0L – ₹58.0L",
       duration: "6 Years (360 ECTS)",
@@ -85,13 +85,13 @@ export function CountryComparisonSection({ onOpenLeadModal }) {
   ];
 
   return (
-    <section className="bg-linear-to-b from-[#063280] via-[#092D6C] to-[#041B44] text-white rounded-3xl p-6 sm:p-10 lg:p-12 shadow-2xl relative overflow-hidden border border-[#9ABAD9]/20 font-sans">
-      <div className="absolute top-0 right-0 w-96 h-96 bg-[#9ABAD9]/10 rounded-full blur-3xl pointer-events-none"></div>
+    <section className="bg-linear-to-b from-[#046C4E] via-[#092D6C] to-[#0B131E] text-white rounded-3xl p-6 sm:p-10 lg:p-12 shadow-2xl relative overflow-hidden border border-[#A7F3D0]/20 font-sans">
+      <div className="absolute top-0 right-0 w-96 h-96 bg-[#A7F3D0]/10 rounded-full blur-3xl pointer-events-none"></div>
 
       <div className="relative z-10 space-y-8">
         {/* Section Header with Direct-Answer GEO Paragraph */}
         <div className="text-center max-w-3xl mx-auto space-y-3">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/10 text-[#9ABAD9] text-xs font-bold uppercase tracking-wider border border-[#9ABAD9]/30">
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/10 text-[#A7F3D0] text-xs font-bold uppercase tracking-wider border border-[#A7F3D0]/30">
             <Globe className="w-3.5 h-3.5" />
             <span>Global Medical Education Comparison</span>
           </div>
@@ -108,7 +108,7 @@ export function CountryComparisonSection({ onOpenLeadModal }) {
 
         {/* Mobile Horizontal Scroll Indicator */}
         <div className="block lg:hidden text-center">
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#9ABAD9] bg-white/10 px-3 py-1 rounded-full border border-white/15 animate-pulse">
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#A7F3D0] bg-white/10 px-3 py-1 rounded-full border border-white/15 animate-pulse">
             Scroll horizontally to compare all parameters →
           </span>
         </div>
@@ -138,7 +138,7 @@ export function CountryComparisonSection({ onOpenLeadModal }) {
                     key={row.country}
                     className={`transition-colors ${
                       isUzbekistan
-                        ? "bg-[#0E438D]/80 border-l-4 border-[#9B193A] font-medium"
+                        ? "bg-[#057A55]/80 border-l-4 border-[#057A55] font-medium"
                         : "hover:bg-white/5"
                     }`}
                   >
@@ -153,7 +153,7 @@ export function CountryComparisonSection({ onOpenLeadModal }) {
                     <td className="p-4 font-bold text-white">
                       {row.tuitionBudget}
                     </td>
-                    <td className="p-4 font-extrabold text-[#9ABAD9]">
+                    <td className="p-4 font-extrabold text-[#A7F3D0]">
                       {row.totalBudget}
                     </td>
                     <td className="p-4 flex-nowrap whitespace-nowrap">
@@ -181,7 +181,7 @@ export function CountryComparisonSection({ onOpenLeadModal }) {
         <div className="p-4 rounded-2xl bg-white/10 border border-white/15 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-slate-200">
           <div className="space-y-1">
             <p className="flex items-center gap-1.5 font-bold text-white">
-              <Info className="w-4 h-4 text-[#9ABAD9] shrink-0" />
+              <Info className="w-4 h-4 text-[#A7F3D0] shrink-0" />
               <span>Transparent Data Source Footnote:</span>
             </p>
             <p className="text-[11px] text-slate-300">
@@ -191,7 +191,7 @@ export function CountryComparisonSection({ onOpenLeadModal }) {
 
           <button
             onClick={() => onOpenLeadModal("Country Comparison Free Evaluation")}
-            className="px-5 py-2.5 bg-[#9B193A] hover:bg-[#7E142F] text-white font-extrabold rounded-xl text-xs transition-all shrink-0 cursor-pointer shadow-md hover:shadow-rose-950/25 flex items-center gap-2"
+            className="px-5 py-2.5 bg-[#057A55] hover:bg-[#046C4E] text-white font-extrabold rounded-xl text-xs transition-all shrink-0 cursor-pointer shadow-md hover:shadow-rose-950/25 flex items-center gap-2"
           >
             <span>Request Detailed Comparison PDF</span>
             <ArrowRight className="w-4 h-4" />

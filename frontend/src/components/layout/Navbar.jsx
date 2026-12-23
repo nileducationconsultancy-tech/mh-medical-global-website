@@ -1,77 +1,33 @@
-import React, { useState, useEffect, useRef } from "react";
-import { Link, NavLink, useNavigate, useLocation } from "react-router-dom";
+import React, { useState, useEffect } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import {
-  GraduationCap,
   Calculator,
   CheckCircle2,
   FileCheck2,
-  Building2,
-  BookOpen,
-  PhoneCall,
   Menu,
   X,
   ChevronDown,
-  Globe,
-  Search,
   ArrowRight,
+  Home,
+  GraduationCap,
+  Building2,
+  BookOpen,
+  PhoneCall,
   ShieldCheck,
-  Landmark,
   Phone
 } from "lucide-react";
 import { siteConfig } from "../../config/site";
-import { track } from "../../utils/analytics";
-
-function InstagramIcon({ className = "w-4 h-4" }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-    </svg>
-  );
-}
-
-function FacebookIcon({ className = "w-4 h-4" }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-    </svg>
-  );
-}
-
-function YoutubeIcon({ className = "w-4 h-4" }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z" />
-      <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="white" />
-    </svg>
-  );
-}
 
 export function Navbar({ onOpenLeadModal }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(null);
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
 
-  const navigate = useNavigate();
   const location = useLocation();
-
-  const displayPhone =
-    !siteConfig.phone || siteConfig.phone.startsWith("TODO_REPLACE")
-      ? "+91 93106 48055"
-      : siteConfig.phoneDisplay || siteConfig.phone;
-
-  const phoneLink =
-    !siteConfig.phone || siteConfig.phone.startsWith("TODO_REPLACE")
-      ? "tel:+919310648055"
-      : `tel:${siteConfig.phone}`;
 
   // Close dropdowns on route change
   useEffect(() => {
     setMobileMenuOpen(false);
     setDropdownOpen(null);
-    setSearchOpen(false);
   }, [location?.pathname]);
 
   const handleNavClick = () => {
@@ -79,89 +35,9 @@ export function Navbar({ onOpenLeadModal }) {
     setDropdownOpen(null);
   };
 
-  const searchableLinks = [
-    { title: "International University of Turkic States (IUTS)", url: "/universities/international-university-of-turkic-states-uzbekistan", category: "Universities" },
-    { title: "IUTS Uzbekistan MBBS Admission 2026-2027", url: "/universities/international-university-of-turkic-states-uzbekistan", category: "Admissions" },
-    { title: "Tashkent Medical Academy (Rank #1 Government)", url: "/universities/uzbekistan/tashkent-medical-academy", category: "Universities" },
-    { title: "Samarkand State Medical University", url: "/universities/uzbekistan/samarkand-state-medical-university", category: "Universities" },
-    { title: "Bukhara State Medical Institute", url: "/universities/uzbekistan/bukhara-state-medical-institute", category: "Universities" },
-    { title: "Andijan State Medical Institute", url: "/universities/uzbekistan/andijan-state-medical-institute", category: "Universities" },
-    { title: "Central Asian University (CAU)", url: "/universities/uzbekistan/central-asian-university", category: "Universities" },
-    { title: "6-Year MBBS Fee Calculator (USD & INR)", url: "/mbbs-fee-calculator", category: "Tools" },
-    { title: "NEET Eligibility Evaluation Checker", url: "/mbbs-eligibility", category: "Tools" },
-    { title: "Compare Top Medical Universities", url: "/compare-universities", category: "Tools" },
-    { title: "Admission Document Checklist & Visa Readiness", url: "/document-checklist", category: "Guides" },
-    { title: "About MH Global Education Consultant", url: "/about-us", category: "Company" },
-    { title: "Contact Admissions Desk (New Delhi & Tashkent)", url: "/contact", category: "Company" }
-  ];
-
-  const filteredSearchResults = searchQuery.trim()
-    ? searchableLinks.filter((item) =>
-        item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        item.category.toLowerCase().includes(searchQuery.toLowerCase())
-      )
-    : searchableLinks.slice(0, 5);
-
   return (
     <header className="sticky top-0 z-50 bg-white border-b border-slate-200/90 shadow-2xs font-sans">
-      {/* 1. SLIM NAVY ANNOUNCEMENT BAR */}
-      <div className="bg-[#0B2C5A] text-white text-xs py-2.5 px-4 sm:px-6 lg:px-8 border-b border-[#071E3E]">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
-          {/* Left Claims & Compliance Highlights */}
-          <div className="flex items-center gap-2 sm:gap-3 text-white text-[11px] sm:text-xs overflow-hidden whitespace-nowrap">
-            <div className="inline-flex items-center gap-1.5 font-bold text-white shrink-0">
-              <GraduationCap className="w-3.5 h-3.5 text-[#E5B94C] shrink-0" />
-              <span>2027 Intake Admissions Open</span>
-            </div>
-
-            <span className="text-white/30 hidden md:inline shrink-0">|</span>
-
-            <div className="hidden md:inline-flex items-center gap-1.5 text-slate-200 font-medium shrink-0">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-              <span>FMGL 2021 & NEET Guidance</span>
-            </div>
-
-            <span className="text-white/30 hidden lg:inline shrink-0">|</span>
-
-            <div className="hidden lg:inline-flex items-center gap-1.5 text-slate-200 font-medium shrink-0">
-              <Globe className="w-3.5 h-3.5 text-sky-300 shrink-0" />
-              <span>IUTS Tashkent & Uzbek Medical Universities</span>
-            </div>
-          </div>
-
-          {/* Right Helpline & Crimson Enquire CTA */}
-          <div className="flex items-center gap-3 shrink-0">
-            <a
-              href={phoneLink}
-              className="flex items-center gap-2 text-right group hover:opacity-90 transition-opacity"
-              title="Call Admissions Helpline"
-            >
-              <div className="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center text-white shrink-0 group-hover:bg-white/20 transition-colors">
-                <Phone className="w-3.5 h-3.5 text-white" />
-              </div>
-              <div className="hidden sm:block text-left leading-tight">
-                <span className="text-[10px] text-slate-300 block font-semibold uppercase tracking-wider">
-                  Admissions Helpline
-                </span>
-                <span className="text-xs font-black text-white tracking-wide">
-                  {displayPhone}
-                </span>
-              </div>
-            </a>
-
-            <button
-              type="button"
-              onClick={() => onOpenLeadModal("Top Bar Enquire Now")}
-              className="bg-[#D50032] hover:bg-[#B00029] text-white text-[11px] sm:text-xs font-black px-3.5 sm:px-4 py-1.5 rounded-full shadow-xs transition-all flex items-center gap-1 active:scale-95 cursor-pointer shrink-0"
-            >
-              <span>Enquire Now</span>
-              <ArrowRight className="w-3 h-3" />
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* 2. MAIN NAVIGATION HEADER (Height ~95-105px) */}
+      {/* MAIN NAVIGATION HEADER */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-22 sm:h-24 md:h-26 gap-4">
           {/* Left: Official Brand Logo */}
@@ -178,7 +54,7 @@ export function Navbar({ onOpenLeadModal }) {
           </Link>
 
           {/* Center: Desktop Navigation Links */}
-          <nav className="hidden xl:flex items-center gap-1 2xl:gap-2 text-[13px] font-bold text-[#082B57] whitespace-nowrap">
+          <nav className="hidden xl:flex items-center gap-1 2xl:gap-2 text-[13px] font-bold text-[#046C4E] whitespace-nowrap">
             {/* 1. Home (Pill Style) */}
             <NavLink
               to="/"
@@ -186,8 +62,8 @@ export function Navbar({ onOpenLeadModal }) {
               className={({ isActive }) =>
                 `whitespace-nowrap px-4 py-2 rounded-full transition-all duration-200 font-extrabold ${
                   isActive
-                    ? "bg-[#0752B8] text-white shadow-xs"
-                    : "text-[#082B57] hover:text-[#0752B8] hover:bg-slate-100/80"
+                    ? "bg-[#057A55] text-white shadow-xs"
+                    : "text-[#111827] hover:text-[#057A55] hover:bg-[#ECFDF5]"
                 }`
               }
             >
@@ -198,8 +74,8 @@ export function Navbar({ onOpenLeadModal }) {
             <NavLink
               to="/mbbs-in-uzbekistan"
               className={({ isActive }) =>
-                `whitespace-nowrap px-3 py-2 rounded-lg transition-colors hover:text-[#0752B8] hover:bg-slate-100/70 ${
-                  isActive ? "text-[#0752B8] font-extrabold bg-blue-50/70" : ""
+                `whitespace-nowrap px-3 py-2 rounded-lg transition-colors hover:text-[#057A55] hover:bg-slate-100/70 ${
+                  isActive ? "text-[#057A55] font-extrabold bg-blue-50/70" : ""
                 }`
               }
             >
@@ -210,8 +86,8 @@ export function Navbar({ onOpenLeadModal }) {
             <NavLink
               to="/universities/international-university-of-turkic-states-uzbekistan"
               className={({ isActive }) =>
-                `whitespace-nowrap px-3 py-2 rounded-lg transition-colors hover:text-[#0752B8] hover:bg-slate-100/70 ${
-                  isActive ? "text-[#0752B8] font-extrabold bg-blue-50/70" : ""
+                `whitespace-nowrap px-3 py-2 rounded-lg transition-colors hover:text-[#057A55] hover:bg-slate-100/70 ${
+                  isActive ? "text-[#057A55] font-extrabold bg-blue-50/70" : ""
                 }`
               }
             >
@@ -229,12 +105,12 @@ export function Navbar({ onOpenLeadModal }) {
                   location.pathname === "/mbbs-fee-calculator" ||
                   location.pathname === "/mbbs-eligibility" ||
                   location.pathname === "/document-checklist"
-                    ? "text-[#0752B8] font-extrabold bg-blue-50/70"
-                    : "hover:text-[#0752B8] hover:bg-slate-100/70"
+                    ? "text-[#057A55] font-extrabold bg-blue-50/70"
+                    : "hover:text-[#057A55] hover:bg-slate-100/70"
                 }`}
               >
                 <span>Fees & Eligibility</span>
-                <ChevronDown className="w-3.5 h-3.5 opacity-70 shrink-0 text-[#0752B8]" />
+                <ChevronDown className="w-3.5 h-3.5 opacity-70 shrink-0 text-[#057A55]" />
               </button>
 
               {dropdownOpen === "fees" && (
@@ -244,9 +120,9 @@ export function Navbar({ onOpenLeadModal }) {
                     onClick={() => setDropdownOpen(null)}
                     className="flex items-start gap-2.5 p-2 rounded-xl hover:bg-blue-50 text-slate-800 font-semibold"
                   >
-                    <Calculator className="w-4 h-4 text-[#0752B8] mt-0.5 shrink-0" />
+                    <Calculator className="w-4 h-4 text-[#057A55] mt-0.5 shrink-0" />
                     <div>
-                      <p className="font-extrabold text-[#082B57]">6-Year Fee Calculator</p>
+                      <p className="font-extrabold text-[#046C4E]">6-Year Fee Calculator</p>
                       <p className="text-[11px] text-slate-500 font-normal">Calculate total USD & INR budget</p>
                     </div>
                   </Link>
@@ -258,7 +134,7 @@ export function Navbar({ onOpenLeadModal }) {
                   >
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" />
                     <div>
-                      <p className="font-extrabold text-[#082B57]">NEET Eligibility Checker</p>
+                      <p className="font-extrabold text-[#046C4E]">NEET Eligibility Checker</p>
                       <p className="text-[11px] text-slate-500 font-normal">Instant NMC rule evaluation</p>
                     </div>
                   </Link>
@@ -268,9 +144,9 @@ export function Navbar({ onOpenLeadModal }) {
                     onClick={() => setDropdownOpen(null)}
                     className="flex items-start gap-2.5 p-2 rounded-xl hover:bg-blue-50 text-slate-800 font-semibold"
                   >
-                    <FileCheck2 className="w-4 h-4 text-[#D90436] mt-0.5 shrink-0" />
+                    <FileCheck2 className="w-4 h-4 text-[#057A55] mt-0.5 shrink-0" />
                     <div>
-                      <p className="font-extrabold text-[#082B57]">Document Checklist</p>
+                      <p className="font-extrabold text-[#046C4E]">Document Checklist</p>
                       <p className="text-[11px] text-slate-500 font-normal">Apostille & Visa readiness</p>
                     </div>
                   </Link>
@@ -282,8 +158,8 @@ export function Navbar({ onOpenLeadModal }) {
             <NavLink
               to="/about-us"
               className={({ isActive }) =>
-                `whitespace-nowrap px-3 py-2 rounded-lg transition-colors hover:text-[#0752B8] hover:bg-slate-100/70 ${
-                  isActive ? "text-[#0752B8] font-extrabold bg-blue-50/70" : ""
+                `whitespace-nowrap px-3 py-2 rounded-lg transition-colors hover:text-[#057A55] hover:bg-slate-100/70 ${
+                  isActive ? "text-[#057A55] font-extrabold bg-blue-50/70" : ""
                 }`
               }
             >
@@ -294,8 +170,8 @@ export function Navbar({ onOpenLeadModal }) {
             <NavLink
               to="/blog"
               className={({ isActive }) =>
-                `whitespace-nowrap px-3 py-2 rounded-lg transition-colors hover:text-[#0752B8] hover:bg-slate-100/70 ${
-                  isActive ? "text-[#0752B8] font-extrabold bg-blue-50/70" : ""
+                `whitespace-nowrap px-3 py-2 rounded-lg transition-colors hover:text-[#057A55] hover:bg-slate-100/70 ${
+                  isActive ? "text-[#057A55] font-extrabold bg-blue-50/70" : ""
                 }`
               }
             >
@@ -306,8 +182,8 @@ export function Navbar({ onOpenLeadModal }) {
             <NavLink
               to="/contact"
               className={({ isActive }) =>
-                `whitespace-nowrap px-3 py-2 rounded-lg transition-colors hover:text-[#0752B8] hover:bg-slate-100/70 ${
-                  isActive ? "text-[#0752B8] font-extrabold bg-blue-50/70" : ""
+                `whitespace-nowrap px-3 py-2 rounded-lg transition-colors hover:text-[#057A55] hover:bg-slate-100/70 ${
+                  isActive ? "text-[#057A55] font-extrabold bg-blue-50/70" : ""
                 }`
               }
             >
@@ -315,84 +191,29 @@ export function Navbar({ onOpenLeadModal }) {
             </NavLink>
           </nav>
 
-          {/* Right-Side Actions: Search + Social Media Icons (Instagram, Facebook, YouTube) + Red Free Counselling CTA */}
+          {/* Right-Side Action: Free Counselling CTA */}
           <div className="hidden lg:flex items-center gap-2.5 shrink-0">
-            {/* Search Icon Trigger */}
-            <button
-              type="button"
-              onClick={() => setSearchOpen(true)}
-              className="p-2 rounded-full text-slate-600 hover:text-[#0752B8] hover:bg-slate-100 transition-colors cursor-pointer"
-              title="Search universities and admission guides"
-              aria-label="Search"
-            >
-              <Search className="w-5 h-5" />
-            </button>
-
-            {/* Social Media Links: Instagram, Facebook, YouTube */}
-            <div className="flex items-center gap-1.5 pl-2 border-l border-slate-200">
-              <a
-                href={siteConfig.social.instagram.startsWith("http") ? siteConfig.social.instagram : "https://instagram.com"}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-                title="Follow us on Instagram"
-                className="w-8.5 h-8.5 rounded-full flex items-center justify-center text-slate-600 hover:text-[#E4405F] hover:bg-rose-50 border border-slate-200/90 transition-all cursor-pointer shadow-2xs hover:border-[#E4405F]/40"
-              >
-                <InstagramIcon className="w-4 h-4" />
-              </a>
-              <a
-                href={siteConfig.social.facebook.startsWith("http") ? siteConfig.social.facebook : "https://facebook.com"}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Facebook"
-                title="Follow us on Facebook"
-                className="w-8.5 h-8.5 rounded-full flex items-center justify-center text-slate-600 hover:text-[#1877F2] hover:bg-blue-50 border border-slate-200/90 transition-all cursor-pointer shadow-2xs hover:border-[#1877F2]/40"
-              >
-                <FacebookIcon className="w-4 h-4" />
-              </a>
-              <a
-                href={siteConfig.social.youtube.startsWith("http") ? siteConfig.social.youtube : "https://youtube.com"}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="YouTube"
-                title="Subscribe on YouTube"
-                className="w-8.5 h-8.5 rounded-full flex items-center justify-center text-slate-600 hover:text-[#FF0000] hover:bg-red-50 border border-slate-200/90 transition-all cursor-pointer shadow-2xs hover:border-[#FF0000]/40"
-              >
-                <YoutubeIcon className="w-4 h-4" />
-              </a>
-            </div>
-
-            {/* Primary Red CTA Button */}
             <button
               onClick={() => onOpenLeadModal("Navbar Free Counselling CTA")}
-              className="whitespace-nowrap px-5 py-3 rounded-full bg-[#D90436] hover:bg-[#B8032D] text-white font-black text-xs sm:text-sm tracking-wide transition-all duration-200 shadow-md hover:shadow-red-950/20 active:scale-95 cursor-pointer flex items-center gap-1.5"
+              className="whitespace-nowrap px-5 py-3 rounded-full bg-[#057A55] hover:bg-[#046C4E] text-white font-black text-xs sm:text-sm tracking-wide transition-all duration-200 shadow-md active:scale-95 cursor-pointer flex items-center gap-1.5"
             >
               <span>Free Counselling</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
 
-          {/* Mobile Right Bar (Search + Menu Toggle) */}
+          {/* Mobile Right Bar (Apply + Menu Toggle) */}
           <div className="flex xl:hidden items-center gap-2">
             <button
-              type="button"
-              onClick={() => setSearchOpen(true)}
-              className="p-2 text-slate-700 hover:text-[#0752B8]"
-              aria-label="Search"
-            >
-              <Search className="w-5 h-5" />
-            </button>
-
-            <button
               onClick={() => onOpenLeadModal("Mobile Header Free Counselling")}
-              className="px-3.5 py-1.5 rounded-full bg-[#D90436] hover:bg-[#B8032D] text-white font-extrabold text-xs shadow-xs"
+              className="px-3.5 py-1.5 rounded-full bg-[#057A55] hover:bg-[#046C4E] text-white font-extrabold text-xs shadow-xs"
             >
               Apply
             </button>
 
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-xl text-[#082B57] hover:bg-slate-100 transition-colors focus:outline-hidden"
+              className="p-2 rounded-xl text-[#046C4E] hover:bg-slate-100 transition-colors focus:outline-hidden"
               aria-label="Toggle Navigation Menu"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -403,178 +224,95 @@ export function Navbar({ onOpenLeadModal }) {
 
       {/* 3. MOBILE DRAWER MENU */}
       {mobileMenuOpen && (
-        <div className="xl:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-6 space-y-3 animate-in fade-in slide-in-from-top-2 duration-200 max-h-[85vh] overflow-y-auto">
-          {/* Quick Shortcuts */}
-          <div className="grid grid-cols-2 gap-2 pb-2 border-b border-slate-200">
-            <Link
+        <div className="xl:hidden bg-white border-b border-slate-200 px-4 pt-4 pb-20 space-y-4 animate-in fade-in slide-in-from-top-2 duration-200 max-h-[85vh] overflow-y-auto shadow-lg">
+          {/* Quick Tool Cards */}
+          <div className="grid grid-cols-2 gap-2.5">
+            <NavLink
               to="/mbbs-fee-calculator"
               onClick={handleNavClick}
-              className="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 text-xs font-bold text-[#082B57] border border-slate-200"
+              className={({ isActive }) =>
+                `flex items-center gap-2.5 p-3 rounded-2xl border text-xs font-extrabold transition-all ${
+                  isActive
+                    ? "bg-[#046C4E] text-white border-[#046C4E] shadow-xs"
+                    : "bg-[#ECFDF5] text-[#046C4E] border-[#CFE5DF]"
+                }`
+              }
             >
-              <Calculator className="w-4 h-4 text-[#0752B8]" />
+              <Calculator className="w-4 h-4 shrink-0" />
               <span>Fee Calculator</span>
-            </Link>
-            <Link
+            </NavLink>
+            <NavLink
               to="/mbbs-eligibility"
               onClick={handleNavClick}
-              className="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 text-xs font-bold text-[#082B57] border border-slate-200"
+              className={({ isActive }) =>
+                `flex items-center gap-2.5 p-3 rounded-2xl border text-xs font-extrabold transition-all ${
+                  isActive
+                    ? "bg-[#0B63A8] text-white border-[#0B63A8] shadow-xs"
+                    : "bg-[#EFF6FF] text-[#0B2C5A] border-[#CFE0EE]"
+                }`
+              }
             >
-              <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+              <CheckCircle2 className="w-4 h-4 shrink-0" />
               <span>Eligibility</span>
-            </Link>
+            </NavLink>
           </div>
 
-          <div className="space-y-1 text-sm font-bold text-[#082B57]">
-            <Link
-              to="/"
-              onClick={handleNavClick}
-              className="block px-3 py-2 rounded-lg bg-blue-50 text-[#0752B8]"
-            >
-              Home
-            </Link>
-            <Link
-              to="/mbbs-in-uzbekistan"
-              onClick={handleNavClick}
-              className="block px-3 py-2 rounded-lg hover:bg-slate-50 text-slate-800"
-            >
-              MBBS in Uzbekistan
-            </Link>
-            <Link
-              to="/universities/international-university-of-turkic-states-uzbekistan"
-              onClick={handleNavClick}
-              className="block px-3 py-2 rounded-lg hover:bg-slate-50 text-slate-800"
-            >
-              IUTS Uzbekistan
-            </Link>
-
-            <Link
-              to="/document-checklist"
-              onClick={handleNavClick}
-              className="block px-3 py-2 rounded-lg hover:bg-slate-50 text-slate-800"
-            >
-              Document Checklist & Visa
-            </Link>
-            <Link
-              to="/about-us"
-              onClick={handleNavClick}
-              className="block px-3 py-2 rounded-lg hover:bg-slate-50 text-slate-800"
-            >
-              About Us
-            </Link>
-            <Link
-              to="/blog"
-              onClick={handleNavClick}
-              className="block px-3 py-2 rounded-lg hover:bg-slate-50 text-slate-800"
-            >
-              Blogs & Knowledge Hub
-            </Link>
-            <Link
-              to="/contact"
-              onClick={handleNavClick}
-              className="block px-3 py-2 rounded-lg hover:bg-slate-50 text-slate-800"
-            >
-              Contact Us
-            </Link>
+          {/* Primary Navigation Links */}
+          <div className="rounded-2xl border border-slate-200 bg-slate-50/60 p-2 space-y-1">
+            {[
+              { to: "/", label: "Home", icon: Home, end: true },
+              { to: "/mbbs-in-uzbekistan", label: "MBBS in Uzbekistan", icon: GraduationCap },
+              { to: "/universities/international-university-of-turkic-states-uzbekistan", label: "IUTS Uzbekistan", icon: Building2 },
+              { to: "/document-checklist", label: "Document Checklist & Visa", icon: FileCheck2 },
+              { to: "/about-us", label: "About Us", icon: ShieldCheck },
+              { to: "/blog", label: "Blogs & Knowledge Hub", icon: BookOpen },
+              { to: "/contact", label: "Contact Us", icon: PhoneCall }
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.end}
+                  onClick={handleNavClick}
+                  className={({ isActive }) =>
+                    `flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-bold transition-all ${
+                      isActive
+                        ? "bg-[#046C4E] text-white shadow-xs"
+                        : "text-[#0B2C5A] hover:bg-white"
+                    }`
+                  }
+                >
+                  <span className="flex items-center gap-2.5">
+                    <Icon className="w-4 h-4 shrink-0 opacity-85" />
+                    <span>{item.label}</span>
+                  </span>
+                  <ArrowRight className="w-3.5 h-3.5 opacity-60" />
+                </NavLink>
+              );
+            })}
           </div>
 
-          {/* Social Media Links in Mobile */}
-          <div className="pt-2 border-t border-slate-200 flex items-center justify-between text-xs">
-            <span className="font-bold text-slate-600">Follow Our Updates:</span>
-            <div className="flex items-center gap-2">
-              <a
-                href={siteConfig.social.instagram.startsWith("http") ? siteConfig.social.instagram : "https://instagram.com"}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-                title="Instagram"
-                className="w-8 h-8 rounded-full flex items-center justify-center text-slate-600 hover:text-[#E4405F] hover:bg-rose-50 border border-slate-200 transition-colors"
-              >
-                <InstagramIcon className="w-4 h-4" />
-              </a>
-              <a
-                href={siteConfig.social.facebook.startsWith("http") ? siteConfig.social.facebook : "https://facebook.com"}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Facebook"
-                title="Facebook"
-                className="w-8 h-8 rounded-full flex items-center justify-center text-slate-600 hover:text-[#1877F2] hover:bg-blue-50 border border-slate-200 transition-colors"
-              >
-                <FacebookIcon className="w-4 h-4" />
-              </a>
-              <a
-                href={siteConfig.social.youtube.startsWith("http") ? siteConfig.social.youtube : "https://youtube.com"}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="YouTube"
-                title="YouTube"
-                className="w-8 h-8 rounded-full flex items-center justify-center text-slate-600 hover:text-[#FF0000] hover:bg-red-50 border border-slate-200 transition-colors"
-              >
-                <YoutubeIcon className="w-4 h-4" />
-              </a>
-            </div>
-          </div>
+          {/* Quick Call + Book Free Counselling */}
+          <div className="space-y-2.5 pt-1">
+            <a
+              href={`tel:${siteConfig.phone?.replace(/\s+/g, "") || "+919310648055"}`}
+              className="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#0B2C5A] font-bold text-xs flex items-center justify-center gap-2 border border-slate-200 transition-colors"
+            >
+              <Phone className="w-3.5 h-3.5 text-[#057A55]" />
+              <span>Call Admissions Desk: {siteConfig.phoneDisplay || "+91 93106 48055"}</span>
+            </a>
 
-          <div className="pt-2">
             <button
               onClick={() => {
                 setMobileMenuOpen(false);
                 onOpenLeadModal("Mobile Menu Free Consultation");
               }}
-              className="w-full py-3 bg-[#D90436] hover:bg-[#B8032D] text-white font-black rounded-xl text-center shadow-md cursor-pointer transition-colors flex items-center justify-center gap-1.5"
+              className="w-full py-3.5 bg-[#057A55] hover:bg-[#046C4E] text-white font-black rounded-xl text-sm text-center shadow-md cursor-pointer transition-colors flex items-center justify-center gap-1.5"
             >
               <span>Book Free Counselling</span>
               <ArrowRight className="w-4 h-4" />
             </button>
-          </div>
-        </div>
-      )}
-
-      {/* 4. FAST SEARCH MODAL */}
-      {searchOpen && (
-        <div className="fixed inset-0 z-50 flex items-start justify-center bg-slate-900/60 backdrop-blur-xs p-4 pt-16 sm:pt-24 animate-in fade-in duration-150">
-          <div className="bg-white w-full max-w-xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
-            <div className="p-4 border-b border-slate-200 flex items-center gap-3">
-              <Search className="w-5 h-5 text-slate-400 shrink-0" />
-              <input
-                type="text"
-                autoFocus
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search medical universities, fee calculators, eligibility..."
-                className="w-full text-sm outline-hidden text-[#082B57] placeholder-slate-400"
-              />
-              <button
-                onClick={() => setSearchOpen(false)}
-                className="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            <div className="p-3 max-h-80 overflow-y-auto space-y-1">
-              <p className="text-[10px] uppercase font-bold tracking-wider text-slate-400 px-3 py-1">
-                {searchQuery ? "Search Results" : "Quick Navigation"}
-              </p>
-              {filteredSearchResults.length > 0 ? (
-                filteredSearchResults.map((item) => (
-                  <Link
-                    key={item.url}
-                    to={item.url}
-                    onClick={() => setSearchOpen(false)}
-                    className="flex items-center justify-between p-2.5 rounded-xl hover:bg-blue-50 text-xs font-bold text-[#082B57] transition-colors"
-                  >
-                    <span>{item.title}</span>
-                    <span className="text-[10px] text-slate-400 font-semibold bg-slate-100 px-2 py-0.5 rounded-md">
-                      {item.category}
-                    </span>
-                  </Link>
-                ))
-              ) : (
-                <div className="p-6 text-center text-xs text-slate-500">
-                  No matching university or guide found. Try searching "Tashkent", "Fee", or "NEET".
-                </div>
-              )}
-            </div>
           </div>
         </div>
       )}

@@ -256,14 +256,14 @@ export function AdminDashboardPage() {
 
         <div className="w-full max-w-md bg-white rounded-3xl shadow-xl border border-slate-200 p-8 space-y-6">
           <div className="text-center space-y-3">
-            <div className="w-16 h-16 rounded-2xl bg-blue-50 border-2 border-[#0752B8] text-[#0752B8] flex items-center justify-center mx-auto shadow-inner">
+            <div className="w-16 h-16 rounded-2xl bg-blue-50 border-2 border-[#057A55] text-[#057A55] flex items-center justify-center mx-auto shadow-inner">
               <Lock className="w-8 h-8" />
             </div>
             <div>
-              <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#0752B8] bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
+              <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#057A55] bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
                 Restricted Counsellor Access
               </span>
-              <h1 className="text-2xl font-black text-[#082B57] mt-2">
+              <h1 className="text-2xl font-black text-[#046C4E] mt-2">
                 Admissions CRM Portal
               </h1>
               <p className="text-xs text-slate-500 mt-1">
@@ -281,7 +281,7 @@ export function AdminDashboardPage() {
 
           <form onSubmit={handleLogin} className="space-y-4">
             <div className="space-y-1 text-xs">
-              <label className="font-bold text-[#082B57]">Counsellor Username / ID</label>
+              <label className="font-bold text-[#046C4E]">Counsellor Username / ID</label>
               <div className="relative">
                 <input
                   type="text"
@@ -289,13 +289,13 @@ export function AdminDashboardPage() {
                   value={loginUsername}
                   onChange={(e) => setLoginUsername(e.target.value)}
                   placeholder="e.g. admin or counsellor"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-[#0752B8] focus:outline-hidden text-xs bg-slate-50 focus:bg-white transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-[#057A55] focus:outline-hidden text-xs bg-slate-50 focus:bg-white transition-colors"
                 />
               </div>
             </div>
 
             <div className="space-y-1 text-xs">
-              <label className="font-bold text-[#082B57]">Access Password</label>
+              <label className="font-bold text-[#046C4E]">Access Password</label>
               <div className="relative">
                 <input
                   type={showPassword ? "text" : "password"}
@@ -303,12 +303,12 @@ export function AdminDashboardPage() {
                   value={loginPassword}
                   onChange={(e) => setLoginPassword(e.target.value)}
                   placeholder="Enter admissions access passkey"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-[#0752B8] focus:outline-hidden text-xs bg-slate-50 focus:bg-white transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-[#057A55] focus:outline-hidden text-xs bg-slate-50 focus:bg-white transition-colors"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-2.5 text-xs text-slate-500 hover:text-[#0752B8] font-semibold cursor-pointer"
+                  className="absolute right-3 top-2.5 text-xs text-slate-500 hover:text-[#057A55] font-semibold cursor-pointer"
                 >
                   {showPassword ? "Hide" : "Show"}
                 </button>
@@ -317,7 +317,7 @@ export function AdminDashboardPage() {
 
             <button
               type="submit"
-              className="w-full py-3 bg-[#0752B8] hover:bg-[#082B57] text-white font-bold rounded-xl text-xs transition-colors shadow-md flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-3 bg-[#057A55] hover:bg-[#046C4E] text-white font-bold rounded-xl text-xs transition-colors shadow-md flex items-center justify-center gap-2 cursor-pointer"
             >
               <Key className="w-4 h-4" />
               <span>Unlock Counsellor Dashboard</span>
@@ -327,7 +327,7 @@ export function AdminDashboardPage() {
           <div className="pt-2 border-t border-slate-200 text-center">
             <Link
               to="/"
-              className="text-xs text-[#0752B8] hover:text-[#082B57] font-bold hover:underline"
+              className="text-xs text-[#057A55] hover:text-[#046C4E] font-bold hover:underline"
             >
               ← Return to Public Website
             </Link>
@@ -349,12 +349,12 @@ export function AdminDashboardPage() {
       />
 
       {/* Top Banner */}
-      <section className="relative overflow-hidden bg-linear-to-r from-[#082B57] via-[#0752B8] to-[#041D3B] text-white py-8 px-4 sm:px-6 lg:px-8 border-b border-[#041D3B]">
+      <section className="relative overflow-hidden bg-linear-to-r from-[#046C4E] via-[#057A55] to-[#03543F] text-white py-8 px-4 sm:px-6 lg:px-8 border-b border-[#03543F]">
         <BannerBackground image="/collageimages/banner-5.png" />
         <div className="relative max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-[#9ABAD9] text-xs font-bold uppercase tracking-wider">
+              <span className="text-[#A7F3D0] text-xs font-bold uppercase tracking-wider">
                 Admissions Desk CRM
               </span>
               <span className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/20 text-white text-[10px] font-semibold">
@@ -373,7 +373,7 @@ export function AdminDashboardPage() {
           <div className="flex flex-wrap items-center gap-2.5">
             <button
               onClick={() => setShowSheetModal(true)}
-              className="flex items-center gap-2 px-3.5 py-2 bg-[#0752B8] hover:bg-[#082B57] text-white font-bold rounded-xl text-xs transition-colors shadow-xs cursor-pointer border border-white/20"
+              className="flex items-center gap-2 px-3.5 py-2 bg-[#057A55] hover:bg-[#046C4E] text-white font-bold rounded-xl text-xs transition-colors shadow-xs cursor-pointer border border-white/20"
             >
               <Sheet className="w-4 h-4" />
               <span>Google Sheet Setup</span>
@@ -392,9 +392,9 @@ export function AdminDashboardPage() {
 
             <button
               onClick={handleExportCSV}
-              className="flex items-center gap-2 px-3.5 py-2 bg-white hover:bg-slate-100 text-[#082B57] font-bold rounded-xl text-xs transition-colors shadow-xs border border-white/20 cursor-pointer"
+              className="flex items-center gap-2 px-3.5 py-2 bg-white hover:bg-slate-100 text-[#046C4E] font-bold rounded-xl text-xs transition-colors shadow-xs border border-white/20 cursor-pointer"
             >
-              <FileSpreadsheet className="w-4 h-4 text-[#0752B8]" />
+              <FileSpreadsheet className="w-4 h-4 text-[#057A55]" />
               <span>Export CSV</span>
             </button>
 
@@ -419,7 +419,7 @@ export function AdminDashboardPage() {
           </div>
           <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs space-y-1">
             <span className="text-slate-500 font-semibold uppercase">New Leads</span>
-            <p className="text-2xl font-black text-[#D90436]">
+            <p className="text-2xl font-black text-[#057A55]">
               {leads.filter((l) => l.status === "New").length}
             </p>
           </div>
@@ -446,7 +446,7 @@ export function AdminDashboardPage() {
               placeholder="Search by student name, phone, city or university..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-3.5 py-2 rounded-xl border border-slate-200 text-xs focus:outline-hidden focus:border-[#0752B8]"
+              className="w-full pl-9 pr-3.5 py-2 rounded-xl border border-slate-200 text-xs focus:outline-hidden focus:border-[#057A55]"
             />
           </div>
 
@@ -455,7 +455,7 @@ export function AdminDashboardPage() {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="px-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-700 font-medium focus:outline-hidden focus:border-[#0752B8]"
+              className="px-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-700 font-medium focus:outline-hidden focus:border-[#057A55]"
             >
               <option value="all">All Lead Statuses ({leads.length})</option>
               {leadStatuses.map((st) => (
@@ -472,7 +472,7 @@ export function AdminDashboardPage() {
           {/* Table (8 Cols) */}
           <div className="lg:col-span-8 bg-white rounded-3xl border border-slate-200 shadow-xs overflow-hidden">
             <div className="p-4 border-b border-slate-200 flex items-center justify-between">
-              <span className="font-bold text-sm text-[#082B57]">
+              <span className="font-bold text-sm text-[#046C4E]">
                 Student Inquiries ({filteredLeads.length})
               </span>
               <span className="text-[11px] text-slate-500">
@@ -518,7 +518,7 @@ export function AdminDashboardPage() {
                         }`}
                       >
                         <td className="p-3.5">
-                          <p className="font-bold text-[#082B57]">{l.name}</p>
+                          <p className="font-bold text-[#046C4E]">{l.name}</p>
                           <p className="text-[10px] text-slate-400">{l.city || "India"}</p>
                         </td>
                         <td className="p-3.5">
@@ -562,7 +562,7 @@ export function AdminDashboardPage() {
               <div className="bg-white rounded-3xl border border-slate-200 shadow-md p-6 space-y-4 sticky top-24">
                 <div className="flex items-center justify-between pb-3 border-b border-slate-200">
                   <div>
-                    <h3 className="font-extrabold text-base text-[#082B57]">{selectedLead.name}</h3>
+                    <h3 className="font-extrabold text-base text-[#046C4E]">{selectedLead.name}</h3>
                     <p className="text-xs text-slate-500">Inquiry ID: {selectedLead.id}</p>
                   </div>
                   <button
@@ -577,7 +577,7 @@ export function AdminDashboardPage() {
                   <div>
                     <span className="text-slate-400 text-[10px] font-bold uppercase">Phone & WhatsApp:</span>
                     <p className="font-bold text-slate-800 flex items-center gap-1.5 pt-0.5">
-                      <Phone className="w-3.5 h-3.5 text-[#0752B8]" />
+                      <Phone className="w-3.5 h-3.5 text-[#057A55]" />
                       <a href={`tel:${selectedLead.phone}`} className="hover:underline">
                         {selectedLead.phone}
                       </a>
@@ -587,7 +587,7 @@ export function AdminDashboardPage() {
                   <div>
                     <span className="text-slate-400 text-[10px] font-bold uppercase">Email:</span>
                     <p className="font-bold text-slate-800 flex items-center gap-1.5 pt-0.5">
-                      <Mail className="w-3.5 h-3.5 text-[#0752B8]" />
+                      <Mail className="w-3.5 h-3.5 text-[#057A55]" />
                       {selectedLead.email ? (
                         <a href={`mailto:${selectedLead.email}`} className="hover:underline truncate">
                           {selectedLead.email}
@@ -601,11 +601,11 @@ export function AdminDashboardPage() {
                   <div className="grid grid-cols-2 gap-2 pt-1">
                     <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
                       <span className="text-[10px] text-slate-500">NEET Status</span>
-                      <p className="font-bold text-[#082B57]">{selectedLead.neetScore || selectedLead.neetStatus || "N/A"}</p>
+                      <p className="font-bold text-[#046C4E]">{selectedLead.neetScore || selectedLead.neetStatus || "N/A"}</p>
                     </div>
                     <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
                       <span className="text-[10px] text-slate-500">PCB %</span>
-                      <p className="font-bold text-[#082B57]">{selectedLead.pcbPercentage ? `${selectedLead.pcbPercentage}%` : "N/A"}</p>
+                      <p className="font-bold text-[#046C4E]">{selectedLead.pcbPercentage ? `${selectedLead.pcbPercentage}%` : "N/A"}</p>
                     </div>
                   </div>
 
@@ -622,7 +622,7 @@ export function AdminDashboardPage() {
                     <select
                       value={editingStatus}
                       onChange={(e) => setEditingStatus(e.target.value)}
-                      className="w-full p-2 rounded-xl border border-slate-300 font-bold text-xs text-[#082B57]"
+                      className="w-full p-2 rounded-xl border border-slate-300 font-bold text-xs text-[#046C4E]"
                     >
                       {leadStatuses.map((st) => (
                         <option key={st} value={st}>{st}</option>
@@ -640,13 +640,13 @@ export function AdminDashboardPage() {
                       value={editingNotes}
                       onChange={(e) => setEditingNotes(e.target.value)}
                       placeholder="Add conversation notes, parent details, documentation progress..."
-                      className="w-full p-2.5 rounded-xl border border-slate-300 text-xs focus:outline-hidden focus:border-[#0752B8]"
+                      className="w-full p-2.5 rounded-xl border border-slate-300 text-xs focus:outline-hidden focus:border-[#057A55]"
                     />
                   </div>
 
                   <button
                     onClick={handleSaveLeadChanges}
-                    className="w-full py-2.5 bg-[#0752B8] hover:bg-[#082B57] text-white font-bold rounded-xl text-xs transition-colors flex items-center justify-center gap-2 shadow-xs cursor-pointer"
+                    className="w-full py-2.5 bg-[#057A55] hover:bg-[#046C4E] text-white font-bold rounded-xl text-xs transition-colors flex items-center justify-center gap-2 shadow-xs cursor-pointer"
                   >
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     <span>Save Counsellor Updates</span>
@@ -668,9 +668,9 @@ export function AdminDashboardPage() {
       {showSheetModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 overflow-y-auto">
           <div className="bg-white w-full max-w-2xl rounded-3xl shadow-2xl border border-slate-200 overflow-hidden animate-in fade-in zoom-in-95 duration-150 my-8">
-            <div className="bg-linear-to-r from-[#082B57] via-[#0752B8] to-[#041D3B] text-white p-6 flex items-center justify-between">
+            <div className="bg-linear-to-r from-[#046C4E] via-[#057A55] to-[#03543F] text-white p-6 flex items-center justify-between">
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#9ABAD9]">Zero-Database Architecture</span>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#A7F3D0]">Zero-Database Architecture</span>
                 <h3 className="text-xl font-extrabold text-white">Live Google Sheets Webhook Sync</h3>
               </div>
               <button
@@ -691,11 +691,11 @@ export function AdminDashboardPage() {
                     value={webhookUrlInput}
                     onChange={(e) => setWebhookUrlInput(e.target.value)}
                     placeholder="https://script.google.com/macros/s/AKfycb.../exec"
-                    className="flex-1 p-2.5 rounded-xl border border-slate-300 font-mono text-[11px] focus:outline-hidden focus:border-[#0752B8]"
+                    className="flex-1 p-2.5 rounded-xl border border-slate-300 font-mono text-[11px] focus:outline-hidden focus:border-[#057A55]"
                   />
                   <button
                     onClick={handleSaveWebhookUrl}
-                    className="px-4 py-2.5 bg-[#0752B8] hover:bg-[#082B57] text-white font-bold rounded-xl text-xs transition-colors shrink-0 cursor-pointer"
+                    className="px-4 py-2.5 bg-[#057A55] hover:bg-[#046C4E] text-white font-bold rounded-xl text-xs transition-colors shrink-0 cursor-pointer"
                   >
                     Save URL
                   </button>
@@ -710,13 +710,13 @@ export function AdminDashboardPage() {
               {/* Test Webhook Button */}
               <div className="p-3 bg-blue-50 rounded-2xl border border-blue-200 flex items-center justify-between gap-3">
                 <div className="space-y-0.5">
-                  <p className="font-bold text-[#082B57] text-xs">Verify Real-Time Synchronization:</p>
+                  <p className="font-bold text-[#046C4E] text-xs">Verify Real-Time Synchronization:</p>
                   <p className="text-[11px] text-slate-600">Send an instant test inquiry to confirm your Google Sheet receives columns automatically.</p>
                 </div>
                 <button
                   onClick={handleSendTestLeadToSheet}
                   disabled={isTestingSheet}
-                  className="px-4 py-2 bg-[#D90436] hover:bg-[#B8032D] disabled:bg-slate-300 text-white font-bold rounded-xl text-xs transition-colors shrink-0 flex items-center gap-1.5 cursor-pointer shadow-xs active:scale-98"
+                  className="px-4 py-2 bg-[#057A55] hover:bg-[#046C4E] disabled:bg-slate-300 text-white font-bold rounded-xl text-xs transition-colors shrink-0 flex items-center gap-1.5 cursor-pointer shadow-xs active:scale-98"
                 >
                   <Send className="w-3.5 h-3.5" />
                   <span>{isTestingSheet ? "Dispatching..." : "Send Test Lead"}</span>
@@ -746,7 +746,7 @@ export function AdminDashboardPage() {
               {/* 4-Step Setup Guide */}
               <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3">
                 <h4 className="font-bold text-slate-900 text-xs flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-[#0752B8]" />
+                  <Sparkles className="w-3.5 h-3.5 text-[#057A55]" />
                   How to setup in Google Sheets in 60 Seconds:
                 </h4>
                 <ol className="list-decimal list-inside space-y-1.5 text-slate-600 text-[11px] leading-relaxed">
@@ -765,7 +765,7 @@ export function AdminDashboardPage() {
                   <span>Google Apps Script (Code.gs):</span>
                   <button
                     onClick={handleCopyAppsScriptCode}
-                    className="text-[#0752B8] hover:text-[#082B57] font-bold flex items-center gap-1 cursor-pointer"
+                    className="text-[#057A55] hover:text-[#046C4E] font-bold flex items-center gap-1 cursor-pointer"
                   >
                     <Copy className="w-3 h-3" /> Copy
                   </button>
@@ -780,7 +780,7 @@ export function AdminDashboardPage() {
             <div className="bg-slate-100 p-4 flex items-center justify-end">
               <button
                 onClick={() => setShowSheetModal(false)}
-                className="px-5 py-2 bg-[#0752B8] hover:bg-[#082B57] text-white font-bold rounded-xl text-xs transition-colors cursor-pointer"
+                className="px-5 py-2 bg-[#057A55] hover:bg-[#046C4E] text-white font-bold rounded-xl text-xs transition-colors cursor-pointer"
               >
                 Done
               </button>
@@ -800,23 +800,23 @@ export function NotFoundPage() {
         description="The medical admission page, university guide, or cost simulator you requested could not be found."
         robots="noindex, nofollow"
       />
-      <div className="w-20 h-20 bg-blue-50 text-[#0752B8] rounded-full flex items-center justify-center mx-auto text-3xl font-black border border-blue-200">
+      <div className="w-20 h-20 bg-blue-50 text-[#057A55] rounded-full flex items-center justify-center mx-auto text-3xl font-black border border-blue-200">
         404
       </div>
-      <h1 className="text-3xl font-black text-[#082B57]">Page Not Found</h1>
+      <h1 className="text-3xl font-black text-[#046C4E]">Page Not Found</h1>
       <p className="text-slate-600 text-sm max-w-md mx-auto">
         The admission guide, university profile, or tool page you are looking for might have moved or is temporarily unavailable.
       </p>
       <div className="pt-4 flex items-center justify-center gap-3">
         <Link
           to="/"
-          className="px-6 py-3 bg-[#0752B8] hover:bg-[#082B57] text-white font-bold rounded-xl text-xs transition-colors shadow-xs"
+          className="px-6 py-3 bg-[#057A55] hover:bg-[#046C4E] text-white font-bold rounded-xl text-xs transition-colors shadow-xs"
         >
           Return to Homepage
         </Link>
         <Link
           to="/universities/uzbekistan"
-          className="px-6 py-3 bg-[#D90436] hover:bg-[#B8032D] text-white font-bold rounded-xl text-xs transition-colors shadow-xs"
+          className="px-6 py-3 bg-[#057A55] hover:bg-[#046C4E] text-white font-bold rounded-xl text-xs transition-colors shadow-xs"
         >
           Explore Universities
         </Link>

@@ -9,7 +9,7 @@ export function TrustBar() {
       subtext: "Across Indian States & UTs",
       icon: Users,
       bgColor: "bg-rose-100",
-      iconColor: "text-[#D90436]"
+      iconColor: "text-[#057A55]"
     },
     {
       value: "20+",
@@ -17,7 +17,7 @@ export function TrustBar() {
       subtext: "State Medical Academies",
       icon: Landmark,
       bgColor: "bg-blue-100",
-      iconColor: "text-[#0752B8]"
+      iconColor: "text-[#057A55]"
     },
     {
       value: "100%",
@@ -42,7 +42,7 @@ export function TrustBar() {
       subtext: "Dedicated Student Desk",
       icon: Headphones,
       bgColor: "bg-rose-100",
-      iconColor: "text-[#D90436]"
+      iconColor: "text-[#057A55]"
     }
   ];
 
@@ -67,10 +67,10 @@ export function TrustBar() {
 
               {/* Stat Value & Label */}
               <div className="leading-tight">
-                <p className="text-xl sm:text-2xl lg:text-[26px] font-black text-[#082B57] tracking-tight">
+                <p className="text-xl sm:text-2xl lg:text-[26px] font-black text-[#046C4E] tracking-tight">
                   {stat.value}
                 </p>
-                <p className="text-xs sm:text-[13px] font-bold text-[#082B57] mt-0.5 whitespace-nowrap">
+                <p className="text-xs sm:text-[13px] font-bold text-[#046C4E] mt-0.5 whitespace-nowrap">
                   {stat.label}
                 </p>
                 <p className="text-[10px] text-[#64748B] font-medium hidden sm:block truncate mt-0.5">

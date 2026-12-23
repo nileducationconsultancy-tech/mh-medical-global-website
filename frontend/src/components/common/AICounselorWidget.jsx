@@ -21,20 +21,8 @@ const defaultAiKnowledge = [
     reply: "MBBS in Uzbekistan costs between $3,200 and $3,900 USD per year for tuition (~₹2.7L to ₹3.3L/yr) in top government universities. The complete 6-year package (including tuition, hostel, and Indian mess) is approximately ₹18 Lakhs to ₹26 Lakhs INR."
   },
   {
-    keywords: ["iuts", "turkic", "hacettepe"],
-    reply: "International University of Turkic States (IUTS) in Tashkent is a non-governmental international university established in Jan 2025 under Decree PQ-24 in partnership with Türkiye's YÖK and Hacettepe University. Its official site (iuts.org.uz/eng) lists English, Turkish, and Uzbek instruction."
-  },
-  {
-    keywords: ["tashkent", "tma"],
-    reply: "Tashkent Medical Academy (TMA) is a leading government medical university in Tashkent (est. 1919). Tuition is ~$3,900 USD/year. Always verify current FMGL 2021 compliance and batch capacity before applying."
-  },
-  {
-    keywords: ["samarkand", "ssmu"],
-    reply: "Samarkand State Medical University (est. 1930) is one of the oldest medical universities in Central Asia, with tuition around ~$3,600 USD/year."
-  },
-  {
-    keywords: ["bukhara", "bsmi"],
-    reply: "Bukhara State Medical Institute (named after Avicenna) has a modern campus and hospital complex in Bukhara. Tuition is ~$3,400 USD/year."
+    keywords: ["iuts", "turkic", "tashkent"],
+    reply: "International University of Turkic States (IUTS) in Tashkent is a non-governmental international university established in Jan 2025 under Decree PQ-24. Its official site (iuts.org.uz/eng) lists English, Turkish, and Uzbek instruction."
   },
   {
     keywords: ["nmc", "fmgl", "next", "fmge", "rule", "valid"],
@@ -130,7 +118,7 @@ export function AICounselorWidget({ onOpenLeadModal }) {
 
   const quickPrompts = [
     "What is the total 6-year fee?",
-    "Is Tashkent Medical Academy government?",
+    "Tell me about IUTS Tashkent",
     "Is Indian food available in hostels?",
     "Explain NMC FMGL 2021 rules"
   ];
@@ -138,19 +126,19 @@ export function AICounselorWidget({ onOpenLeadModal }) {
   return (
     <div className="fixed bottom-20 sm:bottom-6 left-4 sm:left-6 z-50 font-sans print:hidden">
       {isOpen ? (
-        <div className="bg-white w-80 sm:w-96 rounded-3xl shadow-2xl border border-[#D9E2EC] overflow-hidden flex flex-col h-[500px] animate-in fade-in slide-in-from-bottom-5 duration-200">
+        <div className="bg-white w-80 sm:w-96 rounded-3xl shadow-2xl border border-[#E5E7EB] overflow-hidden flex flex-col h-[500px] animate-in fade-in slide-in-from-bottom-5 duration-200">
           {/* Header */}
-          <div className="bg-linear-to-r from-[#063280] via-[#0E438D] to-[#1558A9] text-white p-4 flex items-center justify-between shadow-xs border-b border-[#0B2D64]">
+          <div className="bg-linear-to-r from-[#046C4E] via-[#057A55] to-[#057A55] text-white p-4 flex items-center justify-between shadow-xs border-b border-[#0B2D64]">
             <div className="flex items-center gap-3">
               <div className="w-9 h-9 rounded-full bg-white/10 border border-white/20 flex items-center justify-center">
-                <Bot className="w-5 h-5 text-[#9ABAD9] animate-pulse" />
+                <Bot className="w-5 h-5 text-[#A7F3D0] animate-pulse" />
               </div>
               <div>
                 <div className="flex items-center gap-1.5">
                   <h4 className="font-bold text-sm text-white leading-none">MH GLOBAL AI Advisor</h4>
                   <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
                 </div>
-                <p className="text-[10px] text-[#9ABAD9] mt-0.5">Instant Medical Education Advisor</p>
+                <p className="text-[10px] text-[#A7F3D0] mt-0.5">Instant Medical Education Advisor</p>
               </div>
             </div>
 
@@ -170,15 +158,15 @@ export function AICounselorWidget({ onOpenLeadModal }) {
                 className={`flex gap-2.5 ${msg.sender === "user" ? "justify-end" : "justify-start"}`}
               >
                 {msg.sender === "bot" && (
-                  <div className="w-6 h-6 rounded-full bg-[#063280] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
-                    <Bot className="w-3.5 h-3.5 text-[#9ABAD9]" />
+                  <div className="w-6 h-6 rounded-full bg-[#046C4E] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
+                    <Bot className="w-3.5 h-3.5 text-[#A7F3D0]" />
                   </div>
                 )}
                 <div
                   className={`max-w-[80%] p-3 rounded-2xl leading-relaxed ${
                     msg.sender === "user"
-                      ? "bg-[#063280] text-white rounded-br-xs"
-                      : "bg-white text-[#0F172A] border border-[#D9E2EC] shadow-2xs rounded-bl-xs"
+                      ? "bg-[#046C4E] text-white rounded-br-xs"
+                      : "bg-white text-[#0F172A] border border-[#E5E7EB] shadow-2xs rounded-bl-xs"
                   }`}
                 >
                   <p className="whitespace-pre-line">{msg.text}</p>
@@ -191,9 +179,9 @@ export function AICounselorWidget({ onOpenLeadModal }) {
 
             {isTyping && (
               <div className="flex items-center gap-2 text-[#475569] text-[11px] italic pl-8">
-                <span className="w-1.5 h-1.5 bg-[#063280] rounded-full animate-bounce"></span>
-                <span className="w-1.5 h-1.5 bg-[#063280] rounded-full animate-bounce [animation-delay:0.2s]"></span>
-                <span className="w-1.5 h-1.5 bg-[#063280] rounded-full animate-bounce [animation-delay:0.4s]"></span>
+                <span className="w-1.5 h-1.5 bg-[#046C4E] rounded-full animate-bounce"></span>
+                <span className="w-1.5 h-1.5 bg-[#046C4E] rounded-full animate-bounce [animation-delay:0.2s]"></span>
+                <span className="w-1.5 h-1.5 bg-[#046C4E] rounded-full animate-bounce [animation-delay:0.4s]"></span>
                 <span>AI Counselor is typing...</span>
               </div>
             )}
@@ -201,12 +189,12 @@ export function AICounselorWidget({ onOpenLeadModal }) {
           </div>
 
           {/* Quick Questions Chips */}
-          <div className="p-2 bg-[#EBF3FA] border-t border-[#D9E2EC] overflow-x-auto flex gap-1.5 no-scrollbar">
+          <div className="p-2 bg-[#ECFDF5] border-t border-[#E5E7EB] overflow-x-auto flex gap-1.5 no-scrollbar">
             {quickPrompts.map((prompt, i) => (
               <button
                 key={i}
                 onClick={() => handleSendMessage(prompt)}
-                className="whitespace-nowrap px-2.5 py-1 rounded-full bg-white hover:bg-[#063280] hover:text-white text-[#063280] text-[10px] font-semibold border border-[#D9E2EC] shadow-2xs transition-colors shrink-0 cursor-pointer"
+                className="whitespace-nowrap px-2.5 py-1 rounded-full bg-white hover:bg-[#046C4E] hover:text-white text-[#046C4E] text-[10px] font-semibold border border-[#E5E7EB] shadow-2xs transition-colors shrink-0 cursor-pointer"
               >
                 {prompt}
               </button>
@@ -219,32 +207,32 @@ export function AICounselorWidget({ onOpenLeadModal }) {
               e.preventDefault();
               handleSendMessage();
             }}
-            className="p-3 bg-white border-t border-[#D9E2EC] flex items-center gap-2"
+            className="p-3 bg-white border-t border-[#E5E7EB] flex items-center gap-2"
           >
             <input
               type="text"
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
               placeholder="Ask about fees, NMC rules, TMA..."
-              className="flex-1 text-xs px-3 py-2 rounded-xl border border-[#D9E2EC] bg-[#F7FAFC] focus:ring-2 focus:ring-[#063280] focus:outline-hidden"
+              className="flex-1 text-xs px-3 py-2 rounded-xl border border-[#E5E7EB] bg-[#F7FAFC] focus:ring-2 focus:ring-[#046C4E] focus:outline-hidden"
             />
             <button
               type="submit"
-              className="p-2 bg-[#063280] hover:bg-[#1558A9] text-white rounded-xl shadow-xs transition-colors cursor-pointer"
+              className="p-2 bg-[#046C4E] hover:bg-[#057A55] text-white rounded-xl shadow-xs transition-colors cursor-pointer"
             >
               <Send className="w-4 h-4" />
             </button>
           </form>
 
           {/* Connect Human Advisor Footer */}
-          <div className="bg-[#EBF3FA] px-3 py-1.5 border-t border-[#D9E2EC] text-[10px] text-[#063280] flex items-center justify-between">
+          <div className="bg-[#ECFDF5] px-3 py-1.5 border-t border-[#E5E7EB] text-[10px] text-[#046C4E] flex items-center justify-between">
             <span>Need official university letter?</span>
             <button
               onClick={() => {
                 setIsOpen(false);
                 onOpenLeadModal("AI Widget Connect to Senior Counselor");
               }}
-              className="font-bold underline text-[#063280] hover:text-[#9B193A] cursor-pointer"
+              className="font-bold underline text-[#046C4E] hover:text-[#057A55] cursor-pointer"
             >
               Talk to Human Advisor
             </button>
@@ -255,7 +243,7 @@ export function AICounselorWidget({ onOpenLeadModal }) {
           <button
             onClick={() => setIsOpen(true)}
             aria-label="Open AI Medical Counselor"
-            className="group flex items-center gap-2.5 bg-[#0B2C5A] hover:bg-[#154586] text-white p-3 sm:px-4 sm:py-2.5 rounded-full shadow-lg transition-all duration-200 border border-[#C59B27]/40 cursor-pointer"
+            className="group flex items-center gap-2.5 bg-[#046C4E] hover:bg-[#046C4E] text-white p-3 sm:px-4 sm:py-2.5 rounded-full shadow-lg transition-all duration-200 border border-[#C59B27]/40 cursor-pointer"
           >
             <div className="relative">
               <Bot className="w-5 h-5 text-[#E5B94C]" />

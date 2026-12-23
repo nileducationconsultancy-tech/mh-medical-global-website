@@ -22,12 +22,12 @@ export function IndianMessHostelSection({ onOpenLeadModal }) {
   ];
 
   return (
-    <section className="bg-white rounded-3xl p-6 sm:p-10 lg:p-12 border border-[#D9E2EC] shadow-xs font-sans space-y-10">
+    <section className="bg-white rounded-3xl p-6 sm:p-10 lg:p-12 border border-[#E5E7EB] shadow-xs font-sans space-y-10">
       <div className="text-center max-w-3xl mx-auto space-y-3">
-        <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#063280] bg-[#EBF3FA] px-3.5 py-1 rounded-full border border-[#D9E2EC]">
+        <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#046C4E] bg-[#ECFDF5] px-3.5 py-1 rounded-full border border-[#E5E7EB]">
           Comfortable Student Living
         </span>
-        <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#063280]">
+        <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#046C4E]">
           Indian Mess & Modern Hostel Accommodation in Uzbekistan
         </h2>
         <p className="text-xs sm:text-sm text-[#475569] max-w-2xl mx-auto leading-relaxed">
@@ -37,19 +37,19 @@ export function IndianMessHostelSection({ onOpenLeadModal }) {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-stretch">
         {/* Left: Indian Mess Facility */}
-        <div className="p-6 sm:p-8 rounded-3xl bg-[#F7FAFC] border border-[#D9E2EC] flex flex-col justify-between space-y-6">
+        <div className="p-6 sm:p-8 rounded-3xl bg-[#F7FAFC] border border-[#E5E7EB] flex flex-col justify-between space-y-6">
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-2xl bg-[#EBF3FA] text-[#9B193A] flex items-center justify-center font-bold shadow-xs">
+              <div className="w-12 h-12 rounded-2xl bg-[#ECFDF5] text-[#057A55] flex items-center justify-center font-bold shadow-xs">
                 <Utensils className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="text-lg font-black text-[#063280]">On-Campus Indian Dining (Mess)</h3>
+                <h3 className="text-lg font-black text-[#046C4E]">On-Campus Indian Dining (Mess)</h3>
                 <p className="text-xs text-[#475569]">Prepared fresh daily by professional Indian cooks</p>
               </div>
             </div>
 
-            <div className="rounded-2xl overflow-hidden border border-[#D9E2EC]">
+            <div className="rounded-2xl overflow-hidden border border-[#E5E7EB]">
               <ImageWithFallback
                 src="/collageimages/banner-5.png"
                 alt="Indian Mess Dining Hall in Uzbekistan"
@@ -62,35 +62,35 @@ export function IndianMessHostelSection({ onOpenLeadModal }) {
             <div className="space-y-2.5 pt-2">
               {messFeatures.map((feat) => (
                 <div key={feat} className="flex items-start gap-2.5 text-xs text-[#475569]">
-                  <CheckCircle2 className="w-4 h-4 text-[#9B193A] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-[#057A55] shrink-0 mt-0.5" />
                   <span>{feat}</span>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="p-3.5 rounded-2xl bg-white border border-[#D9E2EC] flex items-center justify-between text-xs">
-            <span className="font-bold text-[#063280]">Annual Indian Mess Cost:</span>
-            <span className="font-extrabold text-[#9B193A] bg-[#EBF3FA] px-3 py-1 rounded-xl">
+          <div className="p-3.5 rounded-2xl bg-white border border-[#E5E7EB] flex items-center justify-between text-xs">
+            <span className="font-bold text-[#046C4E]">Annual Indian Mess Cost:</span>
+            <span className="font-extrabold text-[#057A55] bg-[#ECFDF5] px-3 py-1 rounded-xl">
               $1,000 – $1,100 USD / Year (~₹7,000–₹8,000/mo)
             </span>
           </div>
         </div>
 
         {/* Right: Hostel Accommodation & Winter Heating */}
-        <div className="p-6 sm:p-8 rounded-3xl bg-[#F7FAFC] border border-[#D9E2EC] flex flex-col justify-between space-y-6">
+        <div className="p-6 sm:p-8 rounded-3xl bg-[#F7FAFC] border border-[#E5E7EB] flex flex-col justify-between space-y-6">
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-2xl bg-[#EBF3FA] text-[#063280] flex items-center justify-center font-bold shadow-xs">
+              <div className="w-12 h-12 rounded-2xl bg-[#ECFDF5] text-[#046C4E] flex items-center justify-center font-bold shadow-xs">
                 <Home className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="text-lg font-black text-[#063280]">Hostels & 24/7 Winter Heating</h3>
+                <h3 className="text-lg font-black text-[#046C4E]">Hostels & 24/7 Winter Heating</h3>
                 <p className="text-xs text-[#475569]">Comfortable living with biometric security and study desks</p>
               </div>
             </div>
 
-            <div className="rounded-2xl overflow-hidden border border-[#D9E2EC]">
+            <div className="rounded-2xl overflow-hidden border border-[#E5E7EB]">
               <ImageWithFallback
                 src="/collageimages/banner-6.png"
                 alt="Student Hostel Room in Uzbekistan"
@@ -103,16 +103,16 @@ export function IndianMessHostelSection({ onOpenLeadModal }) {
             <div className="space-y-2.5 pt-2">
               {hostelFeatures.map((feat) => (
                 <div key={feat} className="flex items-start gap-2.5 text-xs text-[#475569]">
-                  <CheckCircle2 className="w-4 h-4 text-[#063280] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-[#046C4E] shrink-0 mt-0.5" />
                   <span>{feat}</span>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="p-3.5 rounded-2xl bg-white border border-[#D9E2EC] flex items-center justify-between text-xs">
-            <span className="font-bold text-[#063280]">Annual University Hostel Fee:</span>
-            <span className="font-extrabold text-[#063280] bg-[#EBF3FA] px-3 py-1 rounded-xl">
+          <div className="p-3.5 rounded-2xl bg-white border border-[#E5E7EB] flex items-center justify-between text-xs">
+            <span className="font-bold text-[#046C4E]">Annual University Hostel Fee:</span>
+            <span className="font-extrabold text-[#046C4E] bg-[#ECFDF5] px-3 py-1 rounded-xl">
               $500 – $700 USD / Year (~₹42,000–₹59,000/yr)
             </span>
           </div>

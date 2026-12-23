@@ -7,7 +7,12 @@ const __dirname = path.dirname(__filename);
 const servicePath = path.resolve(__dirname, '../src/services/googleSheetService.js');
 const envPath = path.resolve(__dirname, '../.env');
 
-const WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbz1VKH-FJGbHBwh4YfCkR5nabyLnPyitw2U2N9-qgPLcA9El3JPhwjFPn61ZdKVOoH0yA/exec';
+const WEBHOOK_URL = process.argv[2] || process.env.VITE_GOOGLE_SHEET_WEBHOOK_URL || '';
+
+if (!WEBHOOK_URL) {
+  console.error('Usage: node scripts/set-google-sheet-webhook.mjs <GOOGLE_APPS_SCRIPT_WEBHOOK_URL>');
+  process.exit(1);
+}
 
 let serviceCode = fs.readFileSync(servicePath, 'utf8');
 

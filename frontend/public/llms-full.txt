@@ -88,8 +88,7 @@ Formula: 6-Year Tuition = Annual Tuition × 6. Complete 6-Year Package = (Tuitio
 
 7. International University of Turkic States (IUTS)
 - City: Tashkent, Uzbekistan (Uchtepa District)
-- Type: State-Partnered International University (Established Jan 2025 by Presidential Decree PQ-24)
-- Academic Partnership: Hacettepe University Faculty of Medicine (Türkiye) & Turkish YÖK
+- Type: Non-Governmental International University (Established Jan 2025 by Presidential Decree PQ-24)
 - Direct Institutional Tie-up: MH Global Medical (Direct admission assistance partner)
 - Academic Duration: 6 Years (5 Years Pre-Clinical & Clinical + 1 Year Rotating Clinical Internship)
 - Medium: 100% English Medium for International Students

@@ -77,7 +77,7 @@ export function AdmissionProcessPage({ onOpenLeadModal }) {
         canonicalUrl={`${siteConfig.siteUrl}/mbbs-admission-uzbekistan`}
       />
 
-      <section className="relative overflow-hidden bg-linear-to-b from-[#082B57] via-[#0752B8] to-[#041D3B] text-white py-12 px-4 sm:px-6 lg:px-8 border-b border-[#041D3B]">
+      <section className="relative overflow-hidden bg-linear-to-b from-[#046C4E] via-[#057A55] to-[#03543F] text-white py-12 px-4 sm:px-6 lg:px-8 border-b border-[#03543F]">
         <BannerBackground image="/collageimages/banner-2.png" />
         <div className="relative max-w-4xl mx-auto text-center space-y-3">
           <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/15 text-white text-xs font-bold uppercase tracking-wider">
@@ -94,30 +94,39 @@ export function AdmissionProcessPage({ onOpenLeadModal }) {
 
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <div className="space-y-4">
-          {steps.map((item, index) => (
+          {steps.map((item, index) => {
+            const cardThemes = [
+              "bg-linear-to-b from-[#E3F2EE] via-[#F2F9F7] to-white border-[#CFE5DF]",
+              "bg-linear-to-b from-[#FAEAE3] via-[#FDF6F2] to-white border-[#F0D5C8]",
+              "bg-linear-to-b from-[#E5F0F9] via-[#F4F9FD] to-white border-[#CFE0EE]",
+              "bg-[#EAE0D1] border-[#D8CBB8]",
+              "bg-white border-[#E2E8E5]"
+            ];
+            return (
             <div
               key={index}
-              className="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs flex items-start gap-4 sm:gap-6 hover:border-blue-200 transition-colors"
+              className={`p-6 rounded-3xl border shadow-xs flex items-start gap-4 sm:gap-6 hover:border-[#0A7866]/40 transition-colors ${cardThemes[index % 5]}`}
             >
-              <div className="w-12 h-12 rounded-2xl bg-[#0752B8] text-white flex items-center justify-center font-black text-base shrink-0 shadow-md">
+              <div className="w-12 h-12 rounded-2xl bg-[#0A7866] text-white flex items-center justify-center font-black text-base shrink-0 shadow-md">
                 {item.step}
               </div>
               <div className="space-y-1">
-                <h3 className="font-extrabold text-base sm:text-lg text-[#082B57]">{item.title}</h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{item.desc}</p>
+                <h3 className="font-extrabold text-base sm:text-lg text-[#141A18]">{item.title}</h3>
+                <p className="text-xs sm:text-sm text-[#4B5853] leading-relaxed">{item.desc}</p>
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
 
-        <div className="bg-blue-50/60 p-6 rounded-3xl border border-blue-200 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="text-xs text-[#082B57] space-y-1">
+        <div className="bg-linear-to-r from-[#E3F2EE] via-[#F2F9F7] to-white p-6 rounded-3xl border border-[#CFE5DF] flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="text-xs text-[#046C4E] space-y-1">
             <p className="font-bold text-sm">Ready to start your admission process?</p>
             <p className="text-slate-600">Our senior admission directors will guide you through university selection and documentation.</p>
           </div>
           <button
             onClick={() => onOpenLeadModal("Admission Timeline Free Registration")}
-            className="px-6 py-3 bg-[#D90436] hover:bg-[#B8032D] text-white font-bold rounded-xl text-xs sm:text-sm transition-colors shrink-0 cursor-pointer shadow-xs active:scale-98"
+            className="px-6 py-3 bg-[#057A55] hover:bg-[#046C4E] text-white font-bold rounded-xl text-xs sm:text-sm transition-colors shrink-0 cursor-pointer shadow-xs active:scale-98"
           >
             Start Free Application
           </button>
@@ -136,7 +145,7 @@ export function DocumentChecklistPage({ onOpenLeadModal }) {
         canonicalUrl={`${siteConfig.siteUrl}/document-checklist`}
       />
 
-      <section className="relative overflow-hidden bg-linear-to-b from-[#082B57] via-[#0752B8] to-[#041D3B] text-white py-12 px-4 sm:px-6 lg:px-8 border-b border-[#041D3B]">
+      <section className="relative overflow-hidden bg-linear-to-b from-[#046C4E] via-[#057A55] to-[#03543F] text-white py-12 px-4 sm:px-6 lg:px-8 border-b border-[#03543F]">
         <BannerBackground image="/collageimages/banner-3.png" />
         <div className="relative max-w-4xl mx-auto text-center space-y-3">
           <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/15 text-white text-xs font-bold uppercase tracking-wider">
@@ -167,7 +176,7 @@ export function VisaGuidePage({ onOpenLeadModal }) {
         canonicalUrl={`${siteConfig.siteUrl}/uzbekistan-student-visa`}
       />
 
-      <section className="relative overflow-hidden bg-linear-to-b from-[#082B57] via-[#0752B8] to-[#041D3B] text-white py-12 px-4 sm:px-6 lg:px-8 border-b border-[#041D3B]">
+      <section className="relative overflow-hidden bg-linear-to-b from-[#046C4E] via-[#057A55] to-[#03543F] text-white py-12 px-4 sm:px-6 lg:px-8 border-b border-[#03543F]">
         <BannerBackground image="/collageimages/banner-4.png" />
         <div className="relative max-w-4xl mx-auto text-center space-y-3">
           <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/15 text-white text-xs font-bold uppercase tracking-wider">
@@ -184,37 +193,37 @@ export function VisaGuidePage({ onOpenLeadModal }) {
 
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="bg-white p-8 rounded-3xl border border-slate-200 shadow-xs space-y-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
-          <h2 className="text-xl font-black text-[#082B57]">1. Understanding the Uzbekistan A-2 Student Visa</h2>
+          <h2 className="text-xl font-black text-[#046C4E]">1. Understanding the Uzbekistan A-2 Student Visa</h2>
           <p>
             International students accepted into state and recognized private medical universities in Uzbekistan enter under the <strong>A-2 Category Student Visa</strong>. The visa is initially issued for entry and subsequently extended annually into a formal residence registration (OVIR/Prapiska) by the university international department.
           </p>
         </div>
 
         <div className="bg-white p-8 rounded-3xl border border-slate-200 shadow-xs space-y-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
-          <h2 className="text-xl font-black text-[#082B57]">2. Key Stages in Visa Processing</h2>
+          <h2 className="text-xl font-black text-[#046C4E]">2. Key Stages in Visa Processing</h2>
           <div className="space-y-3">
             <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
-              <p className="font-bold text-[#082B57]">Stage 1: Ministry Teletex Confirmation (Visa Support)</p>
+              <p className="font-bold text-[#046C4E]">Stage 1: Ministry Teletex Confirmation (Visa Support)</p>
               <p className="text-slate-600 text-xs mt-0.5">The university submits the student's passport and admission file to the Ministry of Foreign Affairs (MFA) in Tashkent. MFA generates an electronic teletex code sent to the Embassy of Uzbekistan in New Delhi.</p>
             </div>
             <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
-              <p className="font-bold text-[#082B57]">Stage 2: Embassy Visa Stamping or Electronic Visa</p>
+              <p className="font-bold text-[#046C4E]">Stage 2: Embassy Visa Stamping or Electronic Visa</p>
               <p className="text-slate-600 text-xs mt-0.5">Application is lodged with original passport, photos, HIV test report, and visa fees. Normal processing window: 10 to 15 working days.</p>
             </div>
             <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
-              <p className="font-bold text-[#082B57]">Stage 3: Arrival & OVIR Residence Registration</p>
+              <p className="font-bold text-[#046C4E]">Stage 3: Arrival & OVIR Residence Registration</p>
               <p className="text-slate-600 text-xs mt-0.5">Within 3 business days of landing in Uzbekistan, the university registers the student's address with local migration authorities (OVIR) valid for 1 academic year.</p>
             </div>
           </div>
           <div className="p-5 rounded-2xl bg-rose-50 border border-rose-200 space-y-2 mt-4">
-            <h3 className="text-base font-extrabold text-[#D50032]">NMC Public Alert (1 April 2026) — Uzbekistan Caution</h3>
+            <h3 className="text-base font-extrabold text-[#057A55]">NMC Public Alert (1 April 2026) — Uzbekistan Caution</h3>
             <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
               Based on feedback from the Embassy of India in Tashkent, the NMC issued an alert on 1 April 2026 warning Indian students against over-admissions beyond sanctioned capacity, non-English teaching, inadequate clinical training, and unauthorized franchise/offshore setups. Always verify WDOMS listing and FMGL 2021 compliance directly before enrollment.
             </p>
             <div className="flex flex-wrap gap-3 pt-1 text-xs font-bold">
-              <Link to="/universities/international-university-of-turkic-states-uzbekistan" className="text-[#0B2C5A] underline">IUTS Tashkent Guide →</Link>
-              <Link to="/mbbs-in-uzbekistan" className="text-[#0B2C5A] underline">MBBS in Uzbekistan 2027 →</Link>
-              <Link to="/government-vs-private-medical-universities-uzbekistan" className="text-[#0B2C5A] underline">Country &amp; University Comparison →</Link>
+              <Link to="/universities/international-university-of-turkic-states-uzbekistan" className="text-[#046C4E] underline">IUTS Tashkent Guide →</Link>
+              <Link to="/mbbs-in-uzbekistan" className="text-[#046C4E] underline">MBBS in Uzbekistan 2027 →</Link>
+              <Link to="/government-vs-private-medical-universities-uzbekistan" className="text-[#046C4E] underline">Country &amp; University Comparison →</Link>
             </div>
           </div>
         </div>
@@ -234,7 +243,7 @@ export function NmcGuidelinesPage({ onOpenLeadModal }) {
         canonicalUrl={`${siteConfig.siteUrl}/nmc-guidelines-for-mbbs-abroad`}
       />
 
-      <section className="relative overflow-hidden bg-linear-to-b from-[#082B57] via-[#0752B8] to-[#041D3B] text-white py-12 px-4 sm:px-6 lg:px-8 border-b border-[#041D3B]">
+      <section className="relative overflow-hidden bg-linear-to-b from-[#046C4E] via-[#057A55] to-[#03543F] text-white py-12 px-4 sm:px-6 lg:px-8 border-b border-[#03543F]">
         <BannerBackground image="/collageimages/banner-5.png" />
         <div className="relative max-w-4xl mx-auto text-center space-y-3">
           <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/15 text-white text-xs font-bold uppercase tracking-wider">
@@ -252,46 +261,46 @@ export function NmcGuidelinesPage({ onOpenLeadModal }) {
 
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="bg-white p-8 rounded-3xl border border-slate-200 shadow-xs space-y-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
-          <h2 className="text-xl font-black text-[#082B57]">The FMGL Gazette Notification (November 18, 2021)</h2>
+          <h2 className="text-xl font-black text-[#046C4E]">The FMGL Gazette Notification (November 18, 2021)</h2>
           <p>
             Under the National Medical Commission (Foreign Medical Graduate Licentiate) Regulations, foreign medical degrees are recognized for practice in India only when they strictly comply with five non-negotiable legal criteria:
           </p>
 
           <div className="space-y-3 pt-2">
             <div className="p-4 rounded-xl bg-blue-50/50 border border-blue-200 space-y-1">
-              <span className="font-extrabold text-[#082B57]">1. Course Duration: Minimum 54 Months (4.5 Years)</span>
+              <span className="font-extrabold text-[#046C4E]">1. Course Duration: Minimum 54 Months (4.5 Years)</span>
               <p className="text-slate-600 text-xs">The primary theoretical and clinical course must be minimum 54 months. Uzbekistan programs provide 60 months (5 academic years), fully exceeding this requirement.</p>
             </div>
 
             <div className="p-4 rounded-xl bg-blue-50/50 border border-blue-200 space-y-1">
-              <span className="font-extrabold text-[#082B57]">2. In-Country Internship: Minimum 12 Months (1 Year)</span>
+              <span className="font-extrabold text-[#046C4E]">2. In-Country Internship: Minimum 12 Months (1 Year)</span>
               <p className="text-slate-600 text-xs">Internship must be completed in the same medical institution / teaching hospital in Uzbekistan prior to graduating.</p>
             </div>
 
             <div className="p-4 rounded-xl bg-blue-50/50 border border-blue-200 space-y-1">
-              <span className="font-extrabold text-[#0B2C5A]">3. English Medium Instruction</span>
+              <span className="font-extrabold text-[#046C4E]">3. English Medium Instruction</span>
               <p className="text-slate-600 text-xs">The entire instruction, laboratory experiments, and examinations must be in English. Always get written confirmation from the university before paying fees.</p>
             </div>
 
             <div className="p-4 rounded-xl bg-blue-50/50 border border-blue-200 space-y-1">
-              <span className="font-extrabold text-[#082B57]">4. Foreign License to Practice</span>
+              <span className="font-extrabold text-[#046C4E]">4. Foreign License to Practice</span>
               <p className="text-slate-600 text-xs">The candidate must be granted a license / registration to practice as a doctor in Uzbekistan with parity to domestic citizens.</p>
             </div>
 
             <div className="p-4 rounded-xl bg-blue-50/50 border border-blue-200 space-y-1">
-              <span className="font-extrabold text-[#082B57]">5. Mandatory NEET-UG Qualification</span>
+              <span className="font-extrabold text-[#046C4E]">5. Mandatory NEET-UG Qualification</span>
               <p className="text-slate-600 text-xs">NEET-UG qualification is legally mandatory before departing India.</p>
             </div>
           </div>
           <div className="p-5 rounded-2xl bg-rose-50 border border-rose-200 space-y-2 mt-4">
-            <h3 className="text-base font-extrabold text-[#D50032]">NMC Public Alert (1 April 2026) — Uzbekistan Caution</h3>
+            <h3 className="text-base font-extrabold text-[#057A55]">NMC Public Alert (1 April 2026) — Uzbekistan Caution</h3>
             <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
               Based on feedback from the Embassy of India in Tashkent, the NMC issued an alert on 1 April 2026 warning Indian students against over-admissions beyond sanctioned capacity, non-English teaching, inadequate clinical training, and unauthorized franchise/offshore setups. Always verify WDOMS listing and FMGL 2021 compliance directly before enrollment.
             </p>
             <div className="flex flex-wrap gap-3 pt-1 text-xs font-bold">
-              <Link to="/universities/international-university-of-turkic-states-uzbekistan" className="text-[#0B2C5A] underline">IUTS Tashkent Guide →</Link>
-              <Link to="/mbbs-in-uzbekistan" className="text-[#0B2C5A] underline">MBBS in Uzbekistan 2027 →</Link>
-              <Link to="/government-vs-private-medical-universities-uzbekistan" className="text-[#0B2C5A] underline">Country &amp; University Comparison →</Link>
+              <Link to="/universities/international-university-of-turkic-states-uzbekistan" className="text-[#046C4E] underline">IUTS Tashkent Guide →</Link>
+              <Link to="/mbbs-in-uzbekistan" className="text-[#046C4E] underline">MBBS in Uzbekistan 2027 →</Link>
+              <Link to="/government-vs-private-medical-universities-uzbekistan" className="text-[#046C4E] underline">Country &amp; University Comparison →</Link>
             </div>
           </div>
         </div>
@@ -311,7 +320,7 @@ export function GovtVsPrivatePage({ onOpenLeadModal }) {
         canonicalUrl={`${siteConfig.siteUrl}/government-vs-private-medical-universities-uzbekistan`}
       />
 
-      <section className="relative overflow-hidden bg-linear-to-b from-[#082B57] via-[#0752B8] to-[#041D3B] text-white py-12 px-4 sm:px-6 lg:px-8 border-b border-[#041D3B]">
+      <section className="relative overflow-hidden bg-linear-to-b from-[#046C4E] via-[#057A55] to-[#03543F] text-white py-12 px-4 sm:px-6 lg:px-8 border-b border-[#03543F]">
         <BannerBackground image="/collageimages/banner-6.png" />
         <div className="relative max-w-4xl mx-auto text-center space-y-3">
           <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/15 text-white text-xs font-bold uppercase tracking-wider">
@@ -328,39 +337,39 @@ export function GovtVsPrivatePage({ onOpenLeadModal }) {
 
       <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="bg-white p-8 rounded-3xl border border-slate-200 shadow-xs space-y-6">
-          <h2 className="text-xl font-black text-[#082B57]">Comprehensive Comparison Matrix</h2>
+          <h2 className="text-xl font-black text-[#046C4E]">Comprehensive Comparison Matrix</h2>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse min-w-[550px]">
               <thead>
-                <tr className="bg-slate-50 text-[#082B57] font-bold uppercase border-b border-slate-200">
+                <tr className="bg-slate-50 text-[#046C4E] font-bold uppercase border-b border-slate-200">
                   <th className="p-3.5 rounded-l-xl">Feature</th>
-                  <th className="p-3.5 text-[#0752B8] bg-blue-50/70">Government Universities (TMA, SSMU, BSMI)</th>
-                  <th className="p-3.5 text-[#082B57] bg-slate-50 rounded-r-xl">Private Universities (CAU, EMU)</th>
+                  <th className="p-3.5 text-[#057A55] bg-blue-50/70">Government Universities (TMA, SSMU, BSMI)</th>
+                  <th className="p-3.5 text-[#046C4E] bg-slate-50 rounded-r-xl">Private Universities (CAU, EMU)</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 text-[#082B57]">
+              <tbody className="divide-y divide-slate-100 text-[#046C4E]">
                 <tr>
-                  <td className="p-3.5 font-bold text-[#082B57]">Annual Tuition Fee</td>
-                  <td className="p-3.5 font-bold text-[#0752B8]">$3,200 – $3,900 USD (~₹2.7L – ₹3.3L/yr)</td>
+                  <td className="p-3.5 font-bold text-[#046C4E]">Annual Tuition Fee</td>
+                  <td className="p-3.5 font-bold text-[#057A55]">$3,200 – $3,900 USD (~₹2.7L – ₹3.3L/yr)</td>
                   <td className="p-3.5 font-bold text-slate-800">$3,600 – $6,500 USD (~₹3.0L – ₹5.5L/yr)</td>
                 </tr>
                 <tr>
-                  <td className="p-3.5 font-bold text-[#082B57]">Historical Legacy</td>
+                  <td className="p-3.5 font-bold text-[#046C4E]">Historical Legacy</td>
                   <td className="p-3.5 text-slate-600">35 to 100+ years of medical tradition</td>
                   <td className="p-3.5 text-slate-600">Founded recently (2019 – 2021)</td>
                 </tr>
                 <tr>
-                  <td className="p-3.5 font-bold text-[#082B57]">Hospital Bed Capacity</td>
+                  <td className="p-3.5 font-bold text-[#046C4E]">Hospital Bed Capacity</td>
                   <td className="p-3.5 text-slate-600">2,000 to 3,500+ government clinical beds</td>
                   <td className="p-3.5 text-slate-600">1,000 to 1,500+ private tertiary beds</td>
                 </tr>
                 <tr>
-                  <td className="p-3.5 font-bold text-[#082B57]">Campus Infrastructure</td>
+                  <td className="p-3.5 font-bold text-[#046C4E]">Campus Infrastructure</td>
                   <td className="p-3.5 text-slate-600">Historic, grand campuses with modernized labs</td>
                   <td className="p-3.5 text-slate-600">Ultra-modern digital architecture & USMLE simulation labs</td>
                 </tr>
                 <tr>
-                  <td className="p-3.5 font-bold text-[#0B2C5A]">FMGL 2021 &amp; WDOMS Check</td>
+                  <td className="p-3.5 font-bold text-[#046C4E]">FMGL 2021 &amp; WDOMS Check</td>
                   <td className="p-3.5 text-slate-700 font-semibold">Verify WDOMS listing &amp; English-cohort confirmation individually</td>
                   <td className="p-3.5 text-slate-700 font-semibold">Non-governmental (e.g., IUTS, CAU, EMU): confirm WDOMS &amp; cohort language in writing</td>
                 </tr>
@@ -371,14 +380,14 @@ export function GovtVsPrivatePage({ onOpenLeadModal }) {
 
         {/* Uzbekistan vs Russia, Kazakhstan, Kyrgyzstan */}
         <div className="bg-white p-8 rounded-3xl border border-slate-200 shadow-xs space-y-5">
-          <h2 className="text-xl font-black text-[#0B2C5A]">Uzbekistan vs Russia, Kazakhstan &amp; Kyrgyzstan (2027 Comparison)</h2>
+          <h2 className="text-xl font-black text-[#046C4E]">Uzbekistan vs Russia, Kazakhstan &amp; Kyrgyzstan (2027 Comparison)</h2>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
             Indian students comparing MBBS abroad in 2027 typically weigh Uzbekistan against Russia, Kazakhstan, and Kyrgyzstan on course duration, travel time from New Delhi, climate, and NMC FMGL 2021 structure.
           </p>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse min-w-[600px]">
               <thead>
-                <tr className="bg-[#0B2C5A] text-white font-bold">
+                <tr className="bg-[#046C4E] text-white font-bold">
                   <th className="p-3">Parameter</th>
                   <th className="p-3">Uzbekistan</th>
                   <th className="p-3">Russia</th>
@@ -388,50 +397,50 @@ export function GovtVsPrivatePage({ onOpenLeadModal }) {
               </thead>
               <tbody className="divide-y divide-slate-200 text-slate-700">
                 <tr>
-                  <td className="p-3 font-bold text-[#0B2C5A]">Standard Duration</td>
+                  <td className="p-3 font-bold text-[#046C4E]">Standard Duration</td>
                   <td className="p-3">6 Years (5+1)</td>
                   <td className="p-3">6 Years (incl. internship)</td>
                   <td className="p-3">5–6 Years (check 54+12 mo. rule)</td>
                   <td className="p-3">5–6 Years (check 54+12 mo. rule)</td>
                 </tr>
                 <tr>
-                  <td className="p-3 font-bold text-[#0B2C5A]">Direct Flight (DEL)</td>
+                  <td className="p-3 font-bold text-[#046C4E]">Direct Flight (DEL)</td>
                   <td className="p-3">~3.5 hrs (DEL–TAS)</td>
                   <td className="p-3">~6.5–7 hrs (to Moscow)</td>
                   <td className="p-3">~3.5–4 hrs (Almaty/Astana)</td>
                   <td className="p-3">~3 hrs (Bishkek)</td>
                 </tr>
                 <tr>
-                  <td className="p-3 font-bold text-[#0B2C5A]">Language Verification</td>
+                  <td className="p-3 font-bold text-[#046C4E]">Language Verification</td>
                   <td className="p-3">Verify English cohort in writing</td>
                   <td className="p-3">Many bilingual/Russian tracks</td>
                   <td className="p-3">Verify English cohort in writing</td>
                   <td className="p-3">Verify English cohort in writing</td>
                 </tr>
                 <tr>
-                  <td className="p-3 font-bold text-[#0B2C5A]">NMC Caution</td>
+                  <td className="p-3 font-bold text-[#046C4E]">NMC Caution</td>
                   <td className="p-3" colSpan={4}>No country is blanket-approved; verify WDOMS, FMGL 2021 rules, and NMC 1 April 2026 alert criteria for the specific university.</td>
                 </tr>
               </tbody>
             </table>
           </div>
           <div className="flex flex-wrap gap-3 pt-2 text-xs font-bold">
-            <Link to="/universities/international-university-of-turkic-states-uzbekistan" className="text-[#D50032] underline">IUTS Tashkent Guide →</Link>
-            <Link to="/mbbs-in-uzbekistan" className="text-[#0B2C5A] underline">MBBS in Uzbekistan 2027 →</Link>
-            <Link to="/nmc-guidelines-for-mbbs-abroad" className="text-[#0B2C5A] underline">NMC / FMGL Checklist →</Link>
-            <Link to="/uzbekistan-mbbs-fees" className="text-[#0B2C5A] underline">Uzbekistan MBBS Fees →</Link>
-            <Link to="/uzbekistan-mbbs-eligibility" className="text-[#0B2C5A] underline">NEET &amp; Eligibility →</Link>
+            <Link to="/universities/international-university-of-turkic-states-uzbekistan" className="text-[#057A55] underline">IUTS Tashkent Guide →</Link>
+            <Link to="/mbbs-in-uzbekistan" className="text-[#046C4E] underline">MBBS in Uzbekistan 2027 →</Link>
+            <Link to="/nmc-guidelines-for-mbbs-abroad" className="text-[#046C4E] underline">NMC / FMGL Checklist →</Link>
+            <Link to="/uzbekistan-mbbs-fees" className="text-[#046C4E] underline">Uzbekistan MBBS Fees →</Link>
+            <Link to="/uzbekistan-mbbs-eligibility" className="text-[#046C4E] underline">NEET &amp; Eligibility →</Link>
           </div>
         </div>
 
         <div className="bg-blue-50/60 p-6 rounded-3xl border border-blue-200 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="text-xs text-slate-600">
-            <p className="font-bold text-[#0B2C5A]">Need personalized counselling on which fits your budget?</p>
+            <p className="font-bold text-[#046C4E]">Need personalized counselling on which fits your budget?</p>
             <p>Our advisors help you choose based on your NEET score, financial plan, and career aspirations.</p>
           </div>
           <button
             onClick={() => onOpenLeadModal("Govt vs Private University Guidance")}
-            className="px-5 py-2.5 bg-[#D50032] hover:bg-[#B00029] text-white font-bold rounded-xl text-xs transition-colors shrink-0 cursor-pointer shadow-xs active:scale-98"
+            className="px-5 py-2.5 bg-[#057A55] hover:bg-[#046C4E] text-white font-bold rounded-xl text-xs transition-colors shrink-0 cursor-pointer shadow-xs active:scale-98"
           >
             Get Free Guidance
           </button>

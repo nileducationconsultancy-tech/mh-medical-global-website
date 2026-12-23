@@ -95,12 +95,12 @@ export const universitiesData = [
       title: "International University of Turkic States (IUTS)",
       subtitle: "Study MBBS in Tashkent, Uzbekistan",
       statusText: "Direct University Partnership • Tashkent, Uzbekistan",
-      description: "International University of Turkic States (IUTS) is a premier international higher education institution in Tashkent, established under Presidential Decree No. PQ-24 in collaboration with Türkiye's Council of Higher Education (YÖK), offering General Medicine in academic partnership with premier Turkish faculties including Hacettepe University."
+      description: "International University of Turkic States (IUTS) is a non-governmental international higher education institution in Tashkent, established under Presidential Decree No. PQ-24, offering General Medicine (Davolash ishi)."
     },
 
     // 2. About Section
     about: {
-      content: "The International University of Turkic States (IUTS), known in Uzbek as Turkiy davlatlar xalqaro universiteti, is a prestigious international university located in Tashkent, Uzbekistan. Established pursuant to Presidential Decree No. PQ-24 on January 24, 2025, the university was founded through a historic bilateral partnership between the Republic of Uzbekistan and the Republic of Türkiye, coordinated with the Council of Higher Education of Türkiye (YÖK). IUTS offers high-demand academic disciplines including General Medicine (Davolash ishi) developed in close collaboration with premier Turkish institutions such as Hacettepe University. The institution is designed to cultivate globally competitive medical professionals with modern clinical training, international faculty exchanges, and English-medium coursework.",
+      content: "The International University of Turkic States (IUTS), known in Uzbek as Turkiy davlatlar xalqaro universiteti, is an international university located in Tashkent, Uzbekistan. Established pursuant to Presidential Decree No. PQ-24 on January 24, 2025, IUTS offers General Medicine (Davolash ishi) designed for clinical training in Tashkent.",
       history: "Officially founded in January 2025 under Presidential Decree PQ-24 signed by President Shavkat Mirziyoyev, representing a flagship initiative under the Organization of Turkic States framework.",
       location: "Located in the Uchtepa District of Tashkent, Uzbekistan (Kichik halqa yo'li street 3/3A), providing convenient access to the capital's modern municipal hospital network and urban transit infrastructure."
     },
@@ -111,7 +111,7 @@ export const universitiesData = [
       parentInstitution: "Ministry of Higher Education, Science and Innovations of Uzbekistan (Licensed)",
       ministryAffiliation: "Council of Higher Education of Türkiye (YÖK) Academic Cooperation",
       accreditation: "State Licensing in Republic of Uzbekistan (Decree PQ-24); WDOMS/FAIMER/ECFMG status requires independent verification before enrollment",
-      internationalListings: "Academic Collaboration with Hacettepe University (Türkiye); check WDOMS directory directly for program listing",
+      internationalListings: "Check WDOMS directory directly for program listing",
       nmcCompliance: "Students must qualify NEET-UG and independently verify all NMC FMGL 2021 rules (54-month coursework + 12-month internship at the same institution, English medium, and local licensure). MH Global Medical does not guarantee FMGE/NExT outcomes.",
       officialWebsite: "https://iuts.org.uz/eng"
     },
@@ -121,7 +121,7 @@ export const universitiesData = [
       { label: "University Type", value: "Non-Governmental International University" },
       { label: "Location", value: "Tashkent, Uzbekistan (Uchtepa District)" },
       { label: "Founded Under", value: "Presidential Decree PQ-24 (January 2025)" },
-      { label: "Academic Partner", value: "Hacettepe University (Türkiye) & Turkish YÖK" },
+      { label: "Charter", value: "Presidential Decree PQ-24 (January 2025)" },
       { label: "Medical Program", value: "General Medicine (Davolash Ishi / MD Physician)" },
       { label: "Program Duration", value: "6 Years (5 Years Academic + 1 Year Internship)" },
       { label: "Medium of Instruction", value: "English, Turkish & Uzbek (per iuts.org.uz/eng)" },
@@ -135,7 +135,7 @@ export const universitiesData = [
     // 5. Advantages
     advantages: [
       "Direct University Partnership: MH Global Medical coordinates directly with IUTS for transparent application handling.",
-      "International Academic Benchmarking: Academic collaboration with Türkiye's Hacettepe University under YÖK coordination.",
+      "Structured General Medicine Curriculum: 6-year MD Physician pathway (54 months study + 12 months internship).",
       "Prime Capital City Setting: Located in Tashkent with modern urban amenities and ~3.5-hour direct flights from New Delhi.",
       "Multilingual Academic Environment: Official site lists English, Turkish, and Uzbek; confirm written English-medium cohort commitment before fee payment.",
       "Modern Facilities: Newly equipped lecture theatres, anatomy and diagnostic laboratories, and student study spaces.",
@@ -314,7 +314,7 @@ export const universitiesData = [
     ],
     pros: [
       "Direct institutional partnership with MH Global Medical for transparent admissions.",
-      "International academic collaboration with premier Turkish institutions including Hacettepe University.",
+      "Structured General Medicine curriculum in Tashkent under Presidential Decree PQ-24.",
       "Capital city advantages in Tashkent with modern clinical and urban infrastructure.",
       "100% English-medium curriculum for international students."
     ],

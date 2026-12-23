@@ -21,7 +21,9 @@ import {
   ArrowRight,
   Clock,
   Compass,
-  Check
+  Check,
+  User,
+  CheckSquare
 } from "lucide-react";
 import SEOHead from "../components/common/SEOHead";
 import BannerBackground from "../components/common/BannerBackground";
@@ -30,15 +32,13 @@ import { submitToGoogleSheet } from "../services/googleSheetService";
 import { track } from "../utils/analytics";
 
 export function ContactPage({ onOpenLeadModal }) {
-  // Form State
+  // Form State (matching site-wide 5-field counselling form)
   const [formData, setFormData] = useState({
     fullName: "",
-    countryCode: "+91",
     phone: "",
-    email: "",
-    interestedIn: "MBBS in Uzbekistan",
-    neetStatus: "Qualified (NEET 2024 / 2025 / 2026)",
-    message: "",
+    neetStatus: "Qualified",
+    preferredUniversity: "International University of Turkic States (IUTS), Tashkent",
+    city: "",
     honeypot: "" // Spam protection honeypot
   });
 
@@ -60,20 +60,6 @@ export function ContactPage({ onOpenLeadModal }) {
     if (el) {
       el.scrollIntoView({ behavior: "smooth", block: "start" });
     }
-  };
-
-  // Indian & International mobile validation
-  const validatePhone = (code, number) => {
-    const cleanNumber = number.replace(/[\s-]/g, "");
-    if (code === "+91") {
-      return /^[6-9]\d{9}$/.test(cleanNumber);
-    }
-    return /^\d{7,14}$/.test(cleanNumber);
-  };
-
-  const validateEmail = (email) => {
-    if (!email || !email.trim()) return true; // Optional field
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
   };
 
   const handleChange = (e) => {
@@ -98,24 +84,12 @@ export function ContactPage({ onOpenLeadModal }) {
 
     const errors = {};
     if (!formData.fullName.trim() || formData.fullName.trim().length < 2) {
-      errors.fullName = "Please enter your full name (minimum 2 characters)";
+      errors.fullName = "Please enter the student's full name";
     }
 
-    if (!formData.phone.trim()) {
-      errors.phone = "Mobile number is required";
-    } else if (!validatePhone(formData.countryCode, formData.phone)) {
-      errors.phone =
-        formData.countryCode === "+91"
-          ? "Please enter a valid 10-digit Indian mobile number (e.g. 9876543210)"
-          : "Please enter a valid mobile number with digits only";
-    }
-
-    if (formData.email && !validateEmail(formData.email)) {
-      errors.email = "Please enter a valid email address";
-    }
-
-    if (!formData.message.trim() || formData.message.trim().length < 5) {
-      errors.message = "Please enter a short message describing your enquiry (minimum 5 characters)";
+    const digits = formData.phone.replace(/\D/g, "");
+    if (!formData.phone.trim() || digits.length < 10) {
+      errors.phone = "Please enter a valid 10-digit WhatsApp / Mobile number";
     }
 
     if (Object.keys(errors).length > 0) {
@@ -128,25 +102,25 @@ export function ContactPage({ onOpenLeadModal }) {
     try {
       track("lead_form_submitted", {
         source: "Contact Us Page Form",
-        interestedIn: formData.interestedIn,
-        neetStatus: formData.neetStatus
+        preferred_university: formData.preferredUniversity,
+        neet_status: formData.neetStatus
       });
       track("generate_lead", {
         source: "Contact Us Page Form"
       });
 
-      const fullMobile = `${formData.countryCode} ${formData.phone.trim()}`;
-      const combinedMessage = `[Interested In: ${formData.interestedIn}] [NEET: ${formData.neetStatus}] ${formData.message.trim()}`;
-
       await submitToGoogleSheet({
         name: formData.fullName.trim(),
-        phone: fullMobile,
-        email: formData.email.trim(),
-        preferredUniversity: formData.interestedIn,
+        phone: formData.phone.trim(),
+        whatsapp: formData.phone.trim(),
+        city: formData.city.trim(),
+        state: formData.city.trim(),
+        preferredUniversity: formData.preferredUniversity,
         neetStatus: formData.neetStatus,
+        budget: "₹20L - ₹25L",
         source: "Contact Us Page Form",
-        sourceCta: "Contact Us Page Inquiry Form",
-        message: combinedMessage
+        sourcePage: "/contact",
+        message: `Enquiry for ${formData.preferredUniversity}`
       });
 
       setSubmitSuccess(true);
@@ -163,12 +137,10 @@ export function ContactPage({ onOpenLeadModal }) {
   const handleResetForm = () => {
     setFormData({
       fullName: "",
-      countryCode: "+91",
       phone: "",
-      email: "",
-      interestedIn: "MBBS in Uzbekistan",
-      neetStatus: "Qualified (NEET 2024 / 2025 / 2026)",
-      message: "",
+      neetStatus: "Qualified",
+      preferredUniversity: "International University of Turkic States (IUTS), Tashkent",
+      city: "",
       honeypot: ""
     });
     setFormErrors({});
@@ -349,23 +321,21 @@ export function ContactPage({ onOpenLeadModal }) {
       />
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#082653] via-[#0E438D] to-[#1556A0] text-white py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-b border-[#082653]/60">
-        <BannerBackground
-          image="/collageimages/banner-3.png"
-          washGradient="from-[#082653]/85 via-[#0E438D]/80 to-[#1556A0]/85"
-        />
+      <section className="relative overflow-hidden bg-linear-to-br from-[#0B2C5A] via-[#046C4E] to-[#0A7866] text-white py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-b border-white/15">
+        <div className="pointer-events-none absolute -top-24 -right-20 w-80 h-80 rounded-full bg-[#B8441E]/25 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-24 -left-16 w-80 h-80 rounded-full bg-[#0B63A8]/30 blur-3xl" />
 
         <div className="relative max-w-4xl mx-auto text-center space-y-5 z-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-blue-100 text-xs font-bold uppercase tracking-wider border border-white/20 backdrop-blur-xs">
-            <Sparkles className="w-3.5 h-3.5 text-blue-200" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/12 text-[#A7F3D0] text-xs font-extrabold uppercase tracking-wider border border-white/20 backdrop-blur-xs">
+            <Sparkles className="w-3.5 h-3.5 text-[#A7F3D0]" />
             <span>GET IN TOUCH</span>
           </div>
 
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-tight">
-            Let's Start Your Medical Journey
+            Let&apos;s Start Your Medical Journey
           </h1>
 
-          <p className="text-sm sm:text-base lg:text-lg text-slate-100 max-w-2xl mx-auto font-normal leading-relaxed">
+          <p className="text-sm sm:text-base lg:text-lg text-emerald-100/90 max-w-2xl mx-auto font-normal leading-relaxed">
             Have questions about studying MBBS abroad? Connect with our experienced counselling team
             for guidance on universities, eligibility, admissions and documentation.
           </p>
@@ -378,16 +348,16 @@ export function ContactPage({ onOpenLeadModal }) {
                   ? onOpenLeadModal("Talk to Our Counsellor (Contact Hero)")
                   : scrollToForm()
               }
-              className="px-6 py-3 rounded-xl bg-[#D71946] hover:bg-[#B8153B] text-white font-bold text-xs sm:text-sm transition-all shadow-lg hover:shadow-xl cursor-pointer flex items-center gap-2 border-b-2 border-[#8F0E2C]"
+              className="px-6 py-3 rounded-xl bg-white hover:bg-[#ECFDF5] text-[#0B2C5A] font-extrabold text-xs sm:text-sm transition-all shadow-lg hover:shadow-xl cursor-pointer flex items-center gap-2"
             >
               <span>Talk to Our Counsellor</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4 text-[#046C4E]" />
             </button>
 
             <button
               type="button"
               onClick={scrollToForm}
-              className="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm transition-all border border-white/30 backdrop-blur-xs cursor-pointer"
+              className="px-6 py-3 rounded-xl bg-white/12 hover:bg-white/20 text-white font-bold text-xs sm:text-sm transition-all border border-white/25 backdrop-blur-xs cursor-pointer"
             >
               Send an Enquiry
             </button>
@@ -396,21 +366,21 @@ export function ContactPage({ onOpenLeadModal }) {
       </section>
 
       {/* Main Content: Contact Cards & Inquiry Form Grid */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 sm:-mt-10 relative z-20 pb-16">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Column: Contact Information Cards (5 cols) */}
-          <div className="lg:col-span-5 space-y-6">
+          <div className="lg:col-span-5 space-y-5">
             {/* Office Address Card */}
-            <div className="bg-white p-6 sm:p-7 rounded-3xl border border-[#D9E2EC] shadow-sm hover:shadow-md transition-shadow space-y-5">
-              <div className="flex items-center gap-3 pb-3 border-b border-[#D9E2EC]">
-                <div className="w-11 h-11 rounded-2xl bg-[#EBF3FA] text-[#082653] flex items-center justify-center shrink-0">
-                  <MapPin className="w-5 h-5 text-[#082653]" />
+            <div className="bg-linear-to-b from-[#E3F2EE] via-[#F2F9F7] to-white p-6 rounded-3xl border border-[#CFE5DF] shadow-sm hover:shadow-md transition-shadow space-y-4">
+              <div className="flex items-center gap-3 pb-3 border-b border-[#CFE5DF]">
+                <div className="w-11 h-11 rounded-2xl bg-[#046C4E] text-white flex items-center justify-center shrink-0 shadow-2xs">
+                  <MapPin className="w-5 h-5" />
                 </div>
                 <div>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
+                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#0A7866]">
                     Visit Our Head Office
                   </span>
-                  <h2 className="text-base sm:text-lg font-black text-[#082653]">
+                  <h2 className="text-base sm:text-lg font-black text-[#0B2C5A]">
                     India Head Office
                   </h2>
                 </div>
@@ -421,10 +391,10 @@ export function ContactPage({ onOpenLeadModal }) {
                   href={mapsSearchUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group block text-xs sm:text-sm text-[#172B4D] hover:text-[#1556A0] leading-relaxed transition-colors"
+                  className="group block text-xs sm:text-sm text-[#0B2C5A] leading-relaxed transition-colors"
                   title="Click to view on Google Maps"
                 >
-                  <p className="font-bold text-[#082653] group-hover:underline">
+                  <p className="font-extrabold text-[#0B2C5A] group-hover:underline">
                     G-4, Maan House, School Block,
                   </p>
                   <p className="text-[#475569]">Shakarpur, New Delhi, Delhi 110092, India</p>
@@ -435,43 +405,43 @@ export function ContactPage({ onOpenLeadModal }) {
                     href={mapsSearchUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#EBF3FA] hover:bg-[#DCEBF7] text-[#082653] text-xs font-bold transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white hover:bg-[#ECFDF5] text-[#046C4E] border border-[#CFE5DF] text-xs font-bold transition-colors cursor-pointer shadow-2xs"
                   >
-                    <Compass className="w-3.5 h-3.5 text-[#1556A0]" />
+                    <Compass className="w-3.5 h-3.5 text-[#057A55]" />
                     <span>Get Directions</span>
-                    <ExternalLink className="w-3 h-3 text-[#64748B]" />
+                    <ExternalLink className="w-3 h-3 text-slate-400" />
                   </a>
                 </div>
               </div>
             </div>
 
             {/* Direct Calling & WhatsApp Helpline Card */}
-            <div className="bg-white p-6 sm:p-7 rounded-3xl border border-[#D9E2EC] shadow-sm hover:shadow-md transition-shadow space-y-4">
-              <div className="flex items-center gap-3 pb-3 border-b border-[#D9E2EC]">
-                <div className="w-11 h-11 rounded-2xl bg-[#EBF3FA] text-[#082653] flex items-center justify-center shrink-0">
-                  <Phone className="w-5 h-5 text-[#082653]" />
+            <div className="bg-linear-to-b from-[#FAEAE3] via-[#FDF6F2] to-white p-6 rounded-3xl border border-[#F0D5C8] shadow-sm hover:shadow-md transition-shadow space-y-4">
+              <div className="flex items-center gap-3 pb-3 border-b border-[#F0D5C8]">
+                <div className="w-11 h-11 rounded-2xl bg-[#B8441E] text-white flex items-center justify-center shrink-0 shadow-2xs">
+                  <Phone className="w-5 h-5" />
                 </div>
                 <div>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
+                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#B8441E]">
                     Direct Calling &amp; WhatsApp
                   </span>
-                  <h3 className="text-base sm:text-lg font-black text-[#082653]">
+                  <h3 className="text-base sm:text-lg font-black text-[#0B2C5A]">
                     Admissions Helpline
                   </h3>
                 </div>
               </div>
 
               <div className="space-y-3">
-                <p className="text-xs text-[#64748B]">
+                <p className="text-xs text-[#475569] leading-relaxed">
                   Speak directly with senior medical education advisors or request university brochures on WhatsApp:
                 </p>
 
                 <div className="flex flex-wrap gap-2.5 pt-1">
                   <a
                     href="tel:+919310648055"
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#082653] hover:bg-[#1556A0] text-white text-xs font-bold transition-all shadow-xs cursor-pointer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#046C4E] hover:bg-[#03543F] text-white text-xs font-bold transition-all shadow-xs cursor-pointer"
                   >
-                    <Phone className="w-3.5 h-3.5 text-blue-200" />
+                    <Phone className="w-3.5 h-3.5 text-[#A7F3D0]" />
                     <span>Call +91 93106 48055</span>
                   </a>
 
@@ -488,59 +458,57 @@ export function ContactPage({ onOpenLeadModal }) {
               </div>
             </div>
 
-            {/* Official Email Card */}
-            <div className="bg-white p-6 sm:p-7 rounded-3xl border border-[#D9E2EC] shadow-sm hover:shadow-md transition-shadow space-y-4">
-              <div className="flex items-center gap-3 pb-3 border-b border-[#D9E2EC]">
-                <div className="w-11 h-11 rounded-2xl bg-[#EBF3FA] text-[#082653] flex items-center justify-center shrink-0">
-                  <Mail className="w-5 h-5 text-[#082653]" />
+            {/* Official Email & Advisory Hours Card */}
+            <div className="bg-linear-to-b from-[#E5F0F9] via-[#F4F9FD] to-white p-6 rounded-3xl border border-[#CFE0EE] shadow-sm hover:shadow-md transition-shadow space-y-4">
+              <div className="flex items-center gap-3 pb-3 border-b border-[#CFE0EE]">
+                <div className="w-11 h-11 rounded-2xl bg-[#0B63A8] text-white flex items-center justify-center shrink-0 shadow-2xs">
+                  <Mail className="w-5 h-5" />
                 </div>
                 <div>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
-                    Written Correspondence
+                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#0B63A8]">
+                    Email &amp; Office Hours
                   </span>
-                  <h3 className="text-base sm:text-lg font-black text-[#082653]">
-                    Official Email
+                  <h3 className="text-base sm:text-lg font-black text-[#0B2C5A]">
+                    Official Correspondence
                   </h3>
                 </div>
               </div>
 
-              <div className="space-y-2">
-                <p className="text-xs text-[#64748B]">
-                  Send admissions queries, eligibility documents, or prospectus requests:
-                </p>
-                <a
-                  href="mailto:mhglobalmedical@gmail.com"
-                  className="inline-flex items-center gap-2 text-sm sm:text-base font-bold text-[#1556A0] hover:text-[#082653] hover:underline break-all transition-colors"
-                >
-                  <span>mhglobalmedical@gmail.com</span>
-                </a>
-              </div>
-            </div>
-
-            {/* Office & Counselling Hours */}
-            <div className="bg-white p-6 sm:p-7 rounded-3xl border border-[#D9E2EC] shadow-sm space-y-3">
-              <div className="flex items-center gap-2.5 text-[#082653]">
-                <Clock className="w-4 h-4 text-[#1556A0]" />
-                <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider">
-                  Counseling & Advisory Hours
-                </h4>
-              </div>
-              <div className="space-y-1.5 text-xs text-[#475569] leading-relaxed">
-                <div className="flex items-center justify-between py-1 border-b border-slate-100">
-                  <span className="font-semibold text-[#172B4D]">Monday – Saturday:</span>
-                  <span className="text-[#082653] font-bold">9:30 AM – 7:00 PM IST</span>
+              <div className="space-y-3">
+                <div>
+                  <p className="text-xs text-[#475569] mb-1">
+                    Send admissions queries, eligibility documents, or prospectus requests:
+                  </p>
+                  <a
+                    href="mailto:mhglobalmedical@gmail.com"
+                    className="inline-flex items-center gap-2 text-sm sm:text-base font-extrabold text-[#0B63A8] hover:underline break-all transition-colors"
+                  >
+                    <span>mhglobalmedical@gmail.com</span>
+                  </a>
                 </div>
-                <div className="flex items-center justify-between py-1">
-                  <span className="font-semibold text-[#172B4D]">Sunday:</span>
-                  <span className="text-slate-500 italic">Online enquiries answered next business day</span>
+
+                <div className="pt-2.5 border-t border-[#CFE0EE] space-y-1.5 text-xs text-[#475569]">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-semibold text-[#0B2C5A] flex items-center gap-1.5">
+                      <Clock className="w-3.5 h-3.5 text-[#0B63A8]" />
+                      Mon – Sat:
+                    </span>
+                    <span className="text-[#046C4E] font-extrabold">9:30 AM – 7:00 PM IST</span>
+                  </div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-semibold text-[#0B2C5A]">Sunday:</span>
+                    <span className="text-slate-500 italic">Answered next business day</span>
+                  </div>
                 </div>
               </div>
             </div>
 
             {/* Transparency & Regulatory Note */}
-            <div className="p-5 rounded-2xl bg-[#EBF3FA]/70 border border-[#D9E2EC] space-y-2">
-              <div className="flex items-center gap-2 text-[#082653] font-bold text-xs">
-                <ShieldCheck className="w-4 h-4 text-[#1556A0] shrink-0" />
+            <div className="p-5 rounded-3xl bg-linear-to-b from-[#EAE0D1] to-[#F7F3EC] border border-[#D8CBB8] space-y-2 shadow-2xs">
+              <div className="flex items-center gap-2.5 text-[#0B2C5A] font-extrabold text-xs">
+                <div className="w-7 h-7 rounded-lg bg-[#6B4C2C] text-white flex items-center justify-center shrink-0">
+                  <ShieldCheck className="w-4 h-4" />
+                </div>
                 <span>Ethical Medical Admissions Protocol</span>
               </div>
               <p className="text-[11px] text-[#475569] leading-relaxed">
@@ -554,19 +522,19 @@ export function ContactPage({ onOpenLeadModal }) {
           {/* Right Column: Inquiry Form – Conversion Focused (7 cols) */}
           <div
             id="inquiry-form"
-            className="lg:col-span-7 bg-white p-7 sm:p-9 rounded-3xl border border-[#D9E2EC] shadow-sm scroll-mt-24"
+            className="lg:col-span-7 bg-white rounded-3xl border border-[#CFE5DF] shadow-md p-6 sm:p-8 lg:p-9 scroll-mt-24"
           >
             {submitSuccess ? (
               <div className="text-center py-10 sm:py-14 space-y-5 animate-in fade-in duration-300">
-                <div className="w-16 h-16 bg-[#EBF3FA] text-[#082653] rounded-full flex items-center justify-center mx-auto border-2 border-[#1556A0]">
-                  <CheckCircle2 className="w-9 h-9 text-[#1556A0]" />
+                <div className="w-16 h-16 bg-[#ECFDF5] text-[#046C4E] rounded-full flex items-center justify-center mx-auto border-2 border-[#046C4E]">
+                  <CheckCircle2 className="w-9 h-9 text-[#046C4E]" />
                 </div>
                 <div className="space-y-2 max-w-md mx-auto">
-                  <h3 className="text-xl sm:text-2xl font-black text-[#082653]">
+                  <h3 className="text-xl sm:text-2xl font-black text-[#046C4E]">
                     Enquiry Received Successfully!
                   </h3>
                   <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
-                    Thank you, <strong className="text-[#082653]">{formData.fullName}</strong>. Our
+                    Thank you, <strong className="text-[#046C4E]">{formData.fullName}</strong>. Our
                     senior medical admissions advisor has received your request and will reach out to
                     you shortly with verified eligibility guidelines, official prospectuses, and
                     detailed 6-year fee structures.
@@ -577,7 +545,7 @@ export function ContactPage({ onOpenLeadModal }) {
                   <button
                     type="button"
                     onClick={handleResetForm}
-                    className="px-5 py-2.5 rounded-xl border border-[#D9E2EC] bg-[#F7F9FC] hover:bg-slate-100 text-[#082653] text-xs font-bold transition-colors cursor-pointer"
+                    className="px-5 py-2.5 rounded-xl border border-[#E5E7EB] bg-[#F7F9FC] hover:bg-slate-100 text-[#046C4E] text-xs font-bold transition-colors cursor-pointer"
                   >
                     Submit Another Enquiry
                   </button>
@@ -585,11 +553,11 @@ export function ContactPage({ onOpenLeadModal }) {
               </div>
             ) : (
               <form onSubmit={handleSubmit} noValidate className="space-y-5">
-                <div className="space-y-1.5 pb-2 border-b border-[#D9E2EC]">
+                <div className="space-y-1.5 pb-2 border-b border-[#E5E7EB]">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-[#D71946]">
                     Direct Admissions Desk
                   </span>
-                  <h3 className="text-xl sm:text-2xl font-black text-[#082653]">
+                  <h3 className="text-xl sm:text-2xl font-black text-[#046C4E]">
                     Send Us an Enquiry
                   </h3>
                   <p className="text-xs text-[#64748B]">
@@ -622,27 +590,29 @@ export function ContactPage({ onOpenLeadModal }) {
                   />
                 </div>
 
-                {/* Row 1: Full Name & Mobile */}
+                {/* Row 1: Student Full Name & Mobile / WhatsApp No. */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label
                       htmlFor="fullName"
-                      className="block text-xs font-bold text-[#082653] mb-1.5"
+                      className="flex items-center gap-1.5 text-xs font-bold text-[#111827] mb-1.5"
                     >
-                      Full Name <span className="text-[#D71946]">*</span>
+                      <User className="w-3.5 h-3.5 text-[#057A55]" />
+                      <span>Student Full Name</span>
+                      <span className="text-[#057A55] font-bold">*</span>
                     </label>
                     <input
                       id="fullName"
                       name="fullName"
                       type="text"
                       required
-                      placeholder="e.g. Rahul Sharma"
+                      placeholder="e.g. Priya Sharma"
                       value={formData.fullName}
                       onChange={handleChange}
                       aria-required="true"
                       aria-invalid={!!formErrors.fullName}
-                      className={`w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border bg-[#F7F9FC] text-[#172B4D] focus:bg-white focus:ring-2 focus:ring-[#1556A0] focus:outline-hidden transition-all ${
-                        formErrors.fullName ? "border-red-400 bg-red-50/30" : "border-[#D9E2EC]"
+                      className={`w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border bg-[#F8FAFC] text-slate-900 placeholder:text-slate-400 focus:bg-white focus:ring-2 focus:ring-[#057A55] focus:outline-hidden transition-all ${
+                        formErrors.fullName ? "border-red-400 bg-red-50/30" : "border-slate-200"
                       }`}
                     />
                     {formErrors.fullName && (
@@ -656,42 +626,33 @@ export function ContactPage({ onOpenLeadModal }) {
                   <div>
                     <label
                       htmlFor="phone"
-                      className="block text-xs font-bold text-[#082653] mb-1.5"
+                      className="flex items-center gap-1.5 text-xs font-bold text-[#111827] mb-1.5"
                     >
-                      Mobile Number <span className="text-[#D71946]">*</span>
+                      <Phone className="w-3.5 h-3.5 text-[#057A55]" />
+                      <span>Mobile / WhatsApp No.</span>
+                      <span className="text-[#057A55] font-bold">*</span>
                     </label>
-                    <div className="flex gap-2">
-                      <select
-                        name="countryCode"
-                        value={formData.countryCode}
-                        onChange={handleChange}
-                        aria-label="Country Code"
-                        className="w-20 shrink-0 text-xs sm:text-sm px-2 py-2.5 rounded-xl border border-[#D9E2EC] bg-[#F7F9FC] text-[#082653] font-bold focus:bg-white focus:ring-2 focus:ring-[#1556A0] focus:outline-hidden cursor-pointer"
-                      >
-                        <option value="+91">+91 (IN)</option>
-                        <option value="+998">+998 (UZ)</option>
-                        <option value="+996">+996 (KG)</option>
-                        <option value="+971">+971 (AE)</option>
-                        <option value="+1">+1 (US)</option>
-                      </select>
-                      <div className="flex-1">
-                        <input
-                          id="phone"
-                          name="phone"
-                          type="tel"
-                          required
-                          placeholder={
-                            formData.countryCode === "+91" ? "10-digit number" : "Mobile number"
-                          }
-                          value={formData.phone}
-                          onChange={handleChange}
-                          aria-required="true"
-                          aria-invalid={!!formErrors.phone}
-                          className={`w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border bg-[#F7F9FC] text-[#172B4D] focus:bg-white focus:ring-2 focus:ring-[#1556A0] focus:outline-hidden transition-all ${
-                            formErrors.phone ? "border-red-400 bg-red-50/30" : "border-[#D9E2EC]"
-                          }`}
-                        />
+                    <div
+                      className={`flex items-center rounded-xl border bg-[#F8FAFC] focus-within:ring-2 focus-within:ring-[#057A55] focus-within:bg-white transition-all overflow-hidden ${
+                        formErrors.phone ? "border-red-400 bg-red-50/30" : "border-slate-200"
+                      }`}
+                    >
+                      <div className="flex items-center gap-1 pl-3 pr-2 py-2.5 text-xs font-bold text-slate-700 shrink-0 border-r border-slate-200 bg-slate-50">
+                        <span className="text-sm leading-none">IN</span>
+                        <ChevronDown className="w-3 h-3 text-slate-400" />
                       </div>
+                      <input
+                        id="phone"
+                        name="phone"
+                        type="tel"
+                        required
+                        placeholder="+91 93106 48055"
+                        value={formData.phone}
+                        onChange={handleChange}
+                        aria-required="true"
+                        aria-invalid={!!formErrors.phone}
+                        className="w-full text-xs sm:text-sm px-3 py-2.5 bg-transparent text-slate-900 placeholder:text-slate-400 focus:outline-hidden"
+                      />
                     </div>
                     {formErrors.phone && (
                       <p className="text-[11px] text-red-600 mt-1 flex items-center gap-1 font-medium">
@@ -702,118 +663,80 @@ export function ContactPage({ onOpenLeadModal }) {
                   </div>
                 </div>
 
-                {/* Row 2: Email & Interested In */}
+                {/* Row 2: NEET Status & Preferred University */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label
-                      htmlFor="email"
-                      className="block text-xs font-bold text-[#082653] mb-1.5"
+                      htmlFor="neetStatus"
+                      className="flex items-center gap-1.5 text-xs font-bold text-[#111827] mb-1.5"
                     >
-                      Email Address <span className="text-slate-400 font-normal">(Optional)</span>
+                      <CheckSquare className="w-3.5 h-3.5 text-[#057A55] shrink-0" />
+                      <span>NEET Status</span>
                     </label>
-                    <input
-                      id="email"
-                      name="email"
-                      type="email"
-                      placeholder="e.g. rahul@example.com"
-                      value={formData.email}
+                    <select
+                      id="neetStatus"
+                      name="neetStatus"
+                      value={formData.neetStatus}
                       onChange={handleChange}
-                      aria-invalid={!!formErrors.email}
-                      className={`w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border bg-[#F7F9FC] text-[#172B4D] focus:bg-white focus:ring-2 focus:ring-[#1556A0] focus:outline-hidden transition-all ${
-                        formErrors.email ? "border-red-400 bg-red-50/30" : "border-[#D9E2EC]"
-                      }`}
-                    />
-                    {formErrors.email && (
-                      <p className="text-[11px] text-red-600 mt-1 flex items-center gap-1 font-medium">
-                        <AlertCircle className="w-3 h-3 shrink-0" />
-                        {formErrors.email}
-                      </p>
-                    )}
+                      className="w-full text-xs sm:text-sm px-3 py-2.5 rounded-xl border border-slate-200 bg-[#F8FAFC] text-slate-900 focus:bg-white focus:ring-2 focus:ring-[#057A55] focus:outline-hidden cursor-pointer"
+                    >
+                      <option value="Qualified">Qualified</option>
+                      <option value="Appearing (2026/2027)">Appearing (2026/2027)</option>
+                      <option value="Not Qualified">Not Qualified</option>
+                      <option value="Exempt / NRI">Exempt / NRI</option>
+                    </select>
                   </div>
 
                   <div>
                     <label
-                      htmlFor="interestedIn"
-                      className="block text-xs font-bold text-[#082653] mb-1.5"
+                      htmlFor="preferredUniversity"
+                      className="flex items-center gap-1.5 text-xs font-bold text-[#111827] mb-1.5"
                     >
-                      Interested In <span className="text-[#D71946]">*</span>
+                      <Building2 className="w-3.5 h-3.5 text-[#057A55] shrink-0" />
+                      <span>Preferred University</span>
                     </label>
                     <select
-                      id="interestedIn"
-                      name="interestedIn"
-                      value={formData.interestedIn}
+                      id="preferredUniversity"
+                      name="preferredUniversity"
+                      value={formData.preferredUniversity}
                       onChange={handleChange}
-                      className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-[#D9E2EC] bg-[#F7F9FC] text-[#172B4D] focus:bg-white focus:ring-2 focus:ring-[#1556A0] focus:outline-hidden cursor-pointer"
+                      className="w-full text-xs sm:text-sm px-3 py-2.5 rounded-xl border border-slate-200 bg-[#F8FAFC] text-slate-900 focus:bg-white focus:ring-2 focus:ring-[#057A55] focus:outline-hidden cursor-pointer"
                     >
-                      <option value="MBBS in Uzbekistan">MBBS in Uzbekistan</option>
-                      <option value="MBBS in KYRGYZSTAN">MBBS in KYRGYZSTAN</option>
-                      <option value="MBBS in Other Countries">MBBS in Other Countries</option>
-                      <option value="General Admission Enquiry">General Admission Enquiry</option>
+                      <option value="International University of Turkic States (IUTS), Tashkent">
+                        International University of Turkic States (IUTS), Tashkent
+                      </option>
+                      <option value="Undecided / Need Counsellor Suggestion">
+                        Undecided / Need Counsellor Suggestion
+                      </option>
                     </select>
                   </div>
                 </div>
 
-                {/* Row 3: NEET Qualification Status */}
+                {/* Row 3: Your City / State (Optional) */}
                 <div>
                   <label
-                    htmlFor="neetStatus"
-                    className="block text-xs font-bold text-[#082653] mb-1.5"
+                    htmlFor="city"
+                    className="flex items-center gap-1.5 text-xs font-bold text-[#111827] mb-1.5"
                   >
-                    NEET Qualification Status
+                    <MapPin className="w-3.5 h-3.5 text-[#057A55]" />
+                    <span>Your City / State (Optional)</span>
                   </label>
-                  <select
-                    id="neetStatus"
-                    name="neetStatus"
-                    value={formData.neetStatus}
+                  <input
+                    id="city"
+                    name="city"
+                    type="text"
+                    placeholder="e.g. Jaipur, Rajasthan"
+                    value={formData.city}
                     onChange={handleChange}
-                    className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-[#D9E2EC] bg-[#F7F9FC] text-[#172B4D] focus:bg-white focus:ring-2 focus:ring-[#1556A0] focus:outline-hidden cursor-pointer"
-                  >
-                    <option value="Qualified (NEET 2024 / 2025 / 2026)">
-                      Qualified (NEET 2024 / 2025 / 2026)
-                    </option>
-                    <option value="Appearing for NEET 2026">Appearing for NEET 2026</option>
-                    <option value="Planning for NEET 2027">Planning for NEET 2027</option>
-                    <option value="Not Qualified / General Admission Guidance">
-                      Not Qualified / General Admission Guidance
-                    </option>
-                  </select>
-                </div>
-
-                {/* Row 4: Message */}
-                <div>
-                  <label
-                    htmlFor="message"
-                    className="block text-xs font-bold text-[#082653] mb-1.5"
-                  >
-                    Your Message <span className="text-[#D71946]">*</span>
-                  </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    rows={4}
-                    required
-                    placeholder="Tell us about your university preference, expected budget, state, or specific questions about hostel, mess, or NMC eligibility..."
-                    value={formData.message}
-                    onChange={handleChange}
-                    aria-required="true"
-                    aria-invalid={!!formErrors.message}
-                    className={`w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border bg-[#F7F9FC] text-[#172B4D] focus:bg-white focus:ring-2 focus:ring-[#1556A0] focus:outline-hidden transition-all resize-y ${
-                      formErrors.message ? "border-red-400 bg-red-50/30" : "border-[#D9E2EC]"
-                    }`}
-                  ></textarea>
-                  {formErrors.message && (
-                    <p className="text-[11px] text-red-600 mt-1 flex items-center gap-1 font-medium">
-                      <AlertCircle className="w-3 h-3 shrink-0" />
-                      {formErrors.message}
-                    </p>
-                  )}
+                    className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#F8FAFC] text-slate-900 placeholder:text-slate-400 focus:bg-white focus:ring-2 focus:ring-[#057A55] focus:outline-hidden transition-all"
+                  />
                 </div>
 
                 {/* Submit Button */}
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-3.5 px-6 rounded-xl bg-[#082653] hover:bg-[#1556A0] text-white font-bold text-xs sm:text-sm transition-all shadow-md hover:shadow-lg disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-2 border-b-2 border-[#D71946]"
+                  className="w-full py-3.5 px-6 rounded-xl bg-[#046C4E] hover:bg-[#046C4E] text-white font-bold text-xs sm:text-sm transition-all shadow-md hover:shadow-lg disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-2 border-b-2 border-[#D71946]"
                 >
                   {isSubmitting ? (
                     <>
@@ -840,13 +763,13 @@ export function ContactPage({ onOpenLeadModal }) {
 
       {/* Google Maps Section */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-        <div className="bg-white rounded-3xl border border-[#D9E2EC] shadow-sm overflow-hidden">
-          <div className="p-6 sm:p-8 border-b border-[#D9E2EC] flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="bg-white rounded-3xl border border-[#E5E7EB] shadow-sm overflow-hidden">
+          <div className="p-6 sm:p-8 border-b border-[#E5E7EB] flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="space-y-1">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#1556A0]">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#046C4E]">
                 Interactive Location Map
               </span>
-              <h2 className="text-xl sm:text-2xl font-black text-[#082653]">
+              <h2 className="text-xl sm:text-2xl font-black text-[#046C4E]">
                 Find MH Global Medical in New Delhi
               </h2>
               <p className="text-xs sm:text-sm text-[#475569]">
@@ -859,7 +782,7 @@ export function ContactPage({ onOpenLeadModal }) {
                 href={mapsSearchUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#082653] hover:bg-[#1556A0] text-white text-xs font-bold transition-all shadow-sm cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#046C4E] hover:bg-[#046C4E] text-white text-xs font-bold transition-all shadow-sm cursor-pointer"
               >
                 <Compass className="w-4 h-4 text-blue-200" />
                 <span>Get Directions on Google Maps</span>
@@ -882,7 +805,7 @@ export function ContactPage({ onOpenLeadModal }) {
             ></iframe>
           </div>
 
-          <div className="p-4 sm:p-6 bg-[#F7F9FC] border-t border-[#D9E2EC] text-xs text-[#475569] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="p-4 sm:p-6 bg-[#F7F9FC] border-t border-[#E5E7EB] text-xs text-[#475569] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <MapPin className="w-4 h-4 text-[#D71946] shrink-0" />
               <span>
@@ -892,7 +815,7 @@ export function ContactPage({ onOpenLeadModal }) {
             </div>
             <a
               href="mailto:mhglobalmedical@gmail.com"
-              className="font-bold text-[#1556A0] hover:underline"
+              className="font-bold text-[#046C4E] hover:underline"
             >
               Need assistance finding us? Email us
             </a>
@@ -906,7 +829,7 @@ export function ContactPage({ onOpenLeadModal }) {
           <span className="text-[11px] font-bold uppercase tracking-wider text-[#D71946]">
             STUDENT-CENTRIC STANDARDS
           </span>
-          <h2 className="text-2xl sm:text-3xl font-black text-[#082653]">
+          <h2 className="text-2xl sm:text-3xl font-black text-[#046C4E]">
             Comprehensive MBBS Abroad Support
           </h2>
           <p className="text-xs sm:text-sm text-[#64748B]">
@@ -918,16 +841,23 @@ export function ContactPage({ onOpenLeadModal }) {
         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
           {trustHighlights.map((item, idx) => {
             const Icon = item.icon;
+            const cardThemes = [
+              "bg-linear-to-b from-[#E3F2EE] via-[#F2F9F7] to-white border-[#CFE5DF]",
+              "bg-linear-to-b from-[#FAEAE3] via-[#FDF6F2] to-white border-[#F0D5C8]",
+              "bg-linear-to-b from-[#E5F0F9] via-[#F4F9FD] to-white border-[#CFE0EE]",
+              "bg-[#EAE0D1] border-[#D8CBB8]",
+              "bg-white border-[#E2E8E5]"
+            ];
             return (
               <div
                 key={idx}
-                className="bg-white p-5 rounded-2xl border border-[#D9E2EC] shadow-xs hover:border-[#1556A0]/40 transition-all space-y-3"
+                className={`p-5 rounded-2xl border shadow-xs hover:border-[#0A7866]/40 transition-all space-y-3 ${cardThemes[idx % 5]}`}
               >
-                <div className="w-10 h-10 rounded-xl bg-[#EBF3FA] text-[#082653] flex items-center justify-center font-bold">
-                  <Icon className="w-5 h-5 text-[#082653]" />
+                <div className="w-10 h-10 rounded-xl bg-white text-[#0A7866] flex items-center justify-center font-bold shadow-2xs">
+                  <Icon className="w-5 h-5 text-[#0A7866]" />
                 </div>
-                <h3 className="text-sm font-bold text-[#082653] leading-snug">{item.title}</h3>
-                <p className="text-xs text-[#475569] leading-relaxed">{item.desc}</p>
+                <h3 className="text-sm font-bold text-[#141A18] leading-snug">{item.title}</h3>
+                <p className="text-xs text-[#4B5853] leading-relaxed">{item.desc}</p>
               </div>
             );
           })}
@@ -937,10 +867,10 @@ export function ContactPage({ onOpenLeadModal }) {
       {/* AI SEO / GEO / AEO & FAQ Section */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
         <div className="text-center space-y-2 mb-8">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#1556A0]">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[#046C4E]">
             AI SEARCH & STUDENT ANSWERS
           </span>
-          <h2 className="text-2xl sm:text-3xl font-black text-[#082653]">
+          <h2 className="text-2xl sm:text-3xl font-black text-[#046C4E]">
             Frequently Asked Questions
           </h2>
           <p className="text-xs sm:text-sm text-[#64748B]">
@@ -955,22 +885,22 @@ export function ContactPage({ onOpenLeadModal }) {
             return (
               <div
                 key={index}
-                className="bg-white rounded-2xl border border-[#D9E2EC] overflow-hidden transition-all shadow-xs"
+                className="bg-white rounded-2xl border border-[#E5E7EB] overflow-hidden transition-all shadow-xs"
               >
                 <button
                   type="button"
                   onClick={() => toggleFaq(index)}
                   aria-expanded={isOpen}
-                  className="w-full text-left p-4 sm:p-5 flex items-center justify-between gap-4 font-bold text-xs sm:text-sm text-[#082653] hover:text-[#1556A0] transition-colors cursor-pointer"
+                  className="w-full text-left p-4 sm:p-5 flex items-center justify-between gap-4 font-bold text-xs sm:text-sm text-[#046C4E] hover:text-[#046C4E] transition-colors cursor-pointer"
                 >
                   <span className="flex items-center gap-3">
-                    <span className="w-6 h-6 rounded-lg bg-[#EBF3FA] text-[#082653] text-xs flex items-center justify-center shrink-0">
+                    <span className="w-6 h-6 rounded-lg bg-[#ECFDF5] text-[#046C4E] text-xs flex items-center justify-center shrink-0">
                       Q{index + 1}
                     </span>
                     <span>{faq.q}</span>
                   </span>
                   {isOpen ? (
-                    <ChevronUp className="w-4 h-4 text-[#1556A0] shrink-0" />
+                    <ChevronUp className="w-4 h-4 text-[#046C4E] shrink-0" />
                   ) : (
                     <ChevronDown className="w-4 h-4 text-slate-400 shrink-0" />
                   )}
@@ -989,11 +919,10 @@ export function ContactPage({ onOpenLeadModal }) {
 
       {/* Final CTA Section */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-        <div className="bg-gradient-to-r from-[#082653] via-[#0E438D] to-[#1556A0] rounded-3xl p-8 sm:p-12 text-white shadow-xl relative overflow-hidden border border-white/10">
-          <BannerBackground
-            image="/collageimages/banner-1.png"
-            washGradient="from-[#082653]/85 via-[#0E438D]/80 to-[#1556A0]/85"
-          />
+        <div className="bg-linear-to-br from-[#0B2C5A] via-[#046C4E] to-[#0A7866] rounded-3xl p-8 sm:p-12 text-white shadow-xl relative overflow-hidden border border-white/15">
+          {/* Ambient Multi-Color Glows (No Background Image) */}
+          <div className="pointer-events-none absolute -top-20 -right-16 w-72 h-72 rounded-full bg-[#B8441E]/25 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-20 -left-16 w-72 h-72 rounded-full bg-[#0B63A8]/30 blur-3xl" />
 
           <div className="relative z-10 max-w-3xl mx-auto text-center space-y-4">
             <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#D71946] text-white text-xs font-bold uppercase tracking-wider">
@@ -1017,7 +946,7 @@ export function ContactPage({ onOpenLeadModal }) {
                     ? onOpenLeadModal("Get Free Counselling (Contact Bottom CTA)")
                     : scrollToForm()
                 }
-                className="px-6 py-3 rounded-xl bg-white text-[#082653] hover:bg-slate-100 font-bold text-xs sm:text-sm transition-all shadow-md cursor-pointer"
+                className="px-6 py-3 rounded-xl bg-white text-[#046C4E] hover:bg-slate-100 font-bold text-xs sm:text-sm transition-all shadow-md cursor-pointer"
               >
                 Get Free Counselling
               </button>

@@ -46,10 +46,10 @@ export function CompareUniversitiesPage({ onOpenLeadModal }) {
         schema={breadcrumbSchema}
       />
 
-      <section className="relative overflow-hidden bg-linear-to-b from-[#063280] via-[#0E438D] to-[#1558A9] text-white py-12 px-4 sm:px-6 lg:px-8 border-b border-[#0B2D64]">
+      <section className="relative overflow-hidden bg-linear-to-b from-[#046C4E] via-[#057A55] to-[#057A55] text-white py-12 px-4 sm:px-6 lg:px-8 border-b border-[#0B2D64]">
         <BannerBackground image="/collageimages/banner-7.png" />
         <div className="relative max-w-4xl mx-auto text-center space-y-3">
-          <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/10 text-[#9ABAD9] text-xs font-bold uppercase tracking-wider border border-[#9ABAD9]/30">
+          <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/10 text-[#A7F3D0] text-xs font-bold uppercase tracking-wider border border-[#A7F3D0]/30">
             <Scale className="w-3.5 h-3.5" />
             Decision Engine
           </span>
@@ -98,10 +98,10 @@ export function FeeCalculatorPage({ onOpenLeadModal }) {
         schema={breadcrumbSchema}
       />
 
-      <section className="relative overflow-hidden bg-linear-to-b from-[#063280] via-[#0E438D] to-[#1558A9] text-white py-12 px-4 sm:px-6 lg:px-8 border-b border-[#0B2D64]">
+      <section className="relative overflow-hidden bg-linear-to-b from-[#046C4E] via-[#057A55] to-[#057A55] text-white py-12 px-4 sm:px-6 lg:px-8 border-b border-[#0B2D64]">
         <BannerBackground image="/collageimages/banner-6.png" />
         <div className="relative max-w-4xl mx-auto text-center space-y-3">
-          <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/10 text-[#9ABAD9] text-xs font-bold uppercase tracking-wider border border-[#9ABAD9]/30">
+          <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/10 text-[#A7F3D0] text-xs font-bold uppercase tracking-wider border border-[#A7F3D0]/30">
             <Calculator className="w-3.5 h-3.5" />
             Financial Transparency
           </span>
@@ -171,14 +171,14 @@ export function EligibilityCheckerPage({ onOpenLeadModal }) {
 
       {/* How Does the Eligibility Checker Work Section */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white rounded-3xl shadow-xl border border-[#D9E2EC] p-6 sm:p-10 lg:p-12 space-y-10">
+        <div className="bg-white rounded-3xl shadow-xl border border-[#E5E7EB] p-6 sm:p-10 lg:p-12 space-y-10">
           {/* Section Header */}
           <div className="text-center max-w-3xl mx-auto space-y-3">
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#EBF3FA] text-[#063280] text-xs font-bold uppercase tracking-wider border border-[#D9E2EC]">
-              <ShieldCheck className="w-4 h-4 text-[#063280]" />
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#ECFDF5] text-[#046C4E] text-xs font-bold uppercase tracking-wider border border-[#E5E7EB]">
+              <ShieldCheck className="w-4 h-4 text-[#046C4E]" />
               Evaluation Process & Regulatory Standards
             </span>
-            <h2 className="text-2xl sm:text-4xl font-black text-[#082B57] tracking-tight">
+            <h2 className="text-2xl sm:text-4xl font-black text-[#046C4E] tracking-tight">
               How Does the MBBS Eligibility Checker Work?
             </h2>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
@@ -189,15 +189,15 @@ export function EligibilityCheckerPage({ onOpenLeadModal }) {
           {/* 4-Step Process Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {/* Step 1 */}
-            <div className="bg-[#F8FAFC] rounded-2xl p-6 border border-slate-200/90 relative hover:shadow-md transition-all duration-200 flex flex-col justify-between group">
+            <div className="bg-linear-to-b from-[#E3F2EE] via-[#F2F9F7] to-white rounded-2xl p-6 border border-[#CFE5DF] relative hover:shadow-md transition-all duration-200 flex flex-col justify-between group">
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <span className="w-9 h-9 rounded-xl bg-[#063280] text-white font-black text-sm flex items-center justify-center shadow-xs">
+                  <span className="w-9 h-9 rounded-xl bg-[#046C4E] text-white font-black text-sm flex items-center justify-center shadow-xs">
                     01
                   </span>
-                  <FileCheck2 className="w-5 h-5 text-[#0752B8]" />
+                  <FileCheck2 className="w-5 h-5 text-[#057A55]" />
                 </div>
-                <h3 className="text-lg font-bold text-[#082B57] mb-2">
+                <h3 className="text-lg font-bold text-[#046C4E] mb-2">
                   Academic Profile Input
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
@@ -205,22 +205,22 @@ export function EligibilityCheckerPage({ onOpenLeadModal }) {
                 </p>
               </div>
               <div className="pt-3 border-t border-slate-200/80">
-                <span className="text-[11px] font-bold text-[#0752B8] uppercase tracking-wide">
+                <span className="text-[11px] font-bold text-[#057A55] uppercase tracking-wide">
                   Calculates Aggregate PCB %
                 </span>
               </div>
             </div>
 
             {/* Step 2 */}
-            <div className="bg-[#F8FAFC] rounded-2xl p-6 border border-slate-200/90 relative hover:shadow-md transition-all duration-200 flex flex-col justify-between group">
+            <div className="bg-linear-to-b from-[#FAEAE3] via-[#FDF6F2] to-white rounded-2xl p-6 border border-[#F0D5C8] relative hover:shadow-md transition-all duration-200 flex flex-col justify-between group">
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <span className="w-9 h-9 rounded-xl bg-[#063280] text-white font-black text-sm flex items-center justify-center shadow-xs">
+                  <span className="w-9 h-9 rounded-xl bg-[#046C4E] text-white font-black text-sm flex items-center justify-center shadow-xs">
                     02
                   </span>
-                  <Scale className="w-5 h-5 text-[#0752B8]" />
+                  <Scale className="w-5 h-5 text-[#057A55]" />
                 </div>
-                <h3 className="text-lg font-bold text-[#082B57] mb-2">
+                <h3 className="text-lg font-bold text-[#046C4E] mb-2">
                   Category & Cutoff Check
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
@@ -228,22 +228,22 @@ export function EligibilityCheckerPage({ onOpenLeadModal }) {
                 </p>
               </div>
               <div className="pt-3 border-t border-slate-200/80">
-                <span className="text-[11px] font-bold text-[#0752B8] uppercase tracking-wide">
+                <span className="text-[11px] font-bold text-[#057A55] uppercase tracking-wide">
                   NMC 50% / 40% Quota Rule
                 </span>
               </div>
             </div>
 
             {/* Step 3 */}
-            <div className="bg-[#F8FAFC] rounded-2xl p-6 border border-slate-200/90 relative hover:shadow-md transition-all duration-200 flex flex-col justify-between group">
+            <div className="bg-linear-to-b from-[#E5F0F9] via-[#F4F9FD] to-white rounded-2xl p-6 border border-[#CFE0EE] relative hover:shadow-md transition-all duration-200 flex flex-col justify-between group">
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <span className="w-9 h-9 rounded-xl bg-[#063280] text-white font-black text-sm flex items-center justify-center shadow-xs">
+                  <span className="w-9 h-9 rounded-xl bg-[#046C4E] text-white font-black text-sm flex items-center justify-center shadow-xs">
                     03
                   </span>
-                  <Award className="w-5 h-5 text-[#0752B8]" />
+                  <Award className="w-5 h-5 text-[#057A55]" />
                 </div>
-                <h3 className="text-lg font-bold text-[#082B57] mb-2">
+                <h3 className="text-lg font-bold text-[#046C4E] mb-2">
                   NEET & Age Verification
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
@@ -251,22 +251,22 @@ export function EligibilityCheckerPage({ onOpenLeadModal }) {
                 </p>
               </div>
               <div className="pt-3 border-t border-slate-200/80">
-                <span className="text-[11px] font-bold text-[#0752B8] uppercase tracking-wide">
+                <span className="text-[11px] font-bold text-[#057A55] uppercase tracking-wide">
                   Min 17 Yrs & NEET Status
                 </span>
               </div>
             </div>
 
             {/* Step 4 */}
-            <div className="bg-[#F8FAFC] rounded-2xl p-6 border border-slate-200/90 relative hover:shadow-md transition-all duration-200 flex flex-col justify-between group">
+            <div className="bg-[#EAE0D1] rounded-2xl p-6 border border-[#D8CBB8] relative hover:shadow-md transition-all duration-200 flex flex-col justify-between group">
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <span className="w-9 h-9 rounded-xl bg-[#063280] text-white font-black text-sm flex items-center justify-center shadow-xs">
+                  <span className="w-9 h-9 rounded-xl bg-[#046C4E] text-white font-black text-sm flex items-center justify-center shadow-xs">
                     04
                   </span>
-                  <GraduationCap className="w-5 h-5 text-[#0752B8]" />
+                  <GraduationCap className="w-5 h-5 text-[#057A55]" />
                 </div>
-                <h3 className="text-lg font-bold text-[#082B57] mb-2">
+                <h3 className="text-lg font-bold text-[#046C4E] mb-2">
                   Instant Verdict & Advice
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
@@ -274,7 +274,7 @@ export function EligibilityCheckerPage({ onOpenLeadModal }) {
                 </p>
               </div>
               <div className="pt-3 border-t border-slate-200/80">
-                <span className="text-[11px] font-bold text-[#0752B8] uppercase tracking-wide">
+                <span className="text-[11px] font-bold text-[#057A55] uppercase tracking-wide">
                   Personalized College Match
                 </span>
               </div>
@@ -284,39 +284,39 @@ export function EligibilityCheckerPage({ onOpenLeadModal }) {
           {/* Detailed Criteria Matrix & Advisory CTA */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 pt-4">
             {/* Criteria Quick Reference */}
-            <div className="lg:col-span-2 bg-[#EBF3FB] rounded-2xl p-6 sm:p-8 border border-blue-200/80 space-y-4">
+            <div className="lg:col-span-2 bg-[#EAE0D1] rounded-2xl p-6 sm:p-8 border border-[#D8CBB8] space-y-4">
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-5 h-5 text-[#0752B8]" />
-                <h3 className="text-base sm:text-lg font-bold text-[#082B57]">
+                <CheckCircle2 className="w-5 h-5 text-[#057A55]" />
+                <h3 className="text-base sm:text-lg font-bold text-[#046C4E]">
                   Key Eligibility Benchmarks for MBBS in Uzbekistan 2026
                 </h3>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
                 <div className="flex items-start gap-2.5 bg-white/90 p-3.5 rounded-xl border border-blue-100">
-                  <span className="w-2 h-2 rounded-full bg-[#0752B8] mt-1.5 shrink-0" />
+                  <span className="w-2 h-2 rounded-full bg-[#057A55] mt-1.5 shrink-0" />
                   <div>
-                    <strong className="text-[#082B57] block">12th PCB Aggregate:</strong>
+                    <strong className="text-[#046C4E] block">12th PCB Aggregate:</strong>
                     <span className="text-slate-600">50% marks for General/EWS; 40% for OBC/SC/ST candidates.</span>
                   </div>
                 </div>
                 <div className="flex items-start gap-2.5 bg-white/90 p-3.5 rounded-xl border border-blue-100">
-                  <span className="w-2 h-2 rounded-full bg-[#0752B8] mt-1.5 shrink-0" />
+                  <span className="w-2 h-2 rounded-full bg-[#057A55] mt-1.5 shrink-0" />
                   <div>
-                    <strong className="text-[#082B57] block">Minimum Age:</strong>
+                    <strong className="text-[#046C4E] block">Minimum Age:</strong>
                     <span className="text-slate-600">At least 17 years completed on or before Dec 31, 2026.</span>
                   </div>
                 </div>
                 <div className="flex items-start gap-2.5 bg-white/90 p-3.5 rounded-xl border border-blue-100">
-                  <span className="w-2 h-2 rounded-full bg-[#0752B8] mt-1.5 shrink-0" />
+                  <span className="w-2 h-2 rounded-full bg-[#057A55] mt-1.5 shrink-0" />
                   <div>
-                    <strong className="text-[#082B57] block">NEET-UG Qualification:</strong>
+                    <strong className="text-[#046C4E] block">NEET-UG Qualification:</strong>
                     <span className="text-slate-600">Mandatory for Indian citizenship; scorecard valid for 3 academic sessions.</span>
                   </div>
                 </div>
                 <div className="flex items-start gap-2.5 bg-white/90 p-3.5 rounded-xl border border-blue-100">
-                  <span className="w-2 h-2 rounded-full bg-[#0752B8] mt-1.5 shrink-0" />
+                  <span className="w-2 h-2 rounded-full bg-[#057A55] mt-1.5 shrink-0" />
                   <div>
-                    <strong className="text-[#082B57] block">Passport Readiness:</strong>
+                    <strong className="text-[#046C4E] block">Passport Readiness:</strong>
                     <span className="text-slate-600">Optional for checking eligibility; required prior to visa filing and departure.</span>
                   </div>
                 </div>
@@ -324,7 +324,7 @@ export function EligibilityCheckerPage({ onOpenLeadModal }) {
             </div>
 
             {/* Need Help Card */}
-            <div className="bg-gradient-to-br from-[#063280] to-[#0E438D] text-white rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-4 shadow-sm">
+            <div className="bg-gradient-to-br from-[#046C4E] to-[#057A55] text-white rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-4 shadow-sm">
               <div className="space-y-2">
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 text-blue-200 text-xs font-semibold">
                   <HelpCircle className="w-3.5 h-3.5 text-blue-300" />
@@ -340,7 +340,7 @@ export function EligibilityCheckerPage({ onOpenLeadModal }) {
               <button
                 type="button"
                 onClick={() => onOpenLeadModal?.("Eligibility Checker How It Works CTA")}
-                className="w-full py-3 px-4 rounded-xl bg-[#D90436] hover:bg-[#B8032D] text-white text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 cursor-pointer shadow-sm active:scale-98"
+                className="w-full py-3 px-4 rounded-xl bg-[#057A55] hover:bg-[#046C4E] text-white text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 cursor-pointer shadow-sm active:scale-98"
               >
                 <span>Talk to an Expert Counselor</span>
                 <ArrowRight className="w-4 h-4" />

@@ -14,10 +14,10 @@ export function CompareDrawer({ selectedIds = [], onRemove, onClear }) {
 
   return (
     <aside aria-label="Selected universities comparison drawer" className="fixed bottom-16 sm:bottom-6 left-1/2 -translate-x-1/2 z-40 w-11/12 max-w-4xl font-sans">
-      <div className="bg-[#041B44] text-white p-4 sm:p-5 rounded-3xl border-2 border-[#9ABAD9]/40 shadow-2xl backdrop-blur-md flex flex-col sm:flex-row items-center justify-between gap-4 animate-in slide-in-from-bottom-6 duration-200">
+      <div className="bg-[#0B131E] text-white p-4 sm:p-5 rounded-3xl border-2 border-[#A7F3D0]/40 shadow-2xl backdrop-blur-md flex flex-col sm:flex-row items-center justify-between gap-4 animate-in slide-in-from-bottom-6 duration-200">
         {/* Left Status */}
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-[#063280] border border-[#9ABAD9]/30 flex items-center justify-center text-[#9ABAD9] shrink-0">
+          <div className="w-10 h-10 rounded-2xl bg-[#046C4E] border border-[#A7F3D0]/30 flex items-center justify-center text-[#A7F3D0] shrink-0">
             <Scale className="w-5 h-5 text-white" />
           </div>
           <div>
@@ -60,7 +60,7 @@ export function CompareDrawer({ selectedIds = [], onRemove, onClear }) {
 
           <Link
             to={compareUrl}
-            className="px-5 py-2.5 bg-[#9B193A] hover:bg-[#7E142F] text-white font-extrabold text-xs sm:text-sm rounded-xl transition-all shadow-md flex items-center gap-1.5"
+            className="px-5 py-2.5 bg-[#057A55] hover:bg-[#046C4E] text-white font-extrabold text-xs sm:text-sm rounded-xl transition-all shadow-md flex items-center gap-1.5"
           >
             <span>Compare Now</span>
             <ArrowRight className="w-4 h-4" />

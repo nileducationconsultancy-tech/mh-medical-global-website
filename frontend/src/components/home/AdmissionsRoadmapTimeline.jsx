@@ -73,9 +73,9 @@ export function AdmissionsRoadmapTimeline({ onOpenLeadModal }) {
   ];
 
   return (
-    <section className="bg-linear-to-r from-[#063280] via-[#0E438D] to-[#1558A9] rounded-3xl p-6 sm:p-10 lg:p-12 text-white text-center space-y-10 shadow-xl relative overflow-hidden border border-[#9ABAD9]/20 font-sans">
+    <section className="bg-linear-to-r from-[#046C4E] via-[#057A55] to-[#057A55] rounded-3xl p-6 sm:p-10 lg:p-12 text-white text-center space-y-10 shadow-xl relative overflow-hidden border border-[#A7F3D0]/20 font-sans">
       <div className="space-y-3 max-w-2xl mx-auto">
-        <span className="text-[11px] font-bold uppercase tracking-widest text-white bg-[#9B193A] px-3.5 py-1 rounded-full shadow-xs">
+        <span className="text-[11px] font-bold uppercase tracking-widest text-white bg-[#057A55] px-3.5 py-1 rounded-full shadow-xs">
           Hassle-Free 9-Step Pathway
         </span>
         <h2 className="text-2xl sm:text-4xl font-black text-white">
@@ -97,7 +97,7 @@ export function AdmissionsRoadmapTimeline({ onOpenLeadModal }) {
             >
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-black text-[#9ABAD9] bg-white/10 px-2.5 py-0.5 rounded-md">
+                  <span className="text-xs font-black text-[#A7F3D0] bg-white/10 px-2.5 py-0.5 rounded-md">
                     Step {st.num}
                   </span>
                   <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-white">
@@ -115,7 +115,7 @@ export function AdmissionsRoadmapTimeline({ onOpenLeadModal }) {
       <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
         <Link
           to="/mbbs-admission-uzbekistan"
-          className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-slate-100 text-[#063280] font-extrabold text-xs sm:text-sm transition-all shadow-md"
+          className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-slate-100 text-[#046C4E] font-extrabold text-xs sm:text-sm transition-all shadow-md"
         >
           <span>Explore Detailed Step-by-Step Admission Guide</span>
           <ArrowRight className="w-4 h-4" />
@@ -123,7 +123,7 @@ export function AdmissionsRoadmapTimeline({ onOpenLeadModal }) {
 
         <button
           onClick={() => onOpenLeadModal("Admission Roadmap Free Application Form")}
-          className="px-6 py-3.5 rounded-xl bg-[#9B193A] hover:bg-[#7E142F] text-white font-extrabold text-xs sm:text-sm transition-all shadow-md cursor-pointer"
+          className="px-6 py-3.5 rounded-xl bg-[#057A55] hover:bg-[#046C4E] text-white font-extrabold text-xs sm:text-sm transition-all shadow-md cursor-pointer"
         >
           Start Step 01 Today (100% Free)
         </button>

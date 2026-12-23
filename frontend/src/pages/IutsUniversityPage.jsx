@@ -19,7 +19,13 @@ import {
   Send,
   MessageCircle,
   ShieldCheck,
-  Phone
+  Phone,
+  Landmark,
+  Stethoscope,
+  Clock,
+  Calendar,
+  User,
+  CheckSquare
 } from "lucide-react";
 import SEOHead from "../components/common/SEOHead";
 import { siteConfig } from "../config/site";
@@ -30,18 +36,13 @@ export function IutsUniversityPage({ onOpenLeadModal }) {
   // 1. FAQ Accordion State (first open by default)
   const [openFaqIndex, setOpenFaqIndex] = useState(0);
 
-  // 2. High-converting Enquiry Form State
+  // 2. High-converting Enquiry Form State (matching site-wide 5-field counselling form)
   const [formData, setFormData] = useState({
     studentName: "",
-    parentName: "",
     whatsappNumber: "",
-    email: "",
     neetStatus: "Qualified",
-    neetScore: "",
-    pcbPercentage: "",
+    preferredUniversity: "International University of Turkic States (IUTS), Tashkent",
     currentCity: "",
-    admissionYear: "2027",
-    message: "",
     consent: true
   });
   const [formSubmitting, setFormSubmitting] = useState(false);
@@ -64,20 +65,8 @@ export function IutsUniversityPage({ onOpenLeadModal }) {
       setFormError("Please enter the student's full name.");
       return;
     }
-    if (!formData.whatsappNumber.trim() || formData.whatsappNumber.length < 10) {
-      setFormError("Please enter a valid 10-digit WhatsApp number.");
-      return;
-    }
-    if (!formData.email.trim() || !formData.email.includes("@")) {
-      setFormError("Please enter a valid email address.");
-      return;
-    }
-    if (!formData.currentCity.trim()) {
-      setFormError("Please enter your current city / state.");
-      return;
-    }
-    if (!formData.pcbPercentage.trim()) {
-      setFormError("Please enter your 12th PCB percentage.");
+    if (!formData.whatsappNumber.trim() || formData.whatsappNumber.replace(/\D/g, "").length < 10) {
+      setFormError("Please enter a valid 10-digit WhatsApp / Mobile number.");
       return;
     }
     if (!formData.consent) {
@@ -89,21 +78,16 @@ export function IutsUniversityPage({ onOpenLeadModal }) {
 
     const leadPayload = {
       name: formData.studentName,
-      parentName: formData.parentName,
       phone: formData.whatsappNumber,
       whatsapp: formData.whatsappNumber,
-      email: formData.email,
       city: formData.currentCity,
       state: formData.currentCity,
       neetStatus: formData.neetStatus,
-      neetScore: formData.neetScore,
-      pcbPercentage: formData.pcbPercentage,
-      preferredUniversity: "International University of Turkic States (IUTS), Tashkent",
+      preferredUniversity: formData.preferredUniversity,
       budget: "₹20L - ₹25L",
-      admissionYear: formData.admissionYear,
       source: "IUTS Uzbekistan Landing Page Dedicated Form",
       sourcePage: "/universities/international-university-of-turkic-states-uzbekistan",
-      message: `Preferred Year: ${formData.admissionYear}. Parent: ${formData.parentName || "N/A"}. Note: ${formData.message || "General MBBS enquiry"}`
+      message: `Enquiry for ${formData.preferredUniversity}`
     };
 
     track("lead_form_submitted", {
@@ -274,7 +258,7 @@ export function IutsUniversityPage({ onOpenLeadModal }) {
   ];
 
   return (
-    <div className="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-[#0752B8] selection:text-white">
+    <div className="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-[#057A55] selection:text-white">
       {/* 0. SEO HEAD META & STRUCTURED DATA */}
       <SEOHead
         title="IUTS Uzbekistan MBBS Admission 2027 | MH Global Medical"
@@ -288,15 +272,15 @@ export function IutsUniversityPage({ onOpenLeadModal }) {
       {/* BREADCRUMB NAVIGATION */}
       <div className="bg-slate-100/90 border-b border-slate-200 py-2.5 px-4 sm:px-6 lg:px-8 text-xs text-slate-500">
         <div className="max-w-7xl mx-auto flex items-center gap-2 overflow-x-auto whitespace-nowrap">
-          <Link to="/" className="hover:text-[#0752B8] transition-colors">
+          <Link to="/" className="hover:text-[#057A55] transition-colors">
             Home
           </Link>
           <span>/</span>
-          <Link to="/universities/uzbekistan" className="hover:text-[#0752B8] transition-colors">
+          <Link to="/universities/uzbekistan" className="hover:text-[#057A55] transition-colors">
             Universities in Uzbekistan
           </Link>
           <span>/</span>
-          <span className="text-[#082B57] font-bold">
+          <span className="text-[#046C4E] font-bold">
             International University of Turkic States (IUTS)
           </span>
         </div>
@@ -304,53 +288,53 @@ export function IutsUniversityPage({ onOpenLeadModal }) {
 
       {/* ========================================================
           SECTION 1 – PREMIUM HERO BANNER
-          Home Page Palette: Sky/Blue Background, Navy text, Red CTA
          ======================================================== */}
-      <section className="relative overflow-hidden bg-linear-to-b from-[#EBF3FB] via-[#F3F7FC] to-[#F8FAFD] pt-10 pb-16 lg:pt-16 lg:pb-24 border-b border-slate-200/80">
+      <section className="relative overflow-hidden bg-linear-to-br from-[#E3F2EE] via-[#F7FAF9] to-[#FAEAE3]/65 pt-10 pb-14 lg:pt-14 lg:pb-20 border-b border-[#CFE5DF]">
         {/* Subtle decorative background gradient glows */}
-        <div className="absolute top-0 right-0 w-96 h-96 bg-blue-200/20 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20"></div>
-        <div className="absolute bottom-0 left-0 w-80 h-80 bg-sky-200/30 rounded-full blur-3xl pointer-events-none -ml-20 -mb-20"></div>
+        <div className="absolute -top-24 -right-20 w-96 h-96 bg-[#0B63A8]/12 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-24 -left-20 w-96 h-96 bg-[#057A55]/15 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-1/2 left-1/3 w-72 h-72 bg-[#B8441E]/8 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             {/* Left Content (7 Cols) */}
-            <div className="lg:col-span-7 space-y-6">
+            <div className="lg:col-span-7 space-y-5 sm:space-y-6">
               {/* Trust Tag Strip */}
-              <div className="flex flex-wrap items-center gap-2.5">
-                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#D90436] text-white text-xs font-bold uppercase tracking-wider shadow-sm">
-                  <BadgeCheck className="w-3.5 h-3.5 text-white" />
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#046C4E] text-white text-[11px] font-extrabold uppercase tracking-wider shadow-xs">
+                  <BadgeCheck className="w-3.5 h-3.5 text-[#A7F3D0]" />
                   Direct University Partnership
                 </span>
-                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/95 text-[#082B57] text-xs font-bold border border-blue-200 shadow-2xs">
-                  <MapPin className="w-3.5 h-3.5 text-[#0752B8]" />
-                  Located in Tashkent, Uzbekistan
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-[#0B2C5A] text-xs font-bold border border-[#CFE0EE] shadow-2xs">
+                  <MapPin className="w-3.5 h-3.5 text-[#0B63A8]" />
+                  Tashkent, Uzbekistan
                 </span>
-                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/95 text-[#082B57] text-xs font-bold border border-blue-200 shadow-2xs">
-                  <Globe2 className="w-3.5 h-3.5 text-[#0752B8]" />
-                  International Academic Collaboration
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-[#B8441E] text-xs font-bold border border-[#F0D5C8] shadow-2xs">
+                  <Globe2 className="w-3.5 h-3.5 text-[#B8441E]" />
+                  Türkiye (YÖK) &amp; Uzbekistan Tie-Up
                 </span>
               </div>
 
               {/* Main H1 Headline */}
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#082B57] tracking-tight leading-[1.15]">
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0B2C5A] tracking-tight leading-[1.14]">
                 Study MBBS at{" "}
-                <span className="text-[#D90436]">
+                <span className="text-[#057A55]">
                   International University of Turkic States (IUTS)
                 </span>
                 , Uzbekistan
               </h1>
 
               {/* Supporting Text */}
-              <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
-                Explore medical education opportunities in Tashkent, Uzbekistan, through MH Global Medical's direct university partnership with IUTS. Access world-standard clinical training, 100% English-medium instruction, and authentic admissions guidance.
+              <p className="text-sm sm:text-base lg:text-lg text-slate-600 leading-relaxed max-w-2xl">
+                Explore medical education opportunities in Tashkent, Uzbekistan, through MH Global Medical&apos;s direct university partnership with IUTS. Access world-standard clinical training, English-medium instruction, and transparent admissions guidance.
               </p>
 
               {/* CTA Buttons */}
-              <div className="flex flex-wrap items-center gap-4 pt-2">
+              <div className="flex flex-wrap items-center gap-3.5 pt-1">
                 <button
                   type="button"
                   onClick={() => scrollToSection("enquire")}
-                  className="px-7 py-3.5 rounded-xl bg-[#D90436] hover:bg-[#B8032D] text-white font-black text-sm sm:text-base transition-all duration-200 shadow-md hover:shadow-red-950/20 flex items-center gap-2 cursor-pointer active:scale-98"
+                  className="px-7 py-3.5 rounded-xl bg-[#046C4E] hover:bg-[#03543F] text-white font-extrabold text-sm sm:text-base transition-all duration-200 shadow-md hover:shadow-lg flex items-center gap-2 cursor-pointer active:scale-[0.98]"
                 >
                   <span>Apply for IUTS Admission</span>
                   <ArrowRight className="w-4 h-4" />
@@ -359,59 +343,70 @@ export function IutsUniversityPage({ onOpenLeadModal }) {
                 <button
                   type="button"
                   onClick={() => scrollToSection("overview")}
-                  className="px-6 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-[#082B57] font-bold text-sm sm:text-base border border-blue-200/90 transition-all duration-200 shadow-2xs flex items-center gap-2 cursor-pointer active:scale-98"
+                  className="px-6 py-3.5 rounded-xl bg-white hover:bg-[#ECFDF5] text-[#0B2C5A] font-bold text-sm sm:text-base border border-[#CFE5DF] transition-all duration-200 shadow-2xs flex items-center gap-2 cursor-pointer active:scale-[0.98]"
                 >
-                  <BookOpen className="w-4 h-4 text-[#0752B8]" />
+                  <BookOpen className="w-4 h-4 text-[#057A55]" />
                   <span>Get University Details</span>
                 </button>
               </div>
 
               {/* Verified Trust Badges Grid */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-slate-200">
-                <div className="bg-white/95 p-3 rounded-xl border border-slate-200 shadow-2xs">
-                  <p className="text-[11px] text-slate-500 uppercase font-bold tracking-wider">Intake</p>
-                  <p className="text-xs sm:text-sm font-extrabold text-[#082B57]">Autumn 2026–2027</p>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-[#CFE5DF]/80">
+                <div className="bg-linear-to-b from-[#E3F2EE] to-white p-3.5 rounded-2xl border border-[#CFE5DF] shadow-2xs">
+                  <p className="text-[10px] text-[#0A7866] uppercase font-extrabold tracking-wider">Intake</p>
+                  <p className="text-xs sm:text-sm font-extrabold text-[#141A18] mt-0.5">Autumn 2026–2027</p>
                 </div>
-                <div className="bg-white/95 p-3 rounded-xl border border-slate-200 shadow-2xs">
-                  <p className="text-[11px] text-slate-500 uppercase font-bold tracking-wider">Course Duration</p>
-                  <p className="text-xs sm:text-sm font-extrabold text-[#082B57]">6 Years (5+1 Model)</p>
+                <div className="bg-linear-to-b from-[#E5F0F9] to-white p-3.5 rounded-2xl border border-[#CFE0EE] shadow-2xs">
+                  <p className="text-[10px] text-[#0B63A8] uppercase font-extrabold tracking-wider">Course Duration</p>
+                  <p className="text-xs sm:text-sm font-extrabold text-[#141A18] mt-0.5">6 Years (5+1 Model)</p>
                 </div>
-                <div className="bg-white/95 p-3 rounded-xl border border-slate-200 shadow-2xs">
-                  <p className="text-[11px] text-slate-500 uppercase font-bold tracking-wider">Instruction</p>
-                  <p className="text-xs sm:text-sm font-extrabold text-[#0B2C5A]">English, Turkish &amp; Uzbek</p>
+                <div className="bg-linear-to-b from-[#FAEAE3] to-white p-3.5 rounded-2xl border border-[#F0D5C8] shadow-2xs">
+                  <p className="text-[10px] text-[#B8441E] uppercase font-extrabold tracking-wider">Instruction</p>
+                  <p className="text-xs sm:text-sm font-extrabold text-[#141A18] mt-0.5">English, Turkish &amp; Uzbek</p>
                 </div>
-                <div className="bg-white/95 p-3 rounded-xl border border-slate-200 shadow-2xs">
-                  <p className="text-[11px] text-slate-500 uppercase font-bold tracking-wider">Flight Time</p>
-                  <p className="text-xs sm:text-sm font-extrabold text-[#082B57]">3.5h Direct (DEL-TAS)</p>
+                <div className="bg-linear-to-b from-[#EAE0D1] to-[#F7F3EC] p-3.5 rounded-2xl border border-[#D8CBB8] shadow-2xs">
+                  <p className="text-[10px] text-[#6B4C2C] uppercase font-extrabold tracking-wider">Flight Time</p>
+                  <p className="text-xs sm:text-sm font-extrabold text-[#141A18] mt-0.5">3.5h Direct (DEL–TAS)</p>
                 </div>
               </div>
             </div>
 
             {/* Right Visual Card (5 Cols) */}
             <div className="lg:col-span-5">
-              <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-white group">
-                <img
-                  src="https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3?auto=format&fit=crop&w=1000&q=80"
-                  alt="International University of Turkic States campus architecture and academic facilities in Tashkent"
-                  className="w-full h-80 sm:h-96 object-cover transition-transform duration-700 group-hover:scale-105"
-                  loading="eager"
-                  fetchPriority="high"
-                />
-                {/* Modern Navy Gradient Overlay Card */}
-                <div className="absolute inset-0 bg-linear-to-t from-[#082B57]/95 via-[#082B57]/40 to-transparent flex flex-col justify-end p-6 text-white">
-                  <div className="bg-white/95 text-[#082B57] text-xs font-bold px-3 py-1.5 rounded-lg inline-flex items-center gap-1.5 self-start mb-2 shadow-xs">
-                    <Building2 className="w-3.5 h-3.5 text-[#0752B8]" />
-                    <span>State-Partnered International Campus • Tashkent</span>
+              <div className="rounded-3xl overflow-hidden shadow-2xl border border-[#CFE5DF] bg-white group">
+                {/* Crisp Unobstructed IUTS Collage Image */}
+                <div className="relative h-60 sm:h-72 overflow-hidden bg-slate-100">
+                  <img
+                    src="/collageimages/iuts-collage-banner.jpg"
+                    alt="International University of Turkic States (IUTS) Tashkent campus, medical simulation lab, and lecture hall collage"
+                    className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                    loading="eager"
+                    fetchPriority="high"
+                  />
+                  <div className="absolute top-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2">
+                    <span className="bg-white/95 backdrop-blur-xs text-[#0B2C5A] text-[11px] font-extrabold px-3 py-1 rounded-full inline-flex items-center gap-1.5 shadow-sm border border-[#CFE5DF]">
+                      <Building2 className="w-3.5 h-3.5 text-[#057A55]" />
+                      <span>Tashkent Campus</span>
+                    </span>
+                    <span className="bg-[#046C4E] text-white text-[11px] font-extrabold px-3 py-1 rounded-full shadow-sm">
+                      Admissions 2026 Open
+                    </span>
                   </div>
-                  <h2 className="text-lg font-bold text-white leading-tight">
+                </div>
+
+                {/* Structured Info Footer */}
+                <div className="bg-linear-to-br from-[#0B2C5A] via-[#046C4E] to-[#057A55] p-5 sm:p-6 text-white space-y-2.5">
+                  <h2 className="text-base sm:text-lg font-extrabold text-white leading-snug">
                     Turkiy Davlatlar Xalqaro Universiteti (IUTS)
                   </h2>
-                  <p className="text-xs text-slate-200 mt-1">
-                    Established under Presidential Decree PQ-24 with Council of Higher Education of Türkiye (YÖK).
+                  <p className="text-xs text-emerald-100/90 leading-relaxed">
+                    Established under Presidential Decree PQ-24 in collaboration with the Council of Higher Education of Türkiye (YÖK).
                   </p>
-                  <div className="mt-3 flex items-center justify-between pt-2 border-t border-white/20 text-xs">
-                    <span className="font-semibold text-sky-200">Direct Tie-up: MH Global Medical</span>
-                    <span className="text-white font-bold bg-[#D90436] px-2 py-0.5 rounded-md">Admissions 2026 Open</span>
+                  <div className="pt-2.5 border-t border-white/15 flex items-center justify-between text-xs">
+                    <span className="font-semibold text-[#A7F3D0]">Direct Tie-up: MH Global Medical</span>
+                    <span className="font-bold text-white bg-white/15 px-2.5 py-1 rounded-lg border border-white/20">
+                      Non-Govt Intl. Univ.
+                    </span>
                   </div>
                 </div>
               </div>
@@ -426,10 +421,11 @@ export function IutsUniversityPage({ onOpenLeadModal }) {
       <section id="overview" className="py-16 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center space-y-3 mb-12">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#0752B8] bg-blue-50 px-3.5 py-1 rounded-full border border-blue-200">
+            <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#046C4E] bg-[#ECFDF5] px-3.5 py-1 rounded-full border border-[#CFE5DF]">
+              <Building2 className="w-3.5 h-3.5 text-[#057A55]" />
               Institutional Overview
             </span>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#082B57]">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#0B2C5A]">
               About International University of Turkic States (IUTS)
             </h2>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
@@ -437,78 +433,115 @@ export function IutsUniversityPage({ onOpenLeadModal }) {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            {/* Left 7 Columns - Original SEO Text */}
-            <div className="lg:col-span-7 space-y-5 text-sm sm:text-base text-slate-700 leading-relaxed">
-              <p>
-                The <strong>International University of Turkic States (IUTS)</strong>, legally designated in Uzbek as <em>Turkiy davlatlar xalqaro universiteti</em>, is an international higher education institution headquartered in the capital city of Tashkent, Uzbekistan. The university was formally founded pursuant to <strong>Presidential Decree No. PQ-24 on January 24, 2025</strong>, issued by the President of the Republic of Uzbekistan, Shavkat Mirziyoyev, reflecting a landmark bilateral commitment between Uzbekistan and the Republic of Türkiye.
-              </p>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            {/* Left 7 Columns - Structured Overview Cards */}
+            <div className="lg:col-span-7 flex flex-col justify-between gap-4">
+              <div className="p-6 rounded-3xl bg-linear-to-b from-[#E3F2EE] via-[#F2F9F7] to-white border border-[#CFE5DF] shadow-xs space-y-2.5">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-[#046C4E] text-white flex items-center justify-center shrink-0 shadow-2xs">
+                    <Landmark className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#0A7866]">Legal Charter &amp; Bilateral Mandate</span>
+                    <h3 className="text-base font-extrabold text-[#0B2C5A]">Presidential Decree No. PQ-24 (Jan 24, 2025)</h3>
+                  </div>
+                </div>
+                <p className="text-sm text-slate-700 leading-relaxed">
+                  The <strong>International University of Turkic States (IUTS)</strong>, legally designated in Uzbek as <em>Turkiy davlatlar xalqaro universiteti</em>, is an international higher education institution headquartered in Tashkent, Uzbekistan. Founded under <strong>Presidential Decree No. PQ-24</strong> issued by President Shavkat Mirziyoyev, it reflects a landmark bilateral commitment between Uzbekistan and the Republic of Türkiye.
+                </p>
+              </div>
 
-              <p>
-                Operating in deep coordination with the <strong>Council of Higher Education of Türkiye (YÖK)</strong>, IUTS was established to foster an integrated academic, medical, and scientific ecosystem. Its flagship academic faculties — notably the <strong>Faculty of General Medicine (Davolash ishi)</strong> — are organized with academic collaboration and benchmarking against world-renowned Turkish institutions, prominently including <strong>Hacettepe University</strong>, internationally celebrated for its premier Faculty of Medicine and advanced hospital research infrastructure.
-              </p>
+              <div className="p-6 rounded-3xl bg-linear-to-b from-[#E5F0F9] via-[#F4F9FD] to-white border border-[#CFE0EE] shadow-xs space-y-2.5">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-[#0B63A8] text-white flex items-center justify-center shrink-0 shadow-2xs">
+                    <Stethoscope className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#0B63A8]">Medical Faculty</span>
+                    <h3 className="text-base font-extrabold text-[#0B2C5A]">Faculty of General Medicine (Davolash ishi)</h3>
+                  </div>
+                </div>
+                <p className="text-sm text-slate-700 leading-relaxed">
+                  Operating under <strong>Presidential Decree No. PQ-24</strong>, IUTS was established in Tashkent to foster an integrated academic, medical, and scientific ecosystem, featuring the <strong>Faculty of General Medicine (Davolash ishi)</strong>.
+                </p>
+              </div>
 
-              <p>
-                IUTS delivers dual-competency medical programs that integrate modern European credit transfer principles, digital simulation laboratories, and extensive bedside patient interaction in Tashkent's municipal hospital network. With an explicit mandate to cultivate globally capable clinicians, the curriculum for international cohorts is administered <strong>entirely in the English language</strong> by experienced international and bilingual clinical professors.
-              </p>
+              <div className="p-6 rounded-3xl bg-linear-to-b from-[#FAEAE3] via-[#FDF6F2] to-white border border-[#F0D5C8] shadow-xs space-y-2.5">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-[#B8441E] text-white flex items-center justify-center shrink-0 shadow-2xs">
+                    <BookOpen className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#B8441E]">Curriculum &amp; Clinical Training</span>
+                    <h3 className="text-base font-extrabold text-[#0B2C5A]">English-Medium &amp; Simulation-Driven</h3>
+                  </div>
+                </div>
+                <p className="text-sm text-slate-700 leading-relaxed">
+                  IUTS delivers dual-competency medical programs that integrate modern European credit transfer principles, digital simulation laboratories, and extensive bedside patient interaction in Tashkent&apos;s municipal hospital network. The curriculum for international cohorts is administered <strong>entirely in the English language</strong> by experienced international and bilingual clinical professors.
+                </p>
+              </div>
             </div>
 
             {/* Right 5 Columns - Structured Identity Card */}
-            <div className="lg:col-span-5">
-              <div className="bg-slate-50 rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
-                <div className="flex items-center justify-between border-b border-slate-200 pb-3">
-                  <div className="flex items-center gap-2">
-                    <Building2 className="w-5 h-5 text-[#0752B8]" />
-                    <span className="font-black text-[#082B57] text-base">Key University Facts</span>
+            <div className="lg:col-span-5 flex">
+              <div className="w-full bg-white rounded-3xl border border-[#CFE5DF] shadow-md overflow-hidden flex flex-col justify-between">
+                <div className="bg-linear-to-r from-[#0B2C5A] via-[#046C4E] to-[#057A55] px-6 py-4 flex items-center justify-between text-white">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-8 h-8 rounded-lg bg-white/15 border border-white/20 flex items-center justify-center">
+                      <Building2 className="w-4 h-4 text-[#A7F3D0]" />
+                    </div>
+                    <span className="font-extrabold text-base">Key University Facts</span>
                   </div>
-                  <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                  <span className="text-[11px] font-bold text-[#A7F3D0] bg-white/15 px-2.5 py-0.5 rounded-full border border-white/20">
                     Verified
                   </span>
                 </div>
 
-                <dl className="space-y-3 text-xs sm:text-sm">
-                  <div className="flex justify-between py-1.5 border-b border-slate-200">
-                    <dt className="text-slate-500 font-medium">Official Name</dt>
-                    <dd className="font-bold text-[#082B57] text-right">Turkiy Davlatlar Xalqaro Universiteti</dd>
-                  </div>
-                  <div className="flex justify-between py-1.5 border-b border-slate-200">
-                    <dt className="text-slate-500 font-medium">Abbreviation</dt>
-                    <dd className="font-black text-[#0752B8]">IUTS</dd>
-                  </div>
-                  <div className="flex justify-between py-1.5 border-b border-slate-200">
-                    <dt className="text-slate-500 font-medium">Location</dt>
-                    <dd className="font-bold text-[#082B57] text-right">Tashkent (Uchtepa District), Uzbekistan</dd>
-                  </div>
-                  <div className="flex justify-between py-1.5 border-b border-slate-200">
-                    <dt className="text-slate-500 font-medium">Establishment Decree</dt>
-                    <dd className="font-bold text-[#082B57] text-right">Presidential Decree No. PQ-24 (Jan 24, 2025)</dd>
-                  </div>
-                  <div className="flex justify-between py-1.5 border-b border-slate-200">
-                    <dt className="text-slate-500 font-medium">Academic Partners</dt>
-                    <dd className="font-bold text-[#082B57] text-right">Hacettepe University & Turkish YÖK</dd>
-                  </div>
-                  <div className="flex justify-between py-1.5 border-b border-slate-200">
-                    <dt className="text-slate-500 font-medium">Medical Program</dt>
-                    <dd className="font-bold text-[#082B57] text-right">General Medicine (MD / MBBS Equivalent)</dd>
-                  </div>
-                  <div className="flex justify-between py-1.5 border-b border-slate-200">
-                    <dt className="text-slate-500 font-medium">Instruction Language</dt>
-                    <dd className="font-bold text-[#0B2C5A] text-right">English, Turkish &amp; Uzbek (per iuts.org.uz/eng)</dd>
-                  </div>
-                  <div className="flex justify-between py-1.5">
-                    <dt className="text-slate-500 font-medium">Admission Partner</dt>
-                    <dd className="font-bold text-[#D90436] text-right">MH Global Medical (Direct Tie-Up)</dd>
-                  </div>
-                </dl>
+                <div className="p-6 flex-1 flex flex-col justify-between space-y-5">
+                  <dl className="divide-y divide-slate-100 text-xs sm:text-sm">
+                    <div className="flex justify-between gap-4 py-2.5">
+                      <dt className="text-slate-500 font-medium shrink-0">Official Name</dt>
+                      <dd className="font-bold text-[#0B2C5A] text-right">Turkiy Davlatlar Xalqaro Universiteti</dd>
+                    </div>
+                    <div className="flex justify-between gap-4 py-2.5">
+                      <dt className="text-slate-500 font-medium shrink-0">Abbreviation</dt>
+                      <dd className="font-black text-[#057A55]">IUTS</dd>
+                    </div>
+                    <div className="flex justify-between gap-4 py-2.5">
+                      <dt className="text-slate-500 font-medium shrink-0">Location</dt>
+                      <dd className="font-bold text-[#0B2C5A] text-right">Tashkent (Uchtepa District), Uzbekistan</dd>
+                    </div>
+                    <div className="flex justify-between gap-4 py-2.5">
+                      <dt className="text-slate-500 font-medium shrink-0">Establishment Decree</dt>
+                      <dd className="font-bold text-[#0B2C5A] text-right">Presidential Decree No. PQ-24 (Jan 24, 2025)</dd>
+                    </div>
+                    <div className="flex justify-between gap-4 py-2.5">
+                      <dt className="text-slate-500 font-medium shrink-0">Institution Type</dt>
+                      <dd className="font-bold text-[#0B2C5A] text-right">Non-Governmental International University</dd>
+                    </div>
+                    <div className="flex justify-between gap-4 py-2.5">
+                      <dt className="text-slate-500 font-medium shrink-0">Medical Program</dt>
+                      <dd className="font-bold text-[#0B2C5A] text-right">General Medicine (MD / MBBS Equivalent)</dd>
+                    </div>
+                    <div className="flex justify-between gap-4 py-2.5">
+                      <dt className="text-slate-500 font-medium shrink-0">Instruction Language</dt>
+                      <dd className="font-bold text-[#0B2C5A] text-right">English, Turkish &amp; Uzbek (per iuts.org.uz/eng)</dd>
+                    </div>
+                    <div className="flex justify-between gap-4 py-2.5">
+                      <dt className="text-slate-500 font-medium shrink-0">Admission Partner</dt>
+                      <dd className="font-bold text-[#057A55] text-right">MH Global Medical (Direct Tie-Up)</dd>
+                    </div>
+                  </dl>
 
-                <button
-                  type="button"
-                  onClick={() => scrollToSection("enquire")}
-                  className="w-full py-3 px-4 bg-[#D90436] hover:bg-[#B8032D] text-white font-bold text-xs rounded-xl transition-all text-center flex items-center justify-center gap-1.5 cursor-pointer shadow-xs active:scale-98"
-                >
-                  <Send className="w-3.5 h-3.5" />
-                  <span>Enquire for IUTS 2027 Admissions</span>
-                </button>
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection("enquire")}
+                    className="w-full py-3.5 px-4 bg-[#046C4E] hover:bg-[#03543F] text-white font-extrabold text-xs sm:text-sm rounded-xl transition-all text-center flex items-center justify-center gap-2 cursor-pointer shadow-sm active:scale-[0.98]"
+                  >
+                    <Send className="w-4 h-4" />
+                    <span>Enquire for IUTS 2027 Admissions</span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -522,10 +555,10 @@ export function IutsUniversityPage({ onOpenLeadModal }) {
       <section className="py-16 bg-slate-50 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center space-y-3 mb-12">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#0752B8] bg-blue-50 px-3.5 py-1 rounded-full border border-blue-200">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#057A55] bg-blue-50 px-3.5 py-1 rounded-full border border-blue-200">
               Strategic Advantages
             </span>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#082B57]">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#046C4E]">
               Why Choose IUTS Uzbekistan for MBBS?
             </h2>
             <p className="text-sm sm:text-base text-slate-600">
@@ -535,56 +568,56 @@ export function IutsUniversityPage({ onOpenLeadModal }) {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {/* Card 1: Direct Tie-Up */}
-            <div className="bg-white rounded-3xl p-6 border-2 border-red-200 hover:border-[#D90436] transition-all shadow-xs hover:shadow-md group">
-              <div className="w-12 h-12 rounded-2xl bg-rose-50 text-[#D90436] flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+            <div className="bg-linear-to-b from-[#E3F2EE] via-[#F2F9F7] to-white rounded-3xl p-6 border border-[#CFE5DF] hover:border-[#0A7866] transition-all shadow-xs hover:shadow-md group">
+              <div className="w-12 h-12 rounded-2xl bg-white text-[#0A7866] flex items-center justify-center mb-4 group-hover:scale-110 transition-transform shadow-2xs">
                 <HeartHandshake className="w-6 h-6" />
               </div>
-              <h3 className="text-base font-bold text-[#082B57] mb-2">Direct Institutional Partnership</h3>
+              <h3 className="text-base font-bold text-[#046C4E] mb-2">Direct Institutional Partnership</h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 MH Global Medical maintains a direct institutional tie-up with IUTS. Aspiring Indian students receive verified university circulars, transparent official fee guidance, and zero middle-agent exploitation.
               </p>
             </div>
 
             {/* Card 2: International Collaboration */}
-            <div className="bg-white rounded-3xl p-6 border border-slate-200 hover:border-blue-300 transition-all shadow-xs hover:shadow-md group">
-              <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#0752B8] flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+            <div className="bg-linear-to-b from-[#FAEAE3] via-[#FDF6F2] to-white rounded-3xl p-6 border border-[#F0D5C8] hover:border-[#B8441E]/50 transition-all shadow-xs hover:shadow-md group">
+              <div className="w-12 h-12 rounded-2xl bg-white text-[#B8441E] flex items-center justify-center mb-4 group-hover:scale-110 transition-transform shadow-2xs">
                 <Globe2 className="w-6 h-6" />
               </div>
-              <h3 className="text-base font-bold text-[#082B57] mb-2">Academic Benchmarking with Türkiye</h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Curriculum structures and pedagogical methodologies are aligned in collaboration with leading Turkish universities, including Hacettepe University's world-renowned medical standards.
+              <h3 className="text-base font-bold text-[#046C4E] mb-2">Modern Medical Curriculum</h3>
+              <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                Structured 6-year General Medicine (Davolash ishi) coursework and clinical rotations in Tashkent.
               </p>
             </div>
 
             {/* Card 3: Capital City Advantage */}
-            <div className="bg-white rounded-3xl p-6 border border-slate-200 hover:border-blue-300 transition-all shadow-xs hover:shadow-md group">
-              <div className="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+            <div className="bg-linear-to-b from-[#E5F0F9] via-[#F4F9FD] to-white rounded-3xl p-6 border border-[#CFE0EE] hover:border-[#0B63A8]/50 transition-all shadow-xs hover:shadow-md group">
+              <div className="w-12 h-12 rounded-2xl bg-white text-[#0B63A8] flex items-center justify-center mb-4 group-hover:scale-110 transition-transform shadow-2xs">
                 <MapPin className="w-6 h-6" />
               </div>
-              <h3 className="text-base font-bold text-[#082B57] mb-2">Prime Tashkent Metropolitan Location</h3>
+              <h3 className="text-base font-bold text-[#046C4E] mb-2">Prime Tashkent Metropolitan Location</h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 Situated in Tashkent, students enjoy modern urban transit, safe and secure residential neighborhoods, multicultural dining, and immediate access to tertiary multi-specialty clinical centers.
               </p>
             </div>
 
             {/* Card 4: English Medium */}
-            <div className="bg-white rounded-3xl p-6 border border-slate-200 hover:border-blue-300 transition-all shadow-xs hover:shadow-md group">
-              <div className="w-12 h-12 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+            <div className="bg-[#EAE0D1] rounded-3xl p-6 border border-[#D8CBB8] hover:border-[#0A7866]/40 transition-all shadow-xs hover:shadow-md group">
+              <div className="w-12 h-12 rounded-2xl bg-white text-[#8C6239] flex items-center justify-center mb-4 group-hover:scale-110 transition-transform shadow-2xs">
                 <GraduationCap className="w-6 h-6" />
               </div>
-              <h3 className="text-base font-bold text-[#0B2C5A] mb-2">Multilingual Campus (English, Turkish &amp; Uzbek)</h3>
+              <h3 className="text-base font-bold text-[#046C4E] mb-2">Multilingual Campus (English, Turkish &amp; Uzbek)</h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 The official IUTS site (iuts.org.uz/eng) lists English, Turkish, and Uzbek. We assist Indian students in requesting written confirmation of their English-medium cohort before admission.
               </p>
             </div>
 
             {/* Card 5: Modern Campus & Laboratories */}
-            <div className="bg-white rounded-3xl p-6 border border-slate-200 hover:border-blue-300 transition-all shadow-xs hover:shadow-md group">
-              <div className="w-12 h-12 rounded-2xl bg-cyan-50 text-cyan-600 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+            <div className="bg-linear-to-b from-[#E3F2EE] via-[#F2F9F7] to-white rounded-3xl p-6 border border-[#CFE5DF] hover:border-[#0A7866]/40 transition-all shadow-xs hover:shadow-md group">
+              <div className="w-12 h-12 rounded-2xl bg-white text-[#0A7866] flex items-center justify-center mb-4 group-hover:scale-110 transition-transform shadow-2xs">
                 <Building2 className="w-6 h-6" />
               </div>
-              <h3 className="text-base font-bold text-[#082B57] mb-2">Modern Academic Infrastructure</h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              <h3 className="text-base font-bold text-[#046C4E] mb-2">Modern Academic Infrastructure</h3>
+              <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
                 Modern multimedia lecture halls, modern digital anatomy dissection suites, histology and microbiology laboratories, and dedicated student study libraries.
               </p>
             </div>
@@ -594,7 +627,7 @@ export function IutsUniversityPage({ onOpenLeadModal }) {
               <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                 <Users className="w-6 h-6" />
               </div>
-              <h3 className="text-base font-bold text-[#082B57] mb-2">Comprehensive Pastoral Support</h3>
+              <h3 className="text-base font-bold text-[#046C4E] mb-2">Comprehensive Pastoral Support</h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 MH Global Medical provides full on-ground pastoral care in Tashkent: airport reception, hostel check-in, registration, visa extension assistance, and access to wholesome Indian mess facilities.
               </p>
@@ -606,88 +639,146 @@ export function IutsUniversityPage({ onOpenLeadModal }) {
       {/* ========================================================
           SECTION 4 – MBBS PROGRAMME DETAILS
          ======================================================== */}
+      {/* ========================================================
+          SECTION 4 – MBBS AT IUTS UZBEKISTAN (ACADEMIC STRUCTURE)
+         ======================================================== */}
       <section className="py-16 bg-white border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mx-auto text-center space-y-3 mb-12">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#0752B8] bg-blue-50 px-3.5 py-1 rounded-full border border-blue-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          <div className="max-w-3xl mx-auto text-center space-y-3">
+            <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#046C4E] bg-[#ECFDF5] px-3.5 py-1 rounded-full border border-[#CFE5DF]">
+              <GraduationCap className="w-3.5 h-3.5 text-[#057A55]" />
               Academic Structure
             </span>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#082B57]">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#0B2C5A]">
               MBBS at IUTS Uzbekistan
             </h2>
-            <p className="text-sm sm:text-base text-slate-600">
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
               Standardized European-model 6-year medical degree curriculum designed for comprehensive clinical competency.
             </p>
           </div>
 
-          <div className="bg-slate-50 rounded-3xl border border-slate-200 overflow-hidden shadow-xs">
-            <div className="p-6 sm:p-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              <div className="space-y-1">
-                <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Programme Name</p>
-                <p className="text-sm font-extrabold text-[#082B57]">General Medicine (Davolash Ishi / MD Physician)</p>
-                <p className="text-xs text-slate-500">Equivalent to undergraduate MBBS in India</p>
-              </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {[
+              {
+                label: "Programme Name",
+                value: "General Medicine (Davolash Ishi / MD Physician)",
+                note: "Equivalent to undergraduate MBBS in India",
+                icon: GraduationCap,
+                theme: "bg-linear-to-b from-[#E3F2EE] via-[#F2F9F7] to-white border-[#CFE5DF]",
+                iconBg: "bg-[#046C4E] text-white",
+                labelColor: "text-[#0A7866]"
+              },
+              {
+                label: "Degree-Awarding Body",
+                value: "International University of Turkic States (IUTS)",
+                note: "Official state-recognized higher education credential",
+                icon: Landmark,
+                theme: "bg-linear-to-b from-[#E5F0F9] via-[#F4F9FD] to-white border-[#CFE0EE]",
+                iconBg: "bg-[#0B63A8] text-white",
+                labelColor: "text-[#0B63A8]"
+              },
+              {
+                label: "Course Duration",
+                value: "6 Years (72 Months Total)",
+                note: "5 Years Academic Studies + 1 Year Rotating Internship",
+                icon: Clock,
+                theme: "bg-linear-to-b from-[#FAEAE3] via-[#FDF6F2] to-white border-[#F0D5C8]",
+                iconBg: "bg-[#B8441E] text-white",
+                labelColor: "text-[#B8441E]"
+              },
+              {
+                label: "Medium of Instruction",
+                value: "English, Turkish & Uzbek (per iuts.org.uz/eng)",
+                note: "Obtain written English-cohort confirmation before fee payment",
+                icon: Globe2,
+                theme: "bg-linear-to-b from-[#EAE0D1] via-[#F7F3EC] to-white border-[#D8CBB8]",
+                iconBg: "bg-[#6B4C2C] text-white",
+                labelColor: "text-[#6B4C2C]"
+              },
+              {
+                label: "Clinical Training",
+                value: "Bedside Rotations in Municipal Teaching Bases",
+                note: "Internal Medicine, Surgery, OB-GYN, Pediatrics, Trauma",
+                icon: Stethoscope,
+                theme: "bg-linear-to-b from-[#E3F2EE] via-[#F2F9F7] to-white border-[#CFE5DF]",
+                iconBg: "bg-[#046C4E] text-white",
+                labelColor: "text-[#0A7866]"
+              },
+              {
+                label: "Teaching Hospitals",
+                value: "Affiliated Tashkent Clinical Bases",
+                badge: "Specific hospital roster: To be confirmed with university",
+                icon: Building2,
+                theme: "bg-linear-to-b from-[#E5F0F9] via-[#F4F9FD] to-white border-[#CFE0EE]",
+                iconBg: "bg-[#0B63A8] text-white",
+                labelColor: "text-[#0B63A8]"
+              },
+              {
+                label: "Annual Intake",
+                value: "September / October (Autumn Intake)",
+                note: "Applications actively processed from May to October",
+                icon: Calendar,
+                theme: "bg-linear-to-b from-[#FAEAE3] via-[#FDF6F2] to-white border-[#F0D5C8]",
+                iconBg: "bg-[#B8441E] text-white",
+                labelColor: "text-[#B8441E]"
+              },
+              {
+                label: "Internship Structure",
+                value: "12-Month Compulsory Clinical Rotation",
+                note: "Mandatory rotational hospital exposure in final year",
+                icon: CheckCircle2,
+                theme: "bg-linear-to-b from-[#EAE0D1] via-[#F7F3EC] to-white border-[#D8CBB8]",
+                iconBg: "bg-[#6B4C2C] text-white",
+                labelColor: "text-[#6B4C2C]"
+              },
+              {
+                label: "Licensing Pathway",
+                value: "State Medical Examination & NExT / FMGE",
+                note: "Prepares students for global medical licensing",
+                icon: ShieldCheck,
+                theme: "bg-linear-to-b from-[#E3F2EE] via-[#F2F9F7] to-white border-[#CFE5DF]",
+                iconBg: "bg-[#046C4E] text-white",
+                labelColor: "text-[#0A7866]"
+              }
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.label}
+                  className={`rounded-3xl p-6 border shadow-xs hover:shadow-md transition-all flex flex-col justify-between space-y-3 ${item.theme}`}
+                >
+                  <div className="flex items-center gap-3">
+                    <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 shadow-2xs ${item.iconBg}`}>
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <p className={`text-[11px] font-extrabold uppercase tracking-wider ${item.labelColor}`}>
+                      {item.label}
+                    </p>
+                  </div>
+                  <div className="space-y-1.5">
+                    <p className="text-base font-extrabold text-[#0B2C5A] leading-snug">{item.value}</p>
+                    {item.note && <p className="text-xs text-slate-600 leading-relaxed">{item.note}</p>}
+                    {item.badge && (
+                      <span className="inline-block text-[11px] text-amber-800 bg-amber-50 px-2.5 py-1 rounded-lg font-semibold border border-amber-200">
+                        {item.badge}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
 
-              <div className="space-y-1">
-                <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Degree-Awarding Body</p>
-                <p className="text-sm font-extrabold text-[#082B57]">International University of Turkic States (IUTS)</p>
-                <p className="text-xs text-slate-500">Official state-recognized higher education credential</p>
-              </div>
-
-              <div className="space-y-1">
-                <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Course Duration</p>
-                <p className="text-sm font-extrabold text-[#082B57]">6 Years (72 Months Total)</p>
-                <p className="text-xs text-slate-500">5 Years Academic Studies + 1 Year Rotating Internship</p>
-              </div>
-
-              <div className="space-y-1">
-                <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Medium of Instruction</p>
-                <p className="text-sm font-extrabold text-[#0B2C5A]">English, Turkish &amp; Uzbek (per iuts.org.uz/eng)</p>
-                <p className="text-xs text-slate-500">Obtain written English-cohort confirmation before fee payment</p>
-              </div>
-
-              <div className="space-y-1">
-                <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Clinical Training</p>
-                <p className="text-sm font-extrabold text-[#082B57]">Bedside Rotations in Municipal Teaching Bases</p>
-                <p className="text-xs text-slate-500">Internal Medicine, Surgery, OB-GYN, Pediatrics, Trauma</p>
-              </div>
-
-              <div className="space-y-1">
-                <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Teaching Hospitals</p>
-                <p className="text-sm font-extrabold text-[#082B57]">Affiliated Tashkent Clinical Bases</p>
-                <span className="inline-block text-[11px] text-amber-800 bg-amber-50 px-2 py-0.5 rounded font-semibold mt-1 border border-amber-200">
-                  Specific hospital roster: To be confirmed with university
-                </span>
-              </div>
-
-              <div className="space-y-1">
-                <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Annual Intake</p>
-                <p className="text-sm font-extrabold text-[#082B57]">September / October (Autumn Intake)</p>
-                <p className="text-xs text-slate-500">Applications actively processed from May to October</p>
-              </div>
-
-              <div className="space-y-1">
-                <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Internship Structure</p>
-                <p className="text-sm font-extrabold text-[#082B57]">12-Month Compulsory Clinical Rotation</p>
-                <p className="text-xs text-slate-500">Mandatory rotational hospital exposure in final year</p>
-              </div>
-
-              <div className="space-y-1">
-                <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Licensing Pathway</p>
-                <p className="text-sm font-extrabold text-[#082B57]">State Medical Examination & NExT / FMGE</p>
-                <p className="text-xs text-slate-500">Prepares students for global medical licensing</p>
-              </div>
+          {/* Regulatory Transparency Box */}
+          <div className="rounded-3xl bg-linear-to-r from-[#E5F0F9]/70 via-[#F4F9FD] to-[#E3F2EE]/70 p-5 sm:p-6 border border-[#CFE0EE] text-xs sm:text-sm text-slate-700 flex items-start gap-3.5 shadow-2xs">
+            <div className="w-9 h-9 rounded-xl bg-[#0B2C5A] text-white flex items-center justify-center shrink-0 mt-0.5">
+              <AlertCircle className="w-4 h-4 text-[#A7F3D0]" />
             </div>
-
-            {/* Regulatory Transparency Box */}
-            <div className="bg-blue-50/60 p-5 border-t border-slate-200 text-xs text-slate-600 flex items-start gap-3">
-              <AlertCircle className="w-5 h-5 text-[#0752B8] shrink-0 mt-0.5" />
-              <div className="space-y-1">
-                <p className="font-bold text-[#082B57]">NMC Regulatory Compliance & Verification Notice</p>
-                <p className="leading-relaxed">
-                  The National Medical Commission (NMC) requires foreign medical graduates to complete a course of minimum 54 months duration with 12 months of compulsory internship in English, and clear the National Exit Test (NExT) / FMGE screening examination in India. While IUTS structures its 6-year program to satisfy these structural tenets, applicants must note that university-specific documentary verifications and notifications are subject to ongoing bilateral and regulatory updates. MH Global Medical provides transparent updates as issued by official authorities.
-                </p>
-              </div>
+            <div className="space-y-1">
+              <p className="font-extrabold text-[#0B2C5A]">NMC Regulatory Compliance &amp; Verification Notice</p>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                The National Medical Commission (NMC) requires foreign medical graduates to complete a course of minimum 54 months duration with 12 months of compulsory internship in English, and clear the National Exit Test (NExT) / FMGE screening examination in India. While IUTS structures its 6-year program to satisfy these structural tenets, applicants must note that university-specific documentary verifications and notifications are subject to ongoing bilateral and regulatory updates. MH Global Medical provides transparent updates as issued by official authorities.
+              </p>
             </div>
           </div>
         </div>
@@ -697,12 +788,13 @@ export function IutsUniversityPage({ onOpenLeadModal }) {
           SECTION 5 – ELIGIBILITY CRITERIA FOR INDIAN STUDENTS
          ======================================================== */}
       <section className="py-16 bg-slate-50 border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center space-y-3 mb-12">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#0752B8] bg-blue-50 px-3.5 py-1 rounded-full border border-blue-200">
+            <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#046C4E] bg-[#ECFDF5] px-3.5 py-1 rounded-full border border-[#CFE5DF]">
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#057A55]" />
               Admission Prerequisites
             </span>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#082B57]">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#0B2C5A]">
               Eligibility Criteria for Indian Students
             </h2>
             <p className="text-sm sm:text-base text-slate-600">
@@ -710,78 +802,139 @@ export function IutsUniversityPage({ onOpenLeadModal }) {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {/* Criteria 1: 10+2 Qualification */}
-            <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs space-y-3 hover:border-blue-200 transition-colors">
-              <div className="w-10 h-10 rounded-2xl bg-blue-50 text-[#0752B8] flex items-center justify-center font-black">
-                01
-              </div>
-              <h3 className="text-base font-bold text-[#082B57]">10+2 Higher Secondary</h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Applicants must have completed 10+2 / intermediate schooling from a recognized board (CBSE, ICSE, or State Education Boards) with Physics, Chemistry, and Biology.
-              </p>
-            </div>
+          {/* Vertical Alternating Right-to-Left Timeline Cards */}
+          <div className="relative">
+            {/* Center Vertical Timeline Line (Desktop) */}
+            <div className="hidden md:block absolute left-1/2 top-4 bottom-4 w-0.5 -translate-x-1/2 bg-linear-to-b from-[#046C4E] via-[#0B63A8] to-[#B8441E] opacity-30" />
 
-            {/* Criteria 2: Minimum Marks */}
-            <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs space-y-3 hover:border-blue-200 transition-colors">
-              <div className="w-10 h-10 rounded-2xl bg-blue-50 text-[#0752B8] flex items-center justify-center font-black">
-                02
-              </div>
-              <h3 className="text-base font-bold text-[#082B57]">Minimum PCB Percentage</h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                <strong>General / EWS:</strong> Minimum 50% aggregate marks in Physics, Chemistry, and Biology.<br />
-                <strong>SC / ST / OBC:</strong> Minimum 40% aggregate marks in PCB subjects.
-              </p>
-            </div>
+            <div className="space-y-6">
+              {[
+                {
+                  num: "01",
+                  title: "10+2 Higher Secondary",
+                  badge: "CBSE / ICSE / State",
+                  desc: (
+                    <>
+                      Applicants must have completed 10+2 / intermediate schooling from a recognized board (CBSE, ICSE, or State Education Boards) with Physics, Chemistry, and Biology.
+                    </>
+                  ),
+                  cardTheme: "bg-linear-to-b from-[#E3F2EE] via-[#F2F9F7] to-white border-[#CFE5DF]",
+                  badgeTheme: "bg-white text-[#046C4E] border-[#CFE5DF]",
+                  numBg: "bg-[#046C4E] text-white"
+                },
+                {
+                  num: "02",
+                  title: "Minimum PCB Percentage",
+                  badge: "50% Gen / 40% Res.",
+                  desc: (
+                    <>
+                      <strong>General / EWS:</strong> Minimum 50% aggregate marks in Physics, Chemistry, and Biology.<br />
+                      <strong>SC / ST / OBC:</strong> Minimum 40% aggregate marks in PCB subjects.
+                    </>
+                  ),
+                  cardTheme: "bg-linear-to-b from-[#E5F0F9] via-[#F4F9FD] to-white border-[#CFE0EE]",
+                  badgeTheme: "bg-white text-[#0B63A8] border-[#CFE0EE]",
+                  numBg: "bg-[#0B63A8] text-white"
+                },
+                {
+                  num: "03",
+                  title: "English Subject Mandatory",
+                  badge: "Core Subject",
+                  desc: (
+                    <>
+                      Candidates must have studied and passed English as a core compulsory language subject in both Class 11 and Class 12.
+                    </>
+                  ),
+                  cardTheme: "bg-linear-to-b from-[#FAEAE3] via-[#FDF6F2] to-white border-[#F0D5C8]",
+                  badgeTheme: "bg-white text-[#B8441E] border-[#F0D5C8]",
+                  numBg: "bg-[#B8441E] text-white"
+                },
+                {
+                  num: "04",
+                  title: "NEET-UG Qualification",
+                  badge: "3-Year Validity",
+                  desc: (
+                    <>
+                      A valid qualifying NEET-UG scorecard is mandatory for Indian applicants. The scorecard remains valid for 3 years from the date of result declaration for foreign medical study.
+                    </>
+                  ),
+                  cardTheme: "bg-linear-to-b from-[#EAE0D1] via-[#F7F3EC] to-white border-[#D8CBB8]",
+                  badgeTheme: "bg-white text-[#6B4C2C] border-[#D8CBB8]",
+                  numBg: "bg-[#6B4C2C] text-white"
+                },
+                {
+                  num: "05",
+                  title: "Age Requirement",
+                  badge: "17+ Years",
+                  desc: (
+                    <>
+                      Applicants must have attained a minimum age of 17 years on or before December 31 of the year of admission. No upper age limit currently applies as per NMC guidelines.
+                    </>
+                  ),
+                  cardTheme: "bg-linear-to-b from-[#E3F2EE] via-[#F2F9F7] to-white border-[#CFE5DF]",
+                  badgeTheme: "bg-white text-[#046C4E] border-[#CFE5DF]",
+                  numBg: "bg-[#046C4E] text-white"
+                },
+                {
+                  num: "06",
+                  title: "Passport & Medical Fitness",
+                  badge: "18–24 Mo. Validity",
+                  desc: (
+                    <>
+                      Valid Indian International Passport with minimum 18 to 24 months validity, alongside a certified medical fitness report confirming absence of contagious diseases.
+                    </>
+                  ),
+                  cardTheme: "bg-linear-to-b from-[#E5F0F9] via-[#F4F9FD] to-white border-[#CFE0EE]",
+                  badgeTheme: "bg-white text-[#0B63A8] border-[#CFE0EE]",
+                  numBg: "bg-[#0B63A8] text-white"
+                }
+              ].map((item, idx) => {
+                const isRight = idx % 2 === 0; // Start on Right (01 Right -> 02 Left -> 03 Right -> 04 Left...)
+                return (
+                  <div
+                    key={item.num}
+                    className={`relative flex flex-col md:flex-row items-center ${
+                      isRight ? "md:justify-end" : "md:justify-start"
+                    }`}
+                  >
+                    {/* Center Timeline Node (Desktop) */}
+                    <div
+                      className={`hidden md:flex absolute left-1/2 -translate-x-1/2 w-10 h-10 rounded-full items-center justify-center font-black text-xs shadow-md ring-4 ring-slate-50 z-10 ${item.numBg}`}
+                    >
+                      {item.num}
+                    </div>
 
-            {/* Criteria 3: English Subject */}
-            <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs space-y-3 hover:border-blue-200 transition-colors">
-              <div className="w-10 h-10 rounded-2xl bg-blue-50 text-[#0752B8] flex items-center justify-center font-black">
-                03
-              </div>
-              <h3 className="text-base font-bold text-[#082B57]">English Subject Mandatory</h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Candidates must have studied and passed English as a core compulsory language subject in both Class 11 and Class 12.
-              </p>
-            </div>
-
-            {/* Criteria 4: NEET Qualification */}
-            <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs space-y-3 hover:border-blue-200 transition-colors">
-              <div className="w-10 h-10 rounded-2xl bg-rose-50 text-[#D90436] flex items-center justify-center font-black">
-                04
-              </div>
-              <h3 className="text-base font-bold text-[#082B57]">NEET-UG Qualification</h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                A valid qualifying NEET-UG scorecard is mandatory for Indian applicants. The scorecard remains valid for 3 years from the date of result declaration for foreign medical study.
-              </p>
-            </div>
-
-            {/* Criteria 5: Age Requirement */}
-            <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs space-y-3 hover:border-blue-200 transition-colors">
-              <div className="w-10 h-10 rounded-2xl bg-blue-50 text-[#0752B8] flex items-center justify-center font-black">
-                05
-              </div>
-              <h3 className="text-base font-bold text-[#082B57]">Age Requirement</h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Applicants must have attained a minimum age of 17 years on or before December 31 of the year of admission. No upper age limit currently applies as per NMC guidelines.
-              </p>
-            </div>
-
-            {/* Criteria 6: Passport & Identity */}
-            <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs space-y-3 hover:border-blue-200 transition-colors">
-              <div className="w-10 h-10 rounded-2xl bg-blue-50 text-[#0752B8] flex items-center justify-center font-black">
-                06
-              </div>
-              <h3 className="text-base font-bold text-[#082B57]">Passport & Medical Fitness</h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Valid Indian International Passport with minimum 18 to 24 months validity, alongside a certified medical fitness report confirming absence of contagious diseases.
-              </p>
+                    {/* Card */}
+                    <div
+                      className={`w-full md:w-[calc(50%-2.25rem)] rounded-3xl p-6 border shadow-xs hover:shadow-md transition-all space-y-2.5 ${item.cardTheme}`}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-2.5">
+                          <span
+                            className={`md:hidden w-8 h-8 rounded-xl flex items-center justify-center font-black text-xs shrink-0 ${item.numBg}`}
+                          >
+                            {item.num}
+                          </span>
+                          <h3 className="text-base font-extrabold text-[#0B2C5A]">{item.title}</h3>
+                        </div>
+                        <span
+                          className={`text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border shrink-0 ${item.badgeTheme}`}
+                        >
+                          {item.badge}
+                        </span>
+                      </div>
+                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{item.desc}</p>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
 
           {/* Mandatory Student Verification Note */}
-          <div className="mt-8 p-4 rounded-2xl bg-blue-50 border border-blue-200 text-center text-xs sm:text-sm text-[#082B57] font-semibold">
-            "Students should verify the latest NMC regulations and university-specific admission requirements before applying."
+          <div className="mt-10 p-4 sm:p-5 rounded-2xl bg-white border border-[#CFE0EE] shadow-2xs text-center text-xs sm:text-sm text-[#0B2C5A] font-semibold flex items-center justify-center gap-2">
+            <ShieldCheck className="w-4 h-4 text-[#057A55] shrink-0" />
+            <span>&ldquo;Students should verify the latest NMC regulations and university-specific admission requirements before applying.&rdquo;</span>
           </div>
         </div>
       </section>
@@ -792,10 +945,10 @@ export function IutsUniversityPage({ onOpenLeadModal }) {
       <section id="admission-process" className="py-16 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center space-y-3 mb-12">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#0752B8] bg-blue-50 px-3.5 py-1 rounded-full border border-blue-200">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#057A55] bg-blue-50 px-3.5 py-1 rounded-full border border-blue-200">
               Enrolment Roadmap
             </span>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#082B57]">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#046C4E]">
               IUTS Uzbekistan 6-Step Admission Process
             </h2>
             <p className="text-sm sm:text-base text-slate-600">
@@ -806,66 +959,66 @@ export function IutsUniversityPage({ onOpenLeadModal }) {
           {/* 6 Steps Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {/* Step 1 */}
-            <div className="bg-slate-50 p-6 rounded-3xl border border-slate-200 space-y-3 relative hover:border-[#0752B8] transition-all">
-              <div className="w-10 h-10 rounded-2xl bg-[#0752B8] text-white flex items-center justify-center font-black text-sm shadow-xs">
+            <div className="bg-slate-50 p-6 rounded-3xl border border-slate-200 space-y-3 relative hover:border-[#057A55] transition-all">
+              <div className="w-10 h-10 rounded-2xl bg-[#057A55] text-white flex items-center justify-center font-black text-sm shadow-xs">
                 1
               </div>
-              <h3 className="text-base font-bold text-[#082B57]">Submit Admission Enquiry</h3>
+              <h3 className="text-base font-bold text-[#046C4E]">Submit Admission Enquiry</h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 Begin by filling out the online consultation form or contacting MH Global Medical via our dedicated WhatsApp helpline with your 12th marks and NEET score.
               </p>
             </div>
 
             {/* Step 2 */}
-            <div className="bg-slate-50 p-6 rounded-3xl border border-slate-200 space-y-3 relative hover:border-[#0752B8] transition-all">
-              <div className="w-10 h-10 rounded-2xl bg-[#0752B8] text-white flex items-center justify-center font-black text-sm shadow-xs">
+            <div className="bg-slate-50 p-6 rounded-3xl border border-slate-200 space-y-3 relative hover:border-[#057A55] transition-all">
+              <div className="w-10 h-10 rounded-2xl bg-[#057A55] text-white flex items-center justify-center font-black text-sm shadow-xs">
                 2
               </div>
-              <h3 className="text-base font-bold text-[#082B57]">Free Counselling with MH Global Medical</h3>
+              <h3 className="text-base font-bold text-[#046C4E]">Free Counselling with MH Global Medical</h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 Participate in a 1-on-1 academic advisory session led by medical education specialists. Review university curriculum, budget estimates, and campus life in Tashkent.
               </p>
             </div>
 
             {/* Step 3 */}
-            <div className="bg-slate-50 p-6 rounded-3xl border border-slate-200 space-y-3 relative hover:border-[#0752B8] transition-all">
-              <div className="w-10 h-10 rounded-2xl bg-[#0752B8] text-white flex items-center justify-center font-black text-sm shadow-xs">
+            <div className="bg-slate-50 p-6 rounded-3xl border border-slate-200 space-y-3 relative hover:border-[#057A55] transition-all">
+              <div className="w-10 h-10 rounded-2xl bg-[#057A55] text-white flex items-center justify-center font-black text-sm shadow-xs">
                 3
               </div>
-              <h3 className="text-base font-bold text-[#082B57]">Document Verification</h3>
+              <h3 className="text-base font-bold text-[#046C4E]">Document Verification</h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 Submit digital copies of Class 10/12 certificates, NEET scorecard, and passport. MH Global Medical verifies statutory eligibility and initiates official translations.
               </p>
             </div>
 
             {/* Step 4 */}
-            <div className="bg-slate-50 p-6 rounded-3xl border border-slate-200 space-y-3 relative hover:border-[#0752B8] transition-all">
-              <div className="w-10 h-10 rounded-2xl bg-[#0752B8] text-white flex items-center justify-center font-black text-sm shadow-xs">
+            <div className="bg-slate-50 p-6 rounded-3xl border border-slate-200 space-y-3 relative hover:border-[#057A55] transition-all">
+              <div className="w-10 h-10 rounded-2xl bg-[#057A55] text-white flex items-center justify-center font-black text-sm shadow-xs">
                 4
               </div>
-              <h3 className="text-base font-bold text-[#082B57]">University Application & Admission Decision</h3>
+              <h3 className="text-base font-bold text-[#046C4E]">University Application & Admission Decision</h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 Application is lodged directly with the IUTS admission committee. Upon evaluation, the university rectorate issues the official Provisional Admission Offer Letter.
               </p>
             </div>
 
             {/* Step 5 */}
-            <div className="bg-slate-50 p-6 rounded-3xl border border-slate-200 space-y-3 relative hover:border-[#0752B8] transition-all">
-              <div className="w-10 h-10 rounded-2xl bg-[#0752B8] text-white flex items-center justify-center font-black text-sm shadow-xs">
+            <div className="bg-slate-50 p-6 rounded-3xl border border-slate-200 space-y-3 relative hover:border-[#057A55] transition-all">
+              <div className="w-10 h-10 rounded-2xl bg-[#057A55] text-white flex items-center justify-center font-black text-sm shadow-xs">
                 5
               </div>
-              <h3 className="text-base font-bold text-[#082B57]">Invitation & Visa Assistance</h3>
+              <h3 className="text-base font-bold text-[#046C4E]">Invitation & Visa Assistance</h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 MH Global Medical secures the official Ministry Visa Invitation Letter from Tashkent and assists with student visa documentation and submission to the Uzbekistan Embassy.
               </p>
             </div>
 
             {/* Step 6 */}
-            <div className="bg-slate-50 p-6 rounded-3xl border border-slate-200 space-y-3 relative hover:border-[#0752B8] transition-all">
-              <div className="w-10 h-10 rounded-2xl bg-[#0752B8] text-white flex items-center justify-center font-black text-sm shadow-xs">
+            <div className="bg-slate-50 p-6 rounded-3xl border border-slate-200 space-y-3 relative hover:border-[#057A55] transition-all">
+              <div className="w-10 h-10 rounded-2xl bg-[#057A55] text-white flex items-center justify-center font-black text-sm shadow-xs">
                 6
               </div>
-              <h3 className="text-base font-bold text-[#082B57]">Pre-departure Guidance & Enrolment</h3>
+              <h3 className="text-base font-bold text-[#046C4E]">Pre-departure Guidance & Enrolment</h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 Attend pre-departure briefings in New Delhi, travel in escorted student batches, arrive at Tashkent International Airport, complete hostel check-in, and register at IUTS.
               </p>
@@ -885,10 +1038,10 @@ export function IutsUniversityPage({ onOpenLeadModal }) {
       <section id="fees" className="py-16 bg-slate-50 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center space-y-3 mb-12">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#0752B8] bg-blue-50 px-3.5 py-1 rounded-full border border-blue-200">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#057A55] bg-blue-50 px-3.5 py-1 rounded-full border border-blue-200">
               Estimated Expenses
             </span>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#082B57]">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#046C4E]">
               IUTS MBBS Fees for Indian Students
             </h2>
             <p className="text-sm sm:text-base text-slate-600">
@@ -899,7 +1052,7 @@ export function IutsUniversityPage({ onOpenLeadModal }) {
           <div className="max-w-4xl mx-auto bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs sm:text-sm">
-                <thead className="bg-[#082B57] text-white">
+                <thead className="bg-[#046C4E] text-white">
                   <tr>
                     <th className="py-3.5 px-4 font-bold">Expense Category</th>
                     <th className="py-3.5 px-4 font-bold text-right">Estimated USD ($)</th>
@@ -909,12 +1062,12 @@ export function IutsUniversityPage({ onOpenLeadModal }) {
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                   <tr className="hover:bg-slate-50">
-                    <td className="py-3 px-4 font-bold text-[#082B57]">
+                    <td className="py-3 px-4 font-bold text-[#046C4E]">
                       Tuition Fees (Annual)
                       <span className="block text-[11px] font-normal text-slate-500">Direct to university account</span>
                     </td>
-                    <td className="py-3 px-4 text-right font-extrabold text-[#0752B8]">$3,500 – $4,200</td>
-                    <td className="py-3 px-4 text-right font-extrabold text-[#0752B8]">₹2.95L – ₹3.55L</td>
+                    <td className="py-3 px-4 text-right font-extrabold text-[#057A55]">$3,500 – $4,200</td>
+                    <td className="py-3 px-4 text-right font-extrabold text-[#057A55]">₹2.95L – ₹3.55L</td>
                     <td className="py-3 px-4 text-slate-500">Yearly</td>
                   </tr>
 
@@ -968,11 +1121,11 @@ export function IutsUniversityPage({ onOpenLeadModal }) {
                     <td className="py-3 px-4 text-slate-500">First Year Only</td>
                   </tr>
 
-                  <tr className="bg-blue-50 font-black text-[#082B57]">
+                  <tr className="bg-blue-50 font-black text-[#046C4E]">
                     <td className="py-3.5 px-4 text-sm">Estimated Total 1st Year Expenses</td>
-                    <td className="py-3.5 px-4 text-right text-sm sm:text-base text-[#D90436]">$6,400 – $7,800</td>
-                    <td className="py-3.5 px-4 text-right text-sm sm:text-base text-[#D90436]">₹5.40L – ₹6.59L</td>
-                    <td className="py-3.5 px-4 text-xs font-bold text-[#0752B8]">Includes Living + Mess</td>
+                    <td className="py-3.5 px-4 text-right text-sm sm:text-base text-[#057A55]">$6,400 – $7,800</td>
+                    <td className="py-3.5 px-4 text-right text-sm sm:text-base text-[#057A55]">₹5.40L – ₹6.59L</td>
+                    <td className="py-3.5 px-4 text-xs font-bold text-[#057A55]">Includes Living + Mess</td>
                   </tr>
                 </tbody>
               </table>
@@ -981,7 +1134,7 @@ export function IutsUniversityPage({ onOpenLeadModal }) {
             {/* Note & CTA bar */}
             <div className="p-5 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="text-xs text-slate-600 space-y-0.5 text-center sm:text-left">
-                <p className="font-bold text-[#082B57]">
+                <p className="font-bold text-[#046C4E]">
                   Contact MH Global Medical for the latest official fee structure.
                 </p>
                 <p>Fee amounts are fixed by official university rectorate decisions and billed in USD or Uzbek Som.</p>
@@ -989,7 +1142,7 @@ export function IutsUniversityPage({ onOpenLeadModal }) {
               <button
                 type="button"
                 onClick={() => scrollToSection("enquire")}
-                className="px-5 py-2.5 bg-[#D90436] hover:bg-[#B8032D] text-white font-bold text-xs rounded-xl transition-all shrink-0 cursor-pointer shadow-xs active:scale-98"
+                className="px-5 py-2.5 bg-[#057A55] hover:bg-[#046C4E] text-white font-bold text-xs rounded-xl transition-all shrink-0 cursor-pointer shadow-xs active:scale-98"
               >
                 Request Verified Fee Breakdown
               </button>
@@ -1005,10 +1158,10 @@ export function IutsUniversityPage({ onOpenLeadModal }) {
       <section className="py-16 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center space-y-3 mb-12">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#0752B8] bg-blue-50 px-3.5 py-1 rounded-full border border-blue-200">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#057A55] bg-blue-50 px-3.5 py-1 rounded-full border border-blue-200">
               Campus Experience
             </span>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#082B57]">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#046C4E]">
               Campus and Student Life in Tashkent
             </h2>
             <p className="text-sm sm:text-base text-slate-600">
@@ -1016,113 +1169,84 @@ export function IutsUniversityPage({ onOpenLeadModal }) {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {/* Gallery Item 1 */}
-            <div className="group rounded-3xl overflow-hidden border border-slate-200 bg-white shadow-xs hover:shadow-md transition-shadow">
-              <div className="h-56 overflow-hidden">
-                <img
-                  src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80"
-                  alt="IUTS modern university academic building and campus grounds in Tashkent"
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  loading="lazy"
-                />
-              </div>
-              <div className="p-4 space-y-1">
-                <h4 className="text-sm font-bold text-[#082B57]">Academic Facilities</h4>
-                <p className="text-xs text-slate-500">
-                  Digital lecture halls, seminar rooms, and collaborative scientific study zones.
-                </p>
-              </div>
-            </div>
+          <div className="relative overflow-hidden">
+            <div className="hidden sm:block absolute inset-y-0 left-0 w-16 bg-linear-to-r from-white to-transparent z-10 pointer-events-none" />
+            <div className="hidden sm:block absolute inset-y-0 right-0 w-16 bg-linear-to-l from-white to-transparent z-10 pointer-events-none" />
 
-            {/* Gallery Item 2 */}
-            <div className="group rounded-3xl overflow-hidden border border-slate-200 bg-white shadow-xs hover:shadow-md transition-shadow">
-              <div className="h-56 overflow-hidden">
-                <img
-                  src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=800&q=80"
-                  alt="Modern medical diagnostic and clinical skill laboratories used for student practical training"
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  loading="lazy"
-                />
-              </div>
-              <div className="p-4 space-y-1">
-                <h4 className="text-sm font-bold text-[#082B57]">Diagnostic & Simulation Laboratories</h4>
-                <p className="text-xs text-slate-500">
-                  Hands-on histology, biochemistry, and anatomical model simulation suites.
-                </p>
-              </div>
-            </div>
-
-            {/* Gallery Item 3 */}
-            <div className="group rounded-3xl overflow-hidden border border-slate-200 bg-white shadow-xs hover:shadow-md transition-shadow">
-              <div className="h-56 overflow-hidden">
-                <img
-                  src="https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=80"
-                  alt="Affiliated tertiary teaching hospital base in Tashkent for bedside clinical rotations"
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  loading="lazy"
-                />
-              </div>
-              <div className="p-4 space-y-1">
-                <h4 className="text-sm font-bold text-[#082B57]">Clinical Hospital Postings</h4>
-                <p className="text-xs text-slate-500">
-                  Bedside clinical instruction across multi-specialty municipal hospital bases.
-                </p>
-              </div>
-            </div>
-
-            {/* Gallery Item 4 */}
-            <div className="group rounded-3xl overflow-hidden border border-slate-200 bg-white shadow-xs hover:shadow-md transition-shadow">
-              <div className="h-56 overflow-hidden">
-                <img
-                  src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=800&q=80"
-                  alt="Comfortable student hostel accommodation rooms with study desks and heating in Tashkent"
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  loading="lazy"
-                />
-              </div>
-              <div className="p-4 space-y-1">
-                <h4 className="text-sm font-bold text-[#082B57]">Student Accommodation</h4>
-                <p className="text-xs text-slate-500">
-                  Furnished 2-3 bedded rooms with central heating, biometric security, and Wi-Fi.
-                </p>
-              </div>
-            </div>
-
-            {/* Gallery Item 5 */}
-            <div className="group rounded-3xl overflow-hidden border border-slate-200 bg-white shadow-xs hover:shadow-md transition-shadow">
-              <div className="h-56 overflow-hidden">
-                <img
-                  src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80"
-                  alt="Tashkent metropolitan cityscape showing modern transit, green parks, and cultural heritage"
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  loading="lazy"
-                />
-              </div>
-              <div className="p-4 space-y-1">
-                <h4 className="text-sm font-bold text-[#082B57]">Tashkent Metropolitan Life</h4>
-                <p className="text-xs text-slate-500">
-                  Peaceful capital city environment with modern underground metro lines and rich culture.
-                </p>
-              </div>
-            </div>
-
-            {/* Gallery Item 6 */}
-            <div className="group rounded-3xl overflow-hidden border border-slate-200 bg-white shadow-xs hover:shadow-md transition-shadow">
-              <div className="h-56 overflow-hidden">
-                <img
-                  src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=800&q=80"
-                  alt="Nutritious Indian food and culinary options prepared for international students in Uzbekistan"
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  loading="lazy"
-                />
-              </div>
-              <div className="p-4 space-y-1">
-                <h4 className="text-sm font-bold text-[#082B57]">Indian Mess & Culinary Comfort</h4>
-                <p className="text-xs text-slate-500">
-                  Dedicated Indian chefs preparing North and South Indian vegetarian and halal dishes.
-                </p>
-              </div>
+            <div className="animate-marquee-slow py-2">
+              {[0, 1].map((dup) => (
+                <div
+                  key={dup}
+                  className="flex items-stretch gap-6 pr-6 shrink-0"
+                  aria-hidden={dup === 1}
+                >
+                  {[
+                    {
+                      src: "/iuts-campus/academic-facilities.jpg",
+                      alt: "IUTS modern university digital lecture halls and academic facilities in Tashkent",
+                      tag: "Lecture Halls",
+                      title: "Academic Facilities",
+                      desc: "Digital lecture halls, seminar rooms, and collaborative scientific study zones."
+                    },
+                    {
+                      src: "/iuts-campus/simulation-lab.jpg",
+                      alt: "Modern medical diagnostic and anatomical simulation laboratories used for student practical training",
+                      tag: "Simulation Labs",
+                      title: "Diagnostic & Simulation Laboratories",
+                      desc: "Hands-on histology, biochemistry, and anatomical model simulation suites."
+                    },
+                    {
+                      src: "/iuts-campus/clinical-hospital.jpg",
+                      alt: "Affiliated tertiary teaching hospital base in Tashkent for bedside clinical rotations",
+                      tag: "Clinical Rounds",
+                      title: "Clinical Hospital Postings",
+                      desc: "Bedside clinical instruction across multi-specialty municipal hospital bases."
+                    },
+                    {
+                      src: "/iuts-campus/student-hostel.jpg",
+                      alt: "Comfortable student hostel accommodation rooms with study desks and heating in Tashkent",
+                      tag: "Hostel Rooms",
+                      title: "Student Accommodation",
+                      desc: "Furnished 2-3 bedded rooms with central heating, biometric security, and Wi-Fi."
+                    },
+                    {
+                      src: "/iuts-campus/tashkent-city.jpg",
+                      alt: "Tashkent metropolitan cityscape showing modern transit, green parks, and cultural heritage",
+                      tag: "Capital City",
+                      title: "Tashkent Metropolitan Life",
+                      desc: "Peaceful capital city environment with modern underground metro lines and rich culture."
+                    },
+                    {
+                      src: "/iuts-campus/indian-mess.jpg",
+                      alt: "Nutritious Indian food and culinary options prepared for international students in Uzbekistan",
+                      tag: "Indian Cuisine",
+                      title: "Indian Mess & Culinary Comfort",
+                      desc: "Dedicated Indian chefs preparing North and South Indian vegetarian and halal dishes."
+                    }
+                  ].map((card) => (
+                    <div
+                      key={`${dup}-${card.title}`}
+                      className="group w-[80vw] max-w-[340px] sm:w-[340px] shrink-0 rounded-3xl overflow-hidden border border-[#CFE5DF] bg-white shadow-xs hover:shadow-md transition-all flex flex-col"
+                    >
+                      <div className="relative h-52 overflow-hidden bg-slate-100">
+                        <img
+                          src={card.src}
+                          alt={card.alt}
+                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                          loading="lazy"
+                        />
+                        <span className="absolute top-3 left-3 text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-white/95 text-[#046C4E] border border-[#CFE5DF] shadow-xs">
+                          {card.tag}
+                        </span>
+                      </div>
+                      <div className="p-5 space-y-1.5 flex-1">
+                        <h4 className="text-base font-extrabold text-[#0B2C5A]">{card.title}</h4>
+                        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{card.desc}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -1132,12 +1256,12 @@ export function IutsUniversityPage({ onOpenLeadModal }) {
           SECTION 9 – MH GLOBAL MEDICAL DIRECT PARTNERSHIP
           Deep Navy & Blue Gradient Brand Section
          ======================================================== */}
-      <section className="py-16 bg-linear-to-br from-[#082B57] via-[#0752B8] to-[#041D3B] text-white border-b border-[#041D3B]">
+      <section className="py-16 bg-linear-to-br from-[#046C4E] via-[#057A55] to-[#03543F] text-white border-b border-[#03543F]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             {/* Left 7 Columns */}
             <div className="lg:col-span-7 space-y-5">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#9ABAD9] bg-white/10 px-3.5 py-1 rounded-full border border-white/20">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#A7F3D0] bg-white/10 px-3.5 py-1 rounded-full border border-white/20">
                 Official Admission Assistance Partner
               </span>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white leading-tight">
@@ -1210,14 +1334,14 @@ export function IutsUniversityPage({ onOpenLeadModal }) {
                   <img
                     src="/founderImg/feeroz_pic.jpg"
                     alt="Dr. Firoz Khan (MD Physician) - Founder & Academic Advisor at MH Global Medical"
-                    className="w-20 h-20 rounded-full object-cover border-2 border-[#0752B8] shadow-md shrink-0"
+                    className="w-20 h-20 rounded-full object-cover border-2 border-[#057A55] shadow-md shrink-0"
                     onError={(e) => {
                       e.target.src = "https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=400&q=80";
                     }}
                   />
                   <div>
-                    <h3 className="text-base font-black text-[#082B57]">Dr. Firoz Khan (MD Physician)</h3>
-                    <p className="text-xs font-bold text-[#0752B8]">Founder & Managing Director</p>
+                    <h3 className="text-base font-black text-[#046C4E]">Dr. Firoz Khan (MD Physician)</h3>
+                    <p className="text-xs font-bold text-[#057A55]">Founder & Managing Director</p>
                     <p className="text-xs text-slate-500">MBBS Academic Advisor & International Admissions Facilitator</p>
                   </div>
                 </div>
@@ -1241,7 +1365,7 @@ export function IutsUniversityPage({ onOpenLeadModal }) {
                   <button
                     type="button"
                     onClick={() => onOpenLeadModal ? onOpenLeadModal("IUTS Official Admission Desk Consultation") : scrollToSection("enquire")}
-                    className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-[#D90436] hover:bg-[#B8032D] text-white text-xs font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-xs active:scale-98"
+                    className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-[#057A55] hover:bg-[#046C4E] text-white text-xs font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-xs active:scale-98"
                   >
                     <span>Request Callback</span>
                   </button>
@@ -1258,10 +1382,10 @@ export function IutsUniversityPage({ onOpenLeadModal }) {
       <section className="py-16 bg-white border-b border-slate-200">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center space-y-3 mb-12">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#0752B8] bg-blue-50 px-3.5 py-1 rounded-full border border-blue-200">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#057A55] bg-blue-50 px-3.5 py-1 rounded-full border border-blue-200">
               Frequently Asked Questions
             </span>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#082B57]">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#046C4E]">
               IUTS Uzbekistan MBBS FAQs
             </h2>
             <p className="text-sm sm:text-base text-slate-600">
@@ -1280,14 +1404,14 @@ export function IutsUniversityPage({ onOpenLeadModal }) {
                   <button
                     type="button"
                     onClick={() => setOpenFaqIndex(isOpen ? -1 : idx)}
-                    className="w-full py-4 px-5 text-left font-bold text-sm sm:text-base text-[#082B57] flex items-center justify-between gap-4 cursor-pointer hover:text-[#0752B8] transition-colors"
+                    className="w-full py-4 px-5 text-left font-bold text-sm sm:text-base text-[#046C4E] flex items-center justify-between gap-4 cursor-pointer hover:text-[#057A55] transition-colors"
                   >
                     <span className="flex items-center gap-2.5">
-                      <span className="text-xs text-[#0752B8] font-black">Q{idx + 1}.</span>
+                      <span className="text-xs text-[#057A55] font-black">Q{idx + 1}.</span>
                       <span>{faq.q}</span>
                     </span>
                     {isOpen ? (
-                      <ChevronUp className="w-4 h-4 text-[#0752B8] shrink-0" />
+                      <ChevronUp className="w-4 h-4 text-[#057A55] shrink-0" />
                     ) : (
                       <ChevronDown className="w-4 h-4 text-slate-400 shrink-0" />
                     )}
@@ -1308,16 +1432,16 @@ export function IutsUniversityPage({ onOpenLeadModal }) {
       {/* ========================================================
           SECTION 11 – HIGH-CONVERSION LEAD GENERATION FORM
          ======================================================== */}
-      <section id="enquire" className="py-16 bg-linear-to-b from-[#EBF3FB] via-[#F3F7FC] to-[#F8FAFD] border-b border-slate-200">
+      <section id="enquire" className="py-16 bg-linear-to-b from-[#EBF3FB] via-[#F7FAF9] to-[#F8FAFD] border-b border-slate-200">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-white rounded-3xl border border-slate-200 shadow-xl p-6 sm:p-10 relative overflow-hidden">
             {/* Top Badge */}
             <div className="text-center space-y-2 mb-8">
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-blue-50 text-[#0752B8] text-xs font-bold uppercase tracking-wider border border-blue-200">
-                <Sparkles className="w-3.5 h-3.5 text-[#0752B8]" />
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-blue-50 text-[#057A55] text-xs font-bold uppercase tracking-wider border border-blue-200">
+                <Sparkles className="w-3.5 h-3.5 text-[#057A55]" />
                 Official Admission Desk
               </span>
-              <h2 className="text-2xl sm:text-3xl font-black text-[#082B57]">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#046C4E]">
                 Get Free IUTS Admission Counselling
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto">
@@ -1330,7 +1454,7 @@ export function IutsUniversityPage({ onOpenLeadModal }) {
                 <div className="w-16 h-16 bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center mx-auto border-2 border-emerald-500">
                   <CheckCircle2 className="w-10 h-10" />
                 </div>
-                <h3 className="text-xl font-bold text-[#082B57]">Application Submitted Successfully!</h3>
+                <h3 className="text-xl font-bold text-[#046C4E]">Application Submitted Successfully!</h3>
                 <p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
                   Thank you, <strong>{formData.studentName}</strong>. Our senior MBBS counsellor will connect with you on WhatsApp at <strong>{formData.whatsappNumber}</strong> within 2 hours with verified IUTS university details.
                 </p>
@@ -1355,171 +1479,104 @@ export function IutsUniversityPage({ onOpenLeadModal }) {
                   </div>
                 )}
 
+                {/* Row 1: Student Full Name & Mobile / WhatsApp No. */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {/* Student Name */}
-                  <div className="space-y-1">
-                    <label className="block text-xs font-bold text-[#082B57]">
-                      Student Full Name <span className="text-[#D90436]">*</span>
+                  <div>
+                    <label className="flex items-center gap-1.5 text-xs font-bold text-[#111827] mb-1.5">
+                      <User className="w-3.5 h-3.5 text-[#057A55]" />
+                      <span>Student Full Name</span>
+                      <span className="text-[#057A55] font-bold">*</span>
                     </label>
                     <input
                       type="text"
                       name="studentName"
                       value={formData.studentName}
                       onChange={handleInputChange}
-                      placeholder="e.g. Rahul Sharma"
+                      placeholder="e.g. Priya Sharma"
                       required
-                      className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-200 focus:border-[#0752B8] focus:ring-1 focus:ring-[#0752B8] outline-hidden bg-slate-50 focus:bg-white transition-colors"
+                      className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#F8FAFC] text-slate-900 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-[#057A55] focus:bg-white transition-all"
                     />
                   </div>
 
-                  {/* Parent Name */}
-                  <div className="space-y-1">
-                    <label className="block text-xs font-bold text-[#082B57]">
-                      Parent / Guardian Name <span className="text-slate-400 font-normal">(Optional)</span>
+                  <div>
+                    <label className="flex items-center gap-1.5 text-xs font-bold text-[#111827] mb-1.5">
+                      <Phone className="w-3.5 h-3.5 text-[#057A55]" />
+                      <span>Mobile / WhatsApp No.</span>
+                      <span className="text-[#057A55] font-bold">*</span>
                     </label>
-                    <input
-                      type="text"
-                      name="parentName"
-                      value={formData.parentName}
-                      onChange={handleInputChange}
-                      placeholder="e.g. Mr. S. K. Sharma"
-                      className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-200 focus:border-[#0752B8] focus:ring-1 focus:ring-[#0752B8] outline-hidden bg-slate-50 focus:bg-white transition-colors"
-                    />
+                    <div className="flex items-center rounded-xl border border-slate-200 bg-[#F8FAFC] focus-within:ring-2 focus-within:ring-[#057A55] focus-within:bg-white transition-all overflow-hidden">
+                      <div className="flex items-center gap-1 pl-3 pr-2 py-2.5 text-xs font-bold text-slate-700 shrink-0 border-r border-slate-200 bg-slate-50">
+                        <span className="text-sm leading-none">IN</span>
+                        <ChevronDown className="w-3 h-3 text-slate-400" />
+                      </div>
+                      <input
+                        type="tel"
+                        name="whatsappNumber"
+                        value={formData.whatsappNumber}
+                        onChange={handleInputChange}
+                        placeholder="+91 93106 48055"
+                        required
+                        className="w-full text-xs sm:text-sm px-3 py-2.5 bg-transparent text-slate-900 placeholder:text-slate-400 focus:outline-hidden"
+                      />
+                    </div>
                   </div>
                 </div>
 
+                {/* Row 2: NEET Status & Preferred University */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {/* WhatsApp Number */}
-                  <div className="space-y-1">
-                    <label className="block text-xs font-bold text-[#082B57]">
-                      WhatsApp Mobile Number <span className="text-[#D90436]">*</span>
-                    </label>
-                    <input
-                      type="tel"
-                      name="whatsappNumber"
-                      value={formData.whatsappNumber}
-                      onChange={handleInputChange}
-                      placeholder="e.g. 9876543210"
-                      required
-                      className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-200 focus:border-[#0752B8] focus:ring-1 focus:ring-[#0752B8] outline-hidden bg-slate-50 focus:bg-white transition-colors"
-                    />
-                  </div>
-
-                  {/* Email */}
-                  <div className="space-y-1">
-                    <label className="block text-xs font-bold text-[#082B57]">
-                      Email Address <span className="text-[#D90436]">*</span>
-                    </label>
-                    <input
-                      type="email"
-                      name="email"
-                      value={formData.email}
-                      onChange={handleInputChange}
-                      placeholder="e.g. rahul@example.com"
-                      required
-                      className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-200 focus:border-[#0752B8] focus:ring-1 focus:ring-[#0752B8] outline-hidden bg-slate-50 focus:bg-white transition-colors"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  {/* NEET Qualification Status */}
-                  <div className="space-y-1">
-                    <label className="block text-xs font-bold text-[#082B57]">
-                      NEET Status <span className="text-[#D90436]">*</span>
+                  <div>
+                    <label className="flex items-center gap-1.5 text-xs font-bold text-[#111827] mb-1.5">
+                      <CheckSquare className="w-3.5 h-3.5 text-[#057A55] shrink-0" />
+                      <span>NEET Status</span>
                     </label>
                     <select
                       name="neetStatus"
                       value={formData.neetStatus}
                       onChange={handleInputChange}
-                      className="w-full px-3 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-200 focus:border-[#0752B8] focus:ring-1 focus:ring-[#0752B8] outline-hidden bg-slate-50 font-medium"
+                      className="w-full text-xs sm:text-sm px-3 py-2.5 rounded-xl border border-slate-200 bg-[#F8FAFC] text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-[#057A55] focus:bg-white transition-all cursor-pointer"
                     >
-                      <option value="Qualified">Qualified (2024/2025/2026)</option>
-                      <option value="Appearing 2026">Appearing in NEET 2026</option>
-                      <option value="Appearing 2027">Planning for 2027</option>
-                      <option value="Not Qualified">Not Yet Qualified</option>
+                      <option value="Qualified">Qualified</option>
+                      <option value="Appearing (2026/2027)">Appearing (2026/2027)</option>
+                      <option value="Not Qualified">Not Qualified</option>
+                      <option value="Exempt / NRI">Exempt / NRI</option>
                     </select>
                   </div>
 
-                  {/* NEET Score (optional) */}
-                  <div className="space-y-1">
-                    <label className="block text-xs font-bold text-[#082B57]">
-                      NEET Score <span className="text-slate-400 font-normal">(Optional)</span>
-                    </label>
-                    <input
-                      type="number"
-                      name="neetScore"
-                      value={formData.neetScore}
-                      onChange={handleInputChange}
-                      placeholder="e.g. 380"
-                      className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-200 focus:border-[#0752B8] focus:ring-1 focus:ring-[#0752B8] outline-hidden bg-slate-50 focus:bg-white transition-colors"
-                    />
-                  </div>
-
-                  {/* 12th PCB Percentage */}
-                  <div className="space-y-1">
-                    <label className="block text-xs font-bold text-[#082B57]">
-                      12th PCB Percentage <span className="text-[#D90436]">*</span>
-                    </label>
-                    <input
-                      type="text"
-                      name="pcbPercentage"
-                      value={formData.pcbPercentage}
-                      onChange={handleInputChange}
-                      placeholder="e.g. 68%"
-                      required
-                      className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-200 focus:border-[#0752B8] focus:ring-1 focus:ring-[#0752B8] outline-hidden bg-slate-50 focus:bg-white transition-colors"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {/* Current City / State */}
-                  <div className="space-y-1">
-                    <label className="block text-xs font-bold text-[#082B57]">
-                      Current City & State <span className="text-[#D90436]">*</span>
-                    </label>
-                    <input
-                      type="text"
-                      name="currentCity"
-                      value={formData.currentCity}
-                      onChange={handleInputChange}
-                      placeholder="e.g. Jaipur, Rajasthan"
-                      required
-                      className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-200 focus:border-[#0752B8] focus:ring-1 focus:ring-[#0752B8] outline-hidden bg-slate-50 focus:bg-white transition-colors"
-                    />
-                  </div>
-
-                  {/* Preferred Admission Year */}
-                  <div className="space-y-1">
-                    <label className="block text-xs font-bold text-[#082B57]">
-                      Preferred Admission Intake <span className="text-[#D90436]">*</span>
+                  <div>
+                    <label className="flex items-center gap-1.5 text-xs font-bold text-[#111827] mb-1.5">
+                      <Building2 className="w-3.5 h-3.5 text-[#057A55] shrink-0" />
+                      <span>Preferred University</span>
                     </label>
                     <select
-                      name="admissionYear"
-                      value={formData.admissionYear}
+                      name="preferredUniversity"
+                      value={formData.preferredUniversity}
                       onChange={handleInputChange}
-                      className="w-full px-3 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-200 focus:border-[#0752B8] focus:ring-1 focus:ring-[#0752B8] outline-hidden bg-slate-50 font-medium"
+                      className="w-full text-xs sm:text-sm px-3 py-2.5 rounded-xl border border-slate-200 bg-[#F8FAFC] text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-[#057A55] focus:bg-white transition-all cursor-pointer"
                     >
-                      <option value="2026">Autumn Intake 2026 (Immediate)</option>
-                      <option value="2027">Admission Session 2027</option>
+                      <option value="International University of Turkic States (IUTS), Tashkent">
+                        International University of Turkic States (IUTS), Tashkent
+                      </option>
+                      <option value="Undecided / Need Counsellor Suggestion">
+                        Undecided / Need Counsellor Suggestion
+                      </option>
                     </select>
                   </div>
                 </div>
 
-                {/* Message */}
-                <div className="space-y-1">
-                  <label className="block text-xs font-bold text-[#082B57]">
-                    Message / Specific Query <span className="text-slate-400 font-normal">(Optional)</span>
+                {/* Row 3: Your City / State (Optional) */}
+                <div>
+                  <label className="flex items-center gap-1.5 text-xs font-bold text-[#111827] mb-1.5">
+                    <MapPin className="w-3.5 h-3.5 text-[#057A55]" />
+                    <span>Your City / State (Optional)</span>
                   </label>
-                  <textarea
-                    name="message"
-                    rows="3"
-                    value={formData.message}
+                  <input
+                    type="text"
+                    name="currentCity"
+                    value={formData.currentCity}
                     onChange={handleInputChange}
-                    placeholder="Ask about hostel facilities, teaching hospitals, clinical rotations, or payment guidelines..."
-                    className="w-full px-3.5 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 focus:border-[#0752B8] focus:ring-1 focus:ring-[#0752B8] outline-hidden bg-slate-50 focus:bg-white transition-colors"
-                  ></textarea>
+                    placeholder="e.g. Jaipur, Rajasthan"
+                    className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#F8FAFC] text-slate-900 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-[#057A55] focus:bg-white transition-all"
+                  />
                 </div>
 
                 {/* Consent Checkbox */}
@@ -1530,11 +1587,11 @@ export function IutsUniversityPage({ onOpenLeadModal }) {
                     name="consent"
                     checked={formData.consent}
                     onChange={handleInputChange}
-                    className="mt-0.5 rounded border-slate-300 text-[#0752B8] focus:ring-[#0752B8]"
+                    className="mt-0.5 rounded border-slate-300 text-[#057A55] focus:ring-[#057A55]"
                   />
                   <label htmlFor="consent" className="text-[11px] text-slate-500 leading-snug">
                     I authorize MH Global Medical to contact me via Call, SMS, Email, and WhatsApp with official university details and admission notifications. View our{" "}
-                    <Link to="/privacy-policy" className="underline text-[#0752B8] hover:text-[#082B57]">
+                    <Link to="/privacy-policy" className="underline text-[#057A55] hover:text-[#046C4E]">
                       Privacy Policy
                     </Link>.
                   </label>
@@ -1544,7 +1601,7 @@ export function IutsUniversityPage({ onOpenLeadModal }) {
                 <button
                   type="submit"
                   disabled={formSubmitting}
-                  className="w-full py-4 px-6 rounded-xl bg-[#D90436] hover:bg-[#B8032D] text-white font-black text-sm sm:text-base transition-all duration-200 shadow-md hover:shadow-red-950/20 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed active:scale-98"
+                  className="w-full py-4 px-6 rounded-xl bg-[#057A55] hover:bg-[#046C4E] text-white font-black text-sm sm:text-base transition-all duration-200 shadow-md hover:shadow-red-950/20 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed active:scale-98"
                 >
                   {formSubmitting ? (
                     <span>Submitting to Admissions Desk...</span>
@@ -1566,83 +1623,107 @@ export function IutsUniversityPage({ onOpenLeadModal }) {
          ======================================================== */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="border-t border-slate-200 pt-12 space-y-8">
-            <div className="max-w-3xl space-y-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#0752B8] bg-blue-50 px-3.5 py-1 rounded-full border border-blue-200">
+          <div className="border-t border-slate-200 pt-14 space-y-10">
+            <div className="max-w-3xl mx-auto text-center space-y-3">
+              <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#046C4E] bg-[#ECFDF5] px-3.5 py-1 rounded-full border border-[#CFE5DF]">
+                <Sparkles className="w-3.5 h-3.5 text-[#057A55]" />
                 Related Knowledge Hub
               </span>
-              <h3 className="text-xl sm:text-2xl font-black text-[#082B57]">
-                Explore Uzbekistan MBBS Admissions & Tools
+              <h3 className="text-2xl sm:text-3xl font-black text-[#0B2C5A]">
+                Explore Uzbekistan MBBS Admissions &amp; Tools
               </h3>
-              <p className="text-xs sm:text-sm text-slate-600">
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
                 Access verified comparisons, regulatory guidelines, living cost breakdowns, and university directory profiles.
               </p>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 text-xs">
-              <Link
-                to="/mbbs-in-uzbekistan"
-                className="p-3.5 rounded-2xl border border-slate-200 bg-slate-50 hover:border-blue-300 hover:bg-blue-50/40 transition-all space-y-1 block shadow-2xs"
-              >
-                <p className="font-bold text-[#082B57]">MBBS in Uzbekistan Guide</p>
-                <p className="text-slate-500">Complete 2026-2027 admission manual</p>
-              </Link>
-
-              <Link
-                to="/mbbs-fee-calculator"
-                className="p-3.5 rounded-2xl border border-slate-200 bg-slate-50 hover:border-blue-300 hover:bg-blue-50/40 transition-all space-y-1 block shadow-2xs"
-              >
-                <p className="font-bold text-[#082B57]">6-Year Fee Calculator</p>
-                <p className="text-slate-500">Itemized USD and INR calculations</p>
-              </Link>
-
-              <Link
-                to="/mbbs-eligibility"
-                className="p-3.5 rounded-2xl border border-slate-200 bg-slate-50 hover:border-blue-300 hover:bg-blue-50/40 transition-all space-y-1 block shadow-2xs"
-              >
-                <p className="font-bold text-[#082B57]">NEET Eligibility Checker</p>
-                <p className="text-slate-500">Instant NMC rule evaluation</p>
-              </Link>
-
-              <Link
-                to="/study-mbbs-in-tashkent"
-                className="p-3.5 rounded-2xl border border-slate-200 bg-slate-50 hover:border-blue-300 hover:bg-blue-50/40 transition-all space-y-1 block shadow-2xs"
-              >
-                <p className="font-bold text-[#082B57]">Tashkent Medical City Guide</p>
-                <p className="text-slate-500">Campus life, transit & amenities</p>
-              </Link>
-
-              <Link
-                to="/compare-universities"
-                className="p-3.5 rounded-2xl border border-slate-200 bg-slate-50 hover:border-blue-300 hover:bg-blue-50/40 transition-all space-y-1 block shadow-2xs"
-              >
-                <p className="font-bold text-[#082B57]">Compare Medical Colleges</p>
-                <p className="text-slate-500">Side-by-side fee & clinical comparison</p>
-              </Link>
-
-              <Link
-                to="/document-checklist"
-                className="p-3.5 rounded-2xl border border-slate-200 bg-slate-50 hover:border-blue-300 hover:bg-blue-50/40 transition-all space-y-1 block shadow-2xs"
-              >
-                <p className="font-bold text-[#082B57]">Document Checklist & Apostille</p>
-                <p className="text-slate-500">Step-by-step paperwork readiness</p>
-              </Link>
-
-              <Link
-                to="/uzbekistan-student-visa"
-                className="p-3.5 rounded-2xl border border-slate-200 bg-slate-50 hover:border-blue-300 hover:bg-blue-50/40 transition-all space-y-1 block shadow-2xs"
-              >
-                <p className="font-bold text-[#082B57]">Uzbekistan Student Visa Guide</p>
-                <p className="text-slate-500">Embassy invitation & stamping steps</p>
-              </Link>
-
-              <Link
-                to="/nmc-guidelines-for-mbbs-abroad"
-                className="p-3.5 rounded-2xl border border-slate-200 bg-slate-50 hover:border-blue-300 hover:bg-blue-50/40 transition-all space-y-1 block shadow-2xs"
-              >
-                <p className="font-bold text-[#082B57]">NMC FMGL 2021 & NExT Rules</p>
-                <p className="text-slate-500">Licensing requirements in India</p>
-              </Link>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {[
+                {
+                  to: "/mbbs-in-uzbekistan",
+                  title: "MBBS in Uzbekistan Guide",
+                  desc: "Complete 2026-2027 admission manual",
+                  icon: BookOpen,
+                  theme: "bg-linear-to-b from-[#E3F2EE] via-[#F2F9F7] to-white border-[#CFE5DF] hover:border-[#0A7866]",
+                  iconBg: "bg-[#046C4E] text-white"
+                },
+                {
+                  to: "/mbbs-fee-calculator",
+                  title: "6-Year Fee Calculator",
+                  desc: "Itemized USD and INR calculations",
+                  icon: GraduationCap,
+                  theme: "bg-linear-to-b from-[#E5F0F9] via-[#F4F9FD] to-white border-[#CFE0EE] hover:border-[#0B63A8]",
+                  iconBg: "bg-[#0B63A8] text-white"
+                },
+                {
+                  to: "/mbbs-eligibility",
+                  title: "NEET Eligibility Checker",
+                  desc: "Instant NMC rule evaluation",
+                  icon: CheckCircle2,
+                  theme: "bg-linear-to-b from-[#FAEAE3] via-[#FDF6F2] to-white border-[#F0D5C8] hover:border-[#B8441E]",
+                  iconBg: "bg-[#B8441E] text-white"
+                },
+                {
+                  to: "/study-mbbs-in-tashkent",
+                  title: "Tashkent Medical City Guide",
+                  desc: "Campus life, transit & amenities",
+                  icon: MapPin,
+                  theme: "bg-linear-to-b from-[#EAE0D1] via-[#F7F3EC] to-white border-[#D8CBB8] hover:border-[#6B4C2C]",
+                  iconBg: "bg-[#6B4C2C] text-white"
+                },
+                {
+                  to: "/compare-universities",
+                  title: "Compare Medical Colleges",
+                  desc: "Side-by-side fee & clinical comparison",
+                  icon: Building2,
+                  theme: "bg-linear-to-b from-[#E3F2EE] via-[#F2F9F7] to-white border-[#CFE5DF] hover:border-[#0A7866]",
+                  iconBg: "bg-[#046C4E] text-white"
+                },
+                {
+                  to: "/document-checklist",
+                  title: "Document Checklist & Apostille",
+                  desc: "Step-by-step paperwork readiness",
+                  icon: BadgeCheck,
+                  theme: "bg-linear-to-b from-[#E5F0F9] via-[#F4F9FD] to-white border-[#CFE0EE] hover:border-[#0B63A8]",
+                  iconBg: "bg-[#0B63A8] text-white"
+                },
+                {
+                  to: "/uzbekistan-student-visa",
+                  title: "Uzbekistan Student Visa Guide",
+                  desc: "Embassy invitation & stamping steps",
+                  icon: Globe2,
+                  theme: "bg-linear-to-b from-[#FAEAE3] via-[#FDF6F2] to-white border-[#F0D5C8] hover:border-[#B8441E]",
+                  iconBg: "bg-[#B8441E] text-white"
+                },
+                {
+                  to: "/nmc-guidelines-for-mbbs-abroad",
+                  title: "NMC FMGL 2021 & NExT Rules",
+                  desc: "Licensing requirements in India",
+                  icon: ShieldCheck,
+                  theme: "bg-linear-to-b from-[#EAE0D1] via-[#F7F3EC] to-white border-[#D8CBB8] hover:border-[#6B4C2C]",
+                  iconBg: "bg-[#6B4C2C] text-white"
+                }
+              ].map((item) => {
+                const Icon = item.icon;
+                return (
+                  <Link
+                    key={item.to}
+                    to={item.to}
+                    className={`group p-5 rounded-3xl border shadow-xs hover:shadow-md transition-all flex flex-col justify-between space-y-4 ${item.theme}`}
+                  >
+                    <div className="flex items-center justify-between">
+                      <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 shadow-2xs ${item.iconBg}`}>
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-[#0B2C5A] group-hover:translate-x-1 transition-all" />
+                    </div>
+                    <div className="space-y-1">
+                      <p className="text-sm font-extrabold text-[#0B2C5A] leading-snug">{item.title}</p>
+                      <p className="text-xs text-slate-600 leading-relaxed">{item.desc}</p>
+                    </div>
+                  </Link>
+                );
+              })}
             </div>
           </div>
         </div>

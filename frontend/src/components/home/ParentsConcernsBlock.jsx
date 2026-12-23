@@ -46,12 +46,12 @@ export function ParentsConcernsBlock() {
   ];
 
   return (
-    <section className="bg-white rounded-3xl p-6 sm:p-10 lg:p-12 border border-[#D9E2EC] shadow-xs font-sans space-y-8">
+    <section className="bg-white rounded-3xl p-6 sm:p-10 lg:p-12 border border-[#E5E7EB] shadow-xs font-sans space-y-8">
       <div className="text-center max-w-3xl mx-auto space-y-3">
-        <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#063280] bg-[#EBF3FA] px-3.5 py-1 rounded-full border border-[#D9E2EC]">
+        <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#046C4E] bg-[#ECFDF5] px-3.5 py-1 rounded-full border border-[#E5E7EB]">
           Parent Advisory & Peace of Mind
         </span>
-        <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#063280]">
+        <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#046C4E]">
           Addressing Every Indian Parent's Top 4 Concerns
         </h2>
         <p className="text-xs sm:text-sm text-[#475569] max-w-2xl mx-auto leading-relaxed">
@@ -65,14 +65,14 @@ export function ParentsConcernsBlock() {
           return (
             <div
               key={item.title}
-              className="p-6 sm:p-7 rounded-3xl bg-[#F7FAFC] border border-[#D9E2EC] hover:border-[#9ABAD9] transition-all space-y-4 flex flex-col justify-between"
+              className="p-6 sm:p-7 rounded-3xl bg-[#F7FAFC] border border-[#E5E7EB] hover:border-[#A7F3D0] transition-all space-y-4 flex flex-col justify-between"
             >
               <div className="space-y-3">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-2xl bg-[#EBF3FA] text-[#063280] flex items-center justify-center font-bold shrink-0">
+                  <div className="w-10 h-10 rounded-2xl bg-[#ECFDF5] text-[#046C4E] flex items-center justify-center font-bold shrink-0">
                     <Icon className="w-5 h-5" />
                   </div>
-                  <h3 className="text-base font-extrabold text-[#063280] leading-snug">
+                  <h3 className="text-base font-extrabold text-[#046C4E] leading-snug">
                     {item.title}
                   </h3>
                 </div>
@@ -82,10 +82,10 @@ export function ParentsConcernsBlock() {
                 </p>
               </div>
 
-              <div className="space-y-2 pt-3 border-t border-[#D9E2EC]">
+              <div className="space-y-2 pt-3 border-t border-[#E5E7EB]">
                 {item.keyPoints.map((pt) => (
                   <div key={pt} className="flex items-start gap-2 text-[11px] text-[#475569]">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#1558A9] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#057A55] shrink-0 mt-0.5" />
                     <span>{pt}</span>
                   </div>
                 ))}

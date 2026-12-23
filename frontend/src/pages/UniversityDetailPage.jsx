@@ -69,14 +69,14 @@ export function UniversityDetailPage({ onOpenLeadModal }) {
   if (!uni) {
     return (
       <div className="max-w-4xl mx-auto px-4 py-20 text-center space-y-4">
-        <Building2 className="w-16 h-16 text-[#9ABAD9] mx-auto" />
-        <h2 className="text-2xl font-black text-[#063280]">University Not Found</h2>
+        <Building2 className="w-16 h-16 text-[#A7F3D0] mx-auto" />
+        <h2 className="text-2xl font-black text-[#046C4E]">University Not Found</h2>
         <p className="text-sm text-[#475569]">
           The requested medical university profile does not exist or has been moved.
         </p>
         <Link
           to="/universities/uzbekistan"
-          className="inline-flex items-center gap-2 px-6 py-3 bg-[#063280] text-white font-bold rounded-xl text-xs"
+          className="inline-flex items-center gap-2 px-6 py-3 bg-[#046C4E] text-white font-bold rounded-xl text-xs"
         >
           Browse All Universities
         </Link>
@@ -174,7 +174,7 @@ export function UniversityDetailPage({ onOpenLeadModal }) {
   const whatsappUrl = `https://wa.me/${siteConfig.whatsappNumber}?text=${defaultMessage}`;
 
   return (
-    <div className="space-y-16 pb-24 font-sans selection:bg-[#063280] selection:text-white">
+    <div className="space-y-16 pb-24 font-sans selection:bg-[#046C4E] selection:text-white">
       <SEOHead
         title={pageTitle}
         description={`Explore ${uni.name} in Uzbekistan. Check MBBS fees, eligibility, syllabus, hostel, admission process and guidance for Indian students.`}
@@ -186,7 +186,7 @@ export function UniversityDetailPage({ onOpenLeadModal }) {
       {/* ========================================================================= */}
       {/* 1. HERO SECTION */}
       {/* ========================================================================= */}
-      <section className="relative overflow-hidden bg-linear-to-b from-[#063280] via-[#0E438D] to-[#1558A9] text-white pt-8 pb-14 px-4 sm:px-6 lg:px-8 border-b border-[#0B2D64]">
+      <section className="relative overflow-hidden bg-linear-to-b from-[#046C4E] via-[#057A55] to-[#057A55] text-white pt-8 pb-14 px-4 sm:px-6 lg:px-8 border-b border-[#0B2D64]">
         <BannerBackground image={getBannerImageBySeed(uni?.slug || "tma")} />
         <div className="relative max-w-7xl mx-auto space-y-6">
           {/* Draft Notice if applicable */}
@@ -201,24 +201,24 @@ export function UniversityDetailPage({ onOpenLeadModal }) {
 
           {/* Breadcrumb */}
           <nav aria-label="Breadcrumb" className="text-xs text-slate-200 flex flex-wrap items-center gap-2">
-            <Link to="/" className="hover:text-[#9ABAD9] transition-colors">Home</Link>
+            <Link to="/" className="hover:text-[#A7F3D0] transition-colors">Home</Link>
             <span>&gt;</span>
-            <Link to="/universities/uzbekistan" className="hover:text-[#9ABAD9] transition-colors">Universities</Link>
+            <Link to="/universities/uzbekistan" className="hover:text-[#A7F3D0] transition-colors">Universities</Link>
             <span>&gt;</span>
-            <Link to="/universities/uzbekistan" className="hover:text-[#9ABAD9] transition-colors">Uzbekistan</Link>
+            <Link to="/universities/uzbekistan" className="hover:text-[#A7F3D0] transition-colors">Uzbekistan</Link>
             <span>&gt;</span>
-            <span className="text-[#9ABAD9] font-bold truncate">{uni.name}</span>
+            <span className="text-[#A7F3D0] font-bold truncate">{uni.name}</span>
           </nav>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-2">
             <div className="lg:col-span-8 space-y-4">
               <div className="flex flex-wrap items-center gap-2">
                 <span className={`text-xs font-bold px-3 py-1 rounded-full text-white ${
-                  uni.type === "Government" ? "bg-[#063280] border border-white/20" : "bg-[#1558A9] border border-white/20"
+                  uni.type === "Government" ? "bg-[#046C4E] border border-white/20" : "bg-[#057A55] border border-white/20"
                 }`}>
                   {uni.type} Medical University
                 </span>
-                <span className="text-xs font-semibold px-3 py-1 rounded-full bg-white/10 text-[#9ABAD9] flex items-center gap-1 border border-white/15">
+                <span className="text-xs font-semibold px-3 py-1 rounded-full bg-white/10 text-[#A7F3D0] flex items-center gap-1 border border-white/15">
                   <MapPin className="w-3.5 h-3.5" />
                   {uni.city}, Uzbekistan
                 </span>
@@ -231,7 +231,7 @@ export function UniversityDetailPage({ onOpenLeadModal }) {
                 {pageH1}
               </h1>
 
-              <p className="text-[#9ABAD9] font-semibold text-base sm:text-lg">
+              <p className="text-[#A7F3D0] font-semibold text-base sm:text-lg">
                 Study Medicine in Uzbekistan • {uni.officialName}
               </p>
 
@@ -243,7 +243,7 @@ export function UniversityDetailPage({ onOpenLeadModal }) {
               <div className="flex flex-wrap items-center gap-3.5 pt-3">
                 <Link
                   to="/mbbs-eligibility"
-                  className="px-6 py-3.5 bg-[#9B193A] hover:bg-[#7E142F] text-white font-black rounded-xl text-xs sm:text-sm transition-all shadow-md flex items-center gap-2 cursor-pointer"
+                  className="px-6 py-3.5 bg-[#057A55] hover:bg-[#046C4E] text-white font-black rounded-xl text-xs sm:text-sm transition-all shadow-md flex items-center gap-2 cursor-pointer"
                 >
                   <CheckCircle2 className="w-4 h-4" />
                   Check Eligibility
@@ -253,13 +253,13 @@ export function UniversityDetailPage({ onOpenLeadModal }) {
                   onClick={() => onOpenLeadModal(`Free Counselling for ${uni.name}`)}
                   className="px-6 py-3.5 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl text-xs sm:text-sm border border-white/20 transition-all flex items-center gap-2 cursor-pointer"
                 >
-                  <Phone className="w-4 h-4 text-[#9ABAD9]" />
+                  <Phone className="w-4 h-4 text-[#A7F3D0]" />
                   Get Free Counselling
                 </button>
 
                 <a
                   href="#fee-structure"
-                  className="px-5 py-3.5 text-[#9ABAD9] hover:text-white font-bold text-xs sm:text-sm transition-all flex items-center gap-1.5"
+                  className="px-5 py-3.5 text-[#A7F3D0] hover:text-white font-bold text-xs sm:text-sm transition-all flex items-center gap-1.5"
                 >
                   <Calculator className="w-4 h-4" />
                   View Fee Structure
@@ -280,7 +280,7 @@ export function UniversityDetailPage({ onOpenLeadModal }) {
                 <div className="absolute inset-0 bg-linear-to-t from-black/80 via-transparent to-transparent"></div>
                 <div className="absolute bottom-4 left-4 right-4 text-white text-xs">
                   <p className="font-extrabold text-sm">{uni.name}</p>
-                  <p className="text-[#9ABAD9] text-[11px]">{uni.city}, Uzbekistan • 6-Year MD Physician</p>
+                  <p className="text-[#A7F3D0] text-[11px]">{uni.city}, Uzbekistan • 6-Year MD Physician</p>
                 </div>
               </div>
             </div>
@@ -293,12 +293,12 @@ export function UniversityDetailPage({ onOpenLeadModal }) {
         {/* ========================================================================= */}
         {/* 2. ABOUT */}
         {/* ========================================================================= */}
-        <section className="bg-white p-8 sm:p-10 rounded-3xl border border-[#D9E2EC] shadow-xs space-y-5">
+        <section className="bg-white p-8 sm:p-10 rounded-3xl border border-[#E5E7EB] shadow-xs space-y-5">
           <div className="space-y-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#063280] bg-[#EBF3FA] px-3.5 py-1 rounded-full border border-[#D9E2EC]">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#046C4E] bg-[#ECFDF5] px-3.5 py-1 rounded-full border border-[#E5E7EB]">
               Institutional Profile
             </span>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#063280]">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#046C4E]">
               About {uni.name}
             </h2>
           </div>
@@ -309,14 +309,14 @@ export function UniversityDetailPage({ onOpenLeadModal }) {
             <p><strong>Campus Location:</strong> {uni.about.location}</p>
           </div>
 
-          <div className="pt-4 border-t border-[#D9E2EC] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#475569]">
-            <div className="flex items-center gap-1.5 font-medium text-[#063280]">
-              <ShieldCheck className="w-4 h-4 text-[#063280]" />
+          <div className="pt-4 border-t border-[#E5E7EB] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#475569]">
+            <div className="flex items-center gap-1.5 font-medium text-[#046C4E]">
+              <ShieldCheck className="w-4 h-4 text-[#046C4E]" />
               <span>Information Last Verified: {uni.lastVerifiedDate}</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="font-semibold">Primary Sources:</span>
-              <a href={uni.website} target="_blank" rel="noopener noreferrer" className="text-[#063280] hover:underline flex items-center gap-1 font-semibold">
+              <a href={uni.website} target="_blank" rel="noopener noreferrer" className="text-[#046C4E] hover:underline flex items-center gap-1 font-semibold">
                 Official University Website <ExternalLink className="w-3 h-3" />
               </a>
             </div>
@@ -326,12 +326,12 @@ export function UniversityDetailPage({ onOpenLeadModal }) {
         {/* ========================================================================= */}
         {/* 3. AFFILIATION AND RECOGNITION */}
         {/* ========================================================================= */}
-        <section className="bg-white p-8 sm:p-10 rounded-3xl border border-[#D9E2EC] shadow-xs space-y-6">
+        <section className="bg-white p-8 sm:p-10 rounded-3xl border border-[#E5E7EB] shadow-xs space-y-6">
           <div className="space-y-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#063280] bg-[#EBF3FA] px-3.5 py-1 rounded-full border border-[#D9E2EC]">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#046C4E] bg-[#ECFDF5] px-3.5 py-1 rounded-full border border-[#E5E7EB]">
               Accreditation & Government Standing
             </span>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#063280]">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#046C4E]">
               Affiliation and Recognition
             </h2>
             <p className="text-xs text-[#475569]">
@@ -342,44 +342,44 @@ export function UniversityDetailPage({ onOpenLeadModal }) {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse min-w-[550px]">
               <thead>
-                <tr className="bg-[#F7FAFC] text-[#063280] font-bold uppercase tracking-wider border-b border-[#D9E2EC]">
+                <tr className="bg-[#F7FAFC] text-[#046C4E] font-bold uppercase tracking-wider border-b border-[#E5E7EB]">
                   <th className="p-3.5 rounded-l-xl w-1/3">Parameter</th>
                   <th className="p-3.5 rounded-r-xl">Information</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#D9E2EC] text-[#0F172A]">
+              <tbody className="divide-y divide-[#E5E7EB] text-[#0F172A]">
                 <tr>
-                  <td className="p-3.5 font-bold text-[#063280]">University Type</td>
+                  <td className="p-3.5 font-bold text-[#046C4E]">University Type</td>
                   <td className="p-3.5">{uni.affiliationRecognition.universityType}</td>
                 </tr>
                 <tr>
-                  <td className="p-3.5 font-bold text-[#063280]">Established Year</td>
+                  <td className="p-3.5 font-bold text-[#046C4E]">Established Year</td>
                   <td className="p-3.5 font-semibold">{uni.establishedYear}</td>
                 </tr>
                 <tr>
-                  <td className="p-3.5 font-bold text-[#063280]">Parent Governing Authority</td>
+                  <td className="p-3.5 font-bold text-[#046C4E]">Parent Governing Authority</td>
                   <td className="p-3.5">{uni.affiliationRecognition.parentInstitution}</td>
                 </tr>
                 <tr>
-                  <td className="p-3.5 font-bold text-[#063280]">Ministry Affiliation</td>
+                  <td className="p-3.5 font-bold text-[#046C4E]">Ministry Affiliation</td>
                   <td className="p-3.5">{uni.affiliationRecognition.ministryAffiliation}</td>
                 </tr>
                 <tr>
-                  <td className="p-3.5 font-bold text-[#063280]">State Accreditation</td>
+                  <td className="p-3.5 font-bold text-[#046C4E]">State Accreditation</td>
                   <td className="p-3.5">{uni.affiliationRecognition.accreditation}</td>
                 </tr>
                 <tr>
-                  <td className="p-3.5 font-bold text-[#063280]">International Directories</td>
+                  <td className="p-3.5 font-bold text-[#046C4E]">International Directories</td>
                   <td className="p-3.5">{uni.affiliationRecognition.internationalListings}</td>
                 </tr>
                 <tr>
-                  <td className="p-3.5 font-bold text-[#063280]">NMC FMGL 2021 Status</td>
-                  <td className="p-3.5 font-semibold text-[#063280]">{uni.affiliationRecognition.nmcCompliance}</td>
+                  <td className="p-3.5 font-bold text-[#046C4E]">NMC FMGL 2021 Status</td>
+                  <td className="p-3.5 font-semibold text-[#046C4E]">{uni.affiliationRecognition.nmcCompliance}</td>
                 </tr>
                 <tr>
-                  <td className="p-3.5 font-bold text-[#063280]">Official Portal</td>
+                  <td className="p-3.5 font-bold text-[#046C4E]">Official Portal</td>
                   <td className="p-3.5">
-                    <a href={uni.website} target="_blank" rel="noopener noreferrer" className="text-[#063280] hover:underline font-bold flex items-center gap-1">
+                    <a href={uni.website} target="_blank" rel="noopener noreferrer" className="text-[#046C4E] hover:underline font-bold flex items-center gap-1">
                       {uni.website} <ExternalLink className="w-3 h-3" />
                     </a>
                   </td>
@@ -394,19 +394,19 @@ export function UniversityDetailPage({ onOpenLeadModal }) {
         {/* ========================================================================= */}
         <section className="space-y-6">
           <div className="space-y-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#063280] bg-[#EBF3FA] px-3.5 py-1 rounded-full border border-[#D9E2EC]">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#046C4E] bg-[#ECFDF5] px-3.5 py-1 rounded-full border border-[#E5E7EB]">
               Verified Snapshot
             </span>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#063280]">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#046C4E]">
               Quick Highlights
             </h2>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
             {uni.quickHighlights.map((item, index) => (
-              <div key={index} className="bg-white p-5 rounded-2xl border border-[#D9E2EC] shadow-2xs space-y-1">
+              <div key={index} className="bg-white p-5 rounded-2xl border border-[#E5E7EB] shadow-2xs space-y-1">
                 <span className="text-[11px] text-[#475569] font-semibold uppercase">{item.label}</span>
-                <p className="text-xs sm:text-sm font-extrabold text-[#063280]">{item.value}</p>
+                <p className="text-xs sm:text-sm font-extrabold text-[#046C4E]">{item.value}</p>
               </div>
             ))}
           </div>
@@ -415,21 +415,21 @@ export function UniversityDetailPage({ onOpenLeadModal }) {
         {/* ========================================================================= */}
         {/* 5. ADVANTAGES OF STUDYING AT [UNIVERSITY NAME] */}
         {/* ========================================================================= */}
-        <section className="bg-white p-8 sm:p-10 rounded-3xl border border-[#D9E2EC] shadow-xs space-y-6">
+        <section className="bg-white p-8 sm:p-10 rounded-3xl border border-[#E5E7EB] shadow-xs space-y-6">
           <div className="space-y-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#063280] bg-[#EBF3FA] px-3.5 py-1 rounded-full border border-[#D9E2EC]">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#046C4E] bg-[#ECFDF5] px-3.5 py-1 rounded-full border border-[#E5E7EB]">
               Key Academic Strengths
             </span>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#063280]">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#046C4E]">
               Advantages of Studying at {uni.name}
             </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {uni.advantages.map((adv, i) => (
-              <div key={i} className="p-4 rounded-2xl bg-[#EBF3FA]/70 border border-[#D9E2EC] flex items-start gap-3">
-                <div className="p-1 rounded-lg bg-white text-[#063280] shrink-0 mt-0.5 border border-[#D9E2EC]">
-                  <CheckCircle2 className="w-4 h-4 text-[#063280]" />
+              <div key={i} className="p-4 rounded-2xl bg-[#ECFDF5]/70 border border-[#E5E7EB] flex items-start gap-3">
+                <div className="p-1 rounded-lg bg-white text-[#046C4E] shrink-0 mt-0.5 border border-[#E5E7EB]">
+                  <CheckCircle2 className="w-4 h-4 text-[#046C4E]" />
                 </div>
                 <p className="text-xs sm:text-sm text-[#0F172A] leading-relaxed font-medium">
                   {adv}
@@ -442,17 +442,17 @@ export function UniversityDetailPage({ onOpenLeadModal }) {
         {/* ========================================================================= */}
         {/* 6. MBBS FEE STRUCTURE */}
         {/* ========================================================================= */}
-        <section id="fee-structure" className="bg-white p-8 sm:p-10 rounded-3xl border border-[#D9E2EC] shadow-xs space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#D9E2EC]">
+        <section id="fee-structure" className="bg-white p-8 sm:p-10 rounded-3xl border border-[#E5E7EB] shadow-xs space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E5E7EB]">
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-[#063280] bg-[#EBF3FA] px-3.5 py-1 rounded-full border border-[#D9E2EC]">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#046C4E] bg-[#ECFDF5] px-3.5 py-1 rounded-full border border-[#E5E7EB]">
                 Itemized Financial Roadmap
               </span>
-              <h2 className="text-2xl sm:text-3xl font-black text-[#063280] mt-2">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#046C4E] mt-2">
                 MBBS Fee Structure
               </h2>
             </div>
-            <div className="text-xs font-bold px-3.5 py-2 rounded-xl bg-[#EBF3FA] text-[#063280] border border-[#D9E2EC]">
+            <div className="text-xs font-bold px-3.5 py-2 rounded-xl bg-[#ECFDF5] text-[#046C4E] border border-[#E5E7EB]">
               Est. 6-Year Total: ~{formatAmount(uni.fees.estimatedTotal6YearsUSD).inr} ({formatAmount(uni.fees.estimatedTotal6YearsUSD).usd})
             </div>
           </div>
@@ -460,19 +460,19 @@ export function UniversityDetailPage({ onOpenLeadModal }) {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse min-w-[600px]">
               <thead>
-                <tr className="bg-[#F7FAFC] text-[#063280] font-bold uppercase tracking-wider border-b border-[#D9E2EC]">
+                <tr className="bg-[#F7FAFC] text-[#046C4E] font-bold uppercase tracking-wider border-b border-[#E5E7EB]">
                   <th className="p-3.5 rounded-l-xl">Fee Component</th>
                   <th className="p-3.5">Annual Amount (USD)</th>
                   <th className="p-3.5">Annual Amount (INR)</th>
                   <th className="p-3.5 rounded-r-xl">Type & Remarks</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#D9E2EC] text-[#0F172A]">
-                <tr className="bg-[#EBF3FA]/50">
-                  <td className="p-3.5 font-black text-[#063280]">University Tuition Fee</td>
-                  <td className="p-3.5 font-black text-[#063280] text-sm">${uni.fees.annualTuitionUSD.toLocaleString()}</td>
+              <tbody className="divide-y divide-[#E5E7EB] text-[#0F172A]">
+                <tr className="bg-[#ECFDF5]/50">
+                  <td className="p-3.5 font-black text-[#046C4E]">University Tuition Fee</td>
+                  <td className="p-3.5 font-black text-[#046C4E] text-sm">${uni.fees.annualTuitionUSD.toLocaleString()}</td>
                   <td className="p-3.5 font-bold text-[#0F172A]">{formatAmount(uni.fees.annualTuitionUSD).inr}</td>
-                  <td className="p-3.5 font-bold text-[#063280]">OFFICIAL UNIVERSITY FEE</td>
+                  <td className="p-3.5 font-bold text-[#046C4E]">OFFICIAL UNIVERSITY FEE</td>
                 </tr>
                 <tr>
                   <td className="p-3.5 font-semibold text-[#0F172A]">Hostel Accommodation</td>
@@ -493,7 +493,7 @@ export function UniversityDetailPage({ onOpenLeadModal }) {
                   <td className="p-3.5 text-[#475569]">Estimated Annual Mandate</td>
                 </tr>
                 <tr className="bg-[#F7FAFC]">
-                  <td className="p-3.5 font-bold text-[#063280]">1st-Year One-Time Processing & Onboarding</td>
+                  <td className="p-3.5 font-bold text-[#046C4E]">1st-Year One-Time Processing & Onboarding</td>
                   <td className="p-3.5 font-bold text-[#0F172A]">${uni.fees.firstYearOneTimeChargesUSD}</td>
                   <td className="p-3.5 text-[#475569]">{formatAmount(uni.fees.firstYearOneTimeChargesUSD).inr}</td>
                   <td className="p-3.5 text-[#475569]">Registration, Apostille, Equivalence</td>
@@ -502,8 +502,8 @@ export function UniversityDetailPage({ onOpenLeadModal }) {
             </table>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[#F7FAFC] border border-[#D9E2EC] text-xs text-[#475569] leading-relaxed">
-            <p className="font-bold text-[#063280] mb-0.5">Official Fee Notice & Disclaimer:</p>
+          <div className="p-4 rounded-2xl bg-[#F7FAFC] border border-[#E5E7EB] text-xs text-[#475569] leading-relaxed">
+            <p className="font-bold text-[#046C4E] mb-0.5">Official Fee Notice & Disclaimer:</p>
             <p>
               Tuition and hostel fees are payable directly to the university per semester/academic year. Currency conversion is based on reference rate (1 USD ≈ ₹{USD_TO_INR_RATE}). Fees may change by academic year. Students should verify the latest fee structure directly with the university before making financial commitments.
             </p>
@@ -512,11 +512,11 @@ export function UniversityDetailPage({ onOpenLeadModal }) {
           {/* Strategic CTA 1 */}
           <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
             <div className="text-xs text-[#475569]">
-              <span className="font-bold text-[#063280]">Fee Last Verified:</span> {uni.lastVerifiedDate} • Source: {uni.sources[0]?.title}
+              <span className="font-bold text-[#046C4E]">Fee Last Verified:</span> {uni.lastVerifiedDate} • Source: {uni.sources[0]?.title}
             </div>
             <button
               onClick={() => onOpenLeadModal(`Get Official Fee Circular for ${uni.name}`)}
-              className="px-6 py-3 bg-[#063280] hover:bg-[#1558A9] text-white font-bold rounded-xl text-xs transition-colors shadow-xs cursor-pointer border-b-2 border-[#9B193A]"
+              className="px-6 py-3 bg-[#046C4E] hover:bg-[#057A55] text-white font-bold rounded-xl text-xs transition-colors shadow-xs cursor-pointer border-b-2 border-[#057A55]"
             >
               Get Latest Fee Details
             </button>
@@ -526,12 +526,12 @@ export function UniversityDetailPage({ onOpenLeadModal }) {
         {/* ========================================================================= */}
         {/* 7. MBBS SYLLABUS */}
         {/* ========================================================================= */}
-        <section className="bg-white p-8 sm:p-10 rounded-3xl border border-[#D9E2EC] shadow-xs space-y-6">
+        <section className="bg-white p-8 sm:p-10 rounded-3xl border border-[#E5E7EB] shadow-xs space-y-6">
           <div className="space-y-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#063280] bg-[#EBF3FA] px-3.5 py-1 rounded-full border border-[#D9E2EC]">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#046C4E] bg-[#ECFDF5] px-3.5 py-1 rounded-full border border-[#E5E7EB]">
               Academic Curriculum
             </span>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#063280]">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#046C4E]">
               MBBS Syllabus
             </h2>
             <p className="text-xs text-[#475569]">
@@ -547,66 +547,78 @@ export function UniversityDetailPage({ onOpenLeadModal }) {
               { year: "Year 4 (Clinical Specialties & OB-GYN)", subjects: uni.syllabus.year4 },
               { year: "Year 5 (Advanced Surgery & ICU)", subjects: uni.syllabus.year5 },
               { year: "Year 6 (Clinical Internship & Licensing)", subjects: uni.syllabus.year6 }
-            ].map((block, idx) => (
-              <div key={idx} className="p-5 rounded-2xl bg-[#F7FAFC] border border-[#D9E2EC] space-y-3">
-                <h4 className="font-extrabold text-sm text-[#063280] pb-2 border-b border-[#D9E2EC]">
+            ].map((block, idx) => {
+              const cardThemes = [
+                "bg-linear-to-b from-[#E3F2EE] via-[#F2F9F7] to-white border-[#CFE5DF]",
+                "bg-linear-to-b from-[#FAEAE3] via-[#FDF6F2] to-white border-[#F0D5C8]",
+                "bg-linear-to-b from-[#E5F0F9] via-[#F4F9FD] to-white border-[#CFE0EE]",
+                "bg-[#EAE0D1] border-[#D8CBB8]",
+                "bg-white border-[#E2E8E5]"
+              ];
+              return (
+              <div
+                key={idx}
+                className={`p-5 rounded-2xl border space-y-3 ${cardThemes[idx % 5]}`}
+              >
+                <h4 className="font-extrabold text-sm pb-2 border-b text-[#0A7866] border-slate-200/70">
                   {block.year}
                 </h4>
-                <ul className="space-y-1.5 text-xs text-[#475569]">
+                <ul className="space-y-1.5 text-xs text-[#4B5853]">
                   {block.subjects.map((sub, sIdx) => (
                     <li key={sIdx} className="flex items-start gap-2">
-                      <span className="text-[#063280] font-bold">•</span>
+                      <span className="text-[#0A7866] font-bold">•</span>
                       <span>{sub}</span>
                     </li>
                   ))}
                 </ul>
               </div>
-            ))}
+              );
+            })}
           </div>
         </section>
 
         {/* ========================================================================= */}
         {/* 8. HOSTEL & ACCOMMODATION */}
         {/* ========================================================================= */}
-        <section className="bg-white p-8 sm:p-10 rounded-3xl border border-[#D9E2EC] shadow-xs space-y-6">
+        <section className="bg-white p-8 sm:p-10 rounded-3xl border border-[#E5E7EB] shadow-xs space-y-6">
           <div className="space-y-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#063280] bg-[#EBF3FA] px-3.5 py-1 rounded-full border border-[#D9E2EC]">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#046C4E] bg-[#ECFDF5] px-3.5 py-1 rounded-full border border-[#E5E7EB]">
               Student Living & Food
             </span>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#063280]">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#046C4E]">
               Hostel & Accommodation
             </h2>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            <div className="p-5 rounded-2xl bg-[#F7FAFC] border border-[#D9E2EC] space-y-1 text-xs">
-              <span className="font-bold text-[#063280] text-sm">Accommodation & Rooms</span>
-              <p className="text-[#475569]">{uni.hostel.facilities}</p>
+            <div className="p-5 rounded-2xl bg-linear-to-b from-[#E3F2EE] via-[#F2F9F7] to-white border border-[#CFE5DF] space-y-1 text-xs">
+              <span className="font-bold text-[#0A7866] text-sm">Accommodation & Rooms</span>
+              <p className="text-[#4B5853]">{uni.hostel.facilities}</p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-[#F7FAFC] border border-[#D9E2EC] space-y-1 text-xs">
-              <span className="font-bold text-[#063280] text-sm">Indian Food & Mess</span>
-              <p className="text-[#475569]">{uni.hostel.food}</p>
+            <div className="p-5 rounded-2xl bg-linear-to-b from-[#FAEAE3] via-[#FDF6F2] to-white border border-[#F0D5C8] space-y-1 text-xs">
+              <span className="font-bold text-[#B8441E] text-sm">Indian Food & Mess</span>
+              <p className="text-[#4B5853]">{uni.hostel.food}</p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-[#F7FAFC] border border-[#D9E2EC] space-y-1 text-xs">
-              <span className="font-bold text-[#063280] text-sm">Security & Wardens</span>
-              <p className="text-[#475569]">{uni.hostel.security}</p>
+            <div className="p-5 rounded-2xl bg-linear-to-b from-[#E5F0F9] via-[#F4F9FD] to-white border border-[#CFE0EE] space-y-1 text-xs">
+              <span className="font-bold text-[#0B63A8] text-sm">Security & Wardens</span>
+              <p className="text-[#4B5853]">{uni.hostel.security}</p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-[#F7FAFC] border border-[#D9E2EC] space-y-1 text-xs">
-              <span className="font-bold text-[#063280] text-sm">Location & Campus Proximity</span>
-              <p className="text-[#475569]">{uni.hostel.distance}</p>
+            <div className="p-5 rounded-2xl bg-white border border-[#E2E8E5] space-y-1 text-xs">
+              <span className="font-bold text-[#141A18] text-sm">Location & Campus Proximity</span>
+              <p className="text-[#4B5853]">{uni.hostel.distance}</p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-[#F7FAFC] border border-[#D9E2EC] space-y-1 text-xs">
-              <span className="font-bold text-[#063280] text-sm">Annual Hostel Fee</span>
-              <p className="text-[#063280] font-bold">{uni.hostel.fees}</p>
+            <div className="p-5 rounded-2xl bg-[#EAE0D1] border border-[#D8CBB8] space-y-1 text-xs">
+              <span className="font-bold text-[#141A18] text-sm">Annual Hostel Fee</span>
+              <p className="text-[#0A7866] font-bold">{uni.hostel.fees}</p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-[#F7FAFC] border border-[#D9E2EC] space-y-1 text-xs">
-              <span className="font-bold text-[#063280] text-sm">Alternative Housing</span>
-              <p className="text-[#475569]">Students in senior years may rent private shared apartments near campus ($150–$250/mo).</p>
+            <div className="p-5 rounded-2xl bg-linear-to-b from-[#E3F2EE] via-[#F2F9F7] to-white border border-[#CFE5DF] space-y-1 text-xs">
+              <span className="font-bold text-[#0A7866] text-sm">Alternative Housing</span>
+              <p className="text-[#4B5853]">Students in senior years may rent private shared apartments near campus ($150–$250/mo).</p>
             </div>
           </div>
         </section>
@@ -614,48 +626,48 @@ export function UniversityDetailPage({ onOpenLeadModal }) {
         {/* ========================================================================= */}
         {/* 9. ELIGIBILITY CRITERIA */}
         {/* ========================================================================= */}
-        <section className="bg-white p-8 sm:p-10 rounded-3xl border border-[#D9E2EC] shadow-xs space-y-6">
+        <section className="bg-white p-8 sm:p-10 rounded-3xl border border-[#E5E7EB] shadow-xs space-y-6">
           <div className="space-y-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#063280] bg-[#EBF3FA] px-3.5 py-1 rounded-full border border-[#D9E2EC]">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#046C4E] bg-[#ECFDF5] px-3.5 py-1 rounded-full border border-[#E5E7EB]">
               Admission Requirements
             </span>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#063280]">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#046C4E]">
               Eligibility Criteria
             </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-            <div className="p-4 rounded-2xl bg-[#F7FAFC] border border-[#D9E2EC] space-y-1.5">
-              <span className="font-bold text-[#063280] text-sm">A. Academic Qualification</span>
-              <p className="text-[#475569]">{uni.eligibility.academic}</p>
+            <div className="p-4 rounded-2xl bg-linear-to-b from-[#E3F2EE] via-[#F2F9F7] to-white border border-[#CFE5DF] space-y-1.5">
+              <span className="font-bold text-[#0A7866] text-sm">A. Academic Qualification</span>
+              <p className="text-[#4B5853]">{uni.eligibility.academic}</p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-[#F7FAFC] border border-[#D9E2EC] space-y-1.5">
-              <span className="font-bold text-[#063280] text-sm">B. 10+2 Subject Percentage</span>
-              <p className="text-[#475569]">{uni.eligibility.subjects}</p>
+            <div className="p-4 rounded-2xl bg-linear-to-b from-[#FAEAE3] via-[#FDF6F2] to-white border border-[#F0D5C8] space-y-1.5">
+              <span className="font-bold text-[#B8441E] text-sm">B. 10+2 Subject Percentage</span>
+              <p className="text-[#4B5853]">{uni.eligibility.subjects}</p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-[#F7FAFC] border border-[#D9E2EC] space-y-1.5">
-              <span className="font-bold text-[#063280] text-sm">C. NEET-UG Requirement</span>
-              <p className="text-[#475569]">{uni.eligibility.neet}</p>
+            <div className="p-4 rounded-2xl bg-linear-to-b from-[#E5F0F9] via-[#F4F9FD] to-white border border-[#CFE0EE] space-y-1.5">
+              <span className="font-bold text-[#0B63A8] text-sm">C. NEET-UG Requirement</span>
+              <p className="text-[#4B5853]">{uni.eligibility.neet}</p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-[#F7FAFC] border border-[#D9E2EC] space-y-1.5">
-              <span className="font-bold text-[#063280] text-sm">D. Age Criteria</span>
-              <p className="text-[#475569]">{uni.eligibility.age}</p>
+            <div className="p-4 rounded-2xl bg-[#EAE0D1] border border-[#D8CBB8] space-y-1.5">
+              <span className="font-bold text-[#141A18] text-sm">D. Age Criteria</span>
+              <p className="text-[#4B5853]">{uni.eligibility.age}</p>
             </div>
           </div>
 
           {/* Strategic CTA 2 */}
-          <div className="pt-2 flex flex-wrap items-center justify-between gap-4 border-t border-[#D9E2EC]">
+          <div className="pt-2 flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E7EB]">
             <p className="text-xs text-[#475569]">
               *Eligibility requirements may change. Students should verify current requirements with MH GLOBAL EDUCATION CONSULTANT.
             </p>
             <Link
               to="/mbbs-eligibility"
-              className="px-6 py-3 bg-[#063280] hover:bg-[#1558A9] text-white font-bold rounded-xl text-xs transition-colors shadow-xs flex items-center gap-1.5 border-b-2 border-[#9B193A]"
+              className="px-6 py-3 bg-[#046C4E] hover:bg-[#057A55] text-white font-bold rounded-xl text-xs transition-colors shadow-xs flex items-center gap-1.5 border-b-2 border-[#057A55]"
             >
-              <CheckCircle2 className="w-4 h-4 text-[#9ABAD9]" />
+              <CheckCircle2 className="w-4 h-4 text-[#A7F3D0]" />
               Check My Eligibility
             </Link>
           </div>
@@ -664,26 +676,26 @@ export function UniversityDetailPage({ onOpenLeadModal }) {
         {/* ========================================================================= */}
         {/* 10. DOCUMENTS REQUIRED */}
         {/* ========================================================================= */}
-        <section className="bg-white p-8 sm:p-10 rounded-3xl border border-[#D9E2EC] shadow-xs space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-[#D9E2EC]">
+        <section className="bg-white p-8 sm:p-10 rounded-3xl border border-[#E5E7EB] shadow-xs space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-[#E5E7EB]">
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-[#063280] bg-[#EBF3FA] px-3.5 py-1 rounded-full border border-[#D9E2EC]">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#046C4E] bg-[#ECFDF5] px-3.5 py-1 rounded-full border border-[#E5E7EB]">
                 Checklist & Apostille
               </span>
-              <h2 className="text-2xl sm:text-3xl font-black text-[#063280] mt-2">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#046C4E] mt-2">
                 Documents Required
               </h2>
             </div>
             <button
               onClick={() => window.print()}
-              className="flex items-center gap-1.5 px-3.5 py-2 bg-[#F7FAFC] hover:bg-[#EBF3FA] text-[#063280] border border-[#D9E2EC] font-bold rounded-xl text-xs self-start sm:self-auto cursor-pointer"
+              className="flex items-center gap-1.5 px-3.5 py-2 bg-[#F7FAFC] hover:bg-[#ECFDF5] text-[#046C4E] border border-[#E5E7EB] font-bold rounded-xl text-xs self-start sm:self-auto cursor-pointer"
             >
               <Printer className="w-3.5 h-3.5" />
               Print Checklist
             </button>
           </div>
 
-          <div className="divide-y divide-[#D9E2EC]">
+          <div className="divide-y divide-[#E5E7EB]">
             {uni.documents.map((doc, idx) => {
               const isChecked = !!checkedDocs[idx];
               return (
@@ -691,19 +703,19 @@ export function UniversityDetailPage({ onOpenLeadModal }) {
                   key={idx}
                   onClick={() => handleToggleDoc(idx)}
                   className={`py-3.5 px-3 rounded-xl cursor-pointer transition-colors flex items-start gap-3 ${
-                    isChecked ? "bg-[#EBF3FA]/60" : "hover:bg-[#F7FAFC]"
+                    isChecked ? "bg-[#ECFDF5]/60" : "hover:bg-[#F7FAFC]"
                   }`}
                 >
                   <div className="pt-0.5 shrink-0">
                     {isChecked ? (
-                      <CheckCircle2 className="w-4 h-4 text-[#063280]" />
+                      <CheckCircle2 className="w-4 h-4 text-[#046C4E]" />
                     ) : (
                       <Circle className="w-4 h-4 text-slate-300" />
                     )}
                   </div>
                   <div className="text-xs space-y-0.5">
                     <p className={`font-bold ${isChecked ? "line-through text-slate-400" : "text-[#0F172A]"}`}>
-                      {doc.name} {doc.required && <span className="text-[#9B193A] font-normal">*</span>}
+                      {doc.name} {doc.required && <span className="text-[#057A55] font-normal">*</span>}
                     </p>
                     <p className="text-[#475569] text-[11px]">{doc.details}</p>
                   </div>
@@ -716,24 +728,24 @@ export function UniversityDetailPage({ onOpenLeadModal }) {
         {/* ========================================================================= */}
         {/* 11. ADMISSION PROCESS (STEP-BY-STEP) */}
         {/* ========================================================================= */}
-        <section className="bg-white p-8 sm:p-10 rounded-3xl border border-[#D9E2EC] shadow-xs space-y-6">
+        <section className="bg-white p-8 sm:p-10 rounded-3xl border border-[#E5E7EB] shadow-xs space-y-6">
           <div className="space-y-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#063280] bg-[#EBF3FA] px-3.5 py-1 rounded-full border border-[#D9E2EC]">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#046C4E] bg-[#ECFDF5] px-3.5 py-1 rounded-full border border-[#E5E7EB]">
               10-Step Roadmap
             </span>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#063280]">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#046C4E]">
               Admission Process (Step-by-Step)
             </h2>
           </div>
 
           <div className="space-y-3">
             {uni.admissionProcess.map((item) => (
-              <div key={item.step} className="p-4 rounded-2xl bg-[#F7FAFC] border border-[#D9E2EC] flex items-start gap-4">
-                <div className="w-8 h-8 rounded-xl bg-[#063280] text-white flex items-center justify-center font-bold text-xs shrink-0">
+              <div key={item.step} className="p-4 rounded-2xl bg-[#F7FAFC] border border-[#E5E7EB] flex items-start gap-4">
+                <div className="w-8 h-8 rounded-xl bg-[#046C4E] text-white flex items-center justify-center font-bold text-xs shrink-0">
                   {item.step}
                 </div>
                 <div className="text-xs space-y-0.5">
-                  <h4 className="font-extrabold text-[#063280]">{item.title}</h4>
+                  <h4 className="font-extrabold text-[#046C4E]">{item.title}</h4>
                   <p className="text-[#475569] leading-relaxed">{item.desc}</p>
                 </div>
               </div>
@@ -744,7 +756,7 @@ export function UniversityDetailPage({ onOpenLeadModal }) {
           <div className="pt-2 flex justify-end">
             <button
               onClick={() => onOpenLeadModal(`Admission Assistance for ${uni.name}`)}
-              className="px-6 py-3 bg-[#063280] hover:bg-[#1558A9] text-white font-bold rounded-xl text-xs transition-colors shadow-xs cursor-pointer border-b-2 border-[#9B193A]"
+              className="px-6 py-3 bg-[#046C4E] hover:bg-[#057A55] text-white font-bold rounded-xl text-xs transition-colors shadow-xs cursor-pointer border-b-2 border-[#057A55]"
             >
               Get Admission Assistance
             </button>
@@ -754,24 +766,24 @@ export function UniversityDetailPage({ onOpenLeadModal }) {
         {/* ========================================================================= */}
         {/* 12. WHY MBBS IN UZBEKISTAN */}
         {/* ========================================================================= */}
-        <section className="bg-white p-8 sm:p-10 rounded-3xl border border-[#D9E2EC] shadow-xs space-y-4">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#063280] bg-[#EBF3FA] px-3.5 py-1 rounded-full border border-[#D9E2EC]">
+        <section className="bg-white p-8 sm:p-10 rounded-3xl border border-[#E5E7EB] shadow-xs space-y-4">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#046C4E] bg-[#ECFDF5] px-3.5 py-1 rounded-full border border-[#E5E7EB]">
             Country Overview
           </span>
-          <h2 className="text-2xl sm:text-3xl font-black text-[#063280]">
+          <h2 className="text-2xl sm:text-3xl font-black text-[#046C4E]">
             Why MBBS in Uzbekistan
           </h2>
           <p className="text-xs sm:text-sm text-[#0F172A] leading-relaxed">
             {uni.whyUzbekistan} Over 10,000 Indian students are currently enrolled in recognized Uzbek medical academies due to direct flight connectivity from New Delhi (3.5 hours), 100% English-medium faculties, high clinical hospital bed capacity, and very safe, welcoming student environments.
           </p>
-          <div className="p-3.5 rounded-2xl bg-[#EBF3FA] border border-[#D9E2EC] text-[#063280] text-xs flex items-start gap-2">
-            <ShieldCheck className="w-4 h-4 text-[#063280] shrink-0 mt-0.5" />
+          <div className="p-3.5 rounded-2xl bg-[#ECFDF5] border border-[#E5E7EB] text-[#046C4E] text-xs flex items-start gap-2">
+            <ShieldCheck className="w-4 h-4 text-[#046C4E] shrink-0 mt-0.5" />
             <p>
               <strong>100% English Medium Curriculum:</strong> All theoretical lectures, clinical lab modules, and examinations are conducted in English. Basic colloquial Uzbek/Russian language is taught in early semesters specifically for interacting with local patients during hospital rotations.
             </p>
           </div>
           <div className="pt-2">
-            <Link to="/mbbs-in-uzbekistan" className="text-[#063280] hover:text-[#1558A9] hover:underline font-bold text-xs flex items-center gap-1">
+            <Link to="/mbbs-in-uzbekistan" className="text-[#046C4E] hover:text-[#057A55] hover:underline font-bold text-xs flex items-center gap-1">
               Read Complete Guide to MBBS in Uzbekistan <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -780,17 +792,17 @@ export function UniversityDetailPage({ onOpenLeadModal }) {
         {/* ========================================================================= */}
         {/* 13. BENEFITS OF STUDYING MBBS IN UZBEKISTAN */}
         {/* ========================================================================= */}
-        <section className="bg-white p-8 sm:p-10 rounded-3xl border border-[#D9E2EC] shadow-xs space-y-4">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#063280] bg-[#EBF3FA] px-3.5 py-1 rounded-full border border-[#D9E2EC]">
+        <section className="bg-white p-8 sm:p-10 rounded-3xl border border-[#E5E7EB] shadow-xs space-y-4">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#046C4E] bg-[#ECFDF5] px-3.5 py-1 rounded-full border border-[#E5E7EB]">
             Destination Advantages
           </span>
-          <h2 className="text-2xl sm:text-3xl font-black text-[#063280]">
+          <h2 className="text-2xl sm:text-3xl font-black text-[#046C4E]">
             Benefits of Studying MBBS in Uzbekistan
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             {uni.benefitsUzbekistan.map((b, i) => (
-              <div key={i} className="p-3.5 rounded-xl bg-[#F7FAFC] border border-[#D9E2EC] flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#063280] shrink-0 mt-0.5" />
+              <div key={i} className="p-3.5 rounded-xl bg-[#F7FAFC] border border-[#E5E7EB] flex items-start gap-2">
+                <CheckCircle2 className="w-4 h-4 text-[#046C4E] shrink-0 mt-0.5" />
                 <span className="text-[#0F172A] font-medium">{b}</span>
               </div>
             ))}
@@ -800,9 +812,9 @@ export function UniversityDetailPage({ onOpenLeadModal }) {
         {/* ========================================================================= */}
         {/* 14. OUR ASSISTANCE FOR MBBS ADMISSION */}
         {/* ========================================================================= */}
-        <section className="bg-linear-to-br from-[#063280] via-[#0E438D] to-[#1558A9] text-white p-8 sm:p-10 rounded-3xl shadow-xl space-y-6 border border-[#9ABAD9]/20">
+        <section className="bg-linear-to-br from-[#046C4E] via-[#057A55] to-[#057A55] text-white p-8 sm:p-10 rounded-3xl shadow-xl space-y-6 border border-[#A7F3D0]/20">
           <div className="space-y-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-white bg-[#9B193A] px-3.5 py-1 rounded-full">
+            <span className="text-xs font-bold uppercase tracking-wider text-white bg-[#057A55] px-3.5 py-1 rounded-full">
               MH GLOBAL EDUCATION CONSULTANT Services
             </span>
             <h2 className="text-2xl sm:text-3xl font-black text-white">
@@ -816,7 +828,7 @@ export function UniversityDetailPage({ onOpenLeadModal }) {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
             {uni.mhMedicalAssistance.map((srv, i) => (
               <div key={i} className="p-3.5 rounded-xl bg-white/10 border border-white/10 text-slate-200 flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#9ABAD9] shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-4 h-4 text-[#A7F3D0] shrink-0 mt-0.5" />
                 <span>{srv}</span>
               </div>
             ))}
@@ -826,7 +838,7 @@ export function UniversityDetailPage({ onOpenLeadModal }) {
           <div className="pt-2 flex flex-wrap items-center gap-3">
             <button
               onClick={() => onOpenLeadModal(`Talk to a Counsellor regarding ${uni.name}`)}
-              className="px-6 py-3 bg-[#9B193A] hover:bg-[#7E142F] text-white font-bold rounded-xl text-xs transition-colors shadow-md cursor-pointer"
+              className="px-6 py-3 bg-[#057A55] hover:bg-[#046C4E] text-white font-bold rounded-xl text-xs transition-colors shadow-md cursor-pointer"
             >
               Talk to a Counsellor
             </button>
@@ -834,7 +846,7 @@ export function UniversityDetailPage({ onOpenLeadModal }) {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-5 py-3 bg-white hover:bg-slate-100 text-[#063280] font-bold rounded-xl text-xs transition-colors"
+              className="px-5 py-3 bg-white hover:bg-slate-100 text-[#046C4E] font-bold rounded-xl text-xs transition-colors"
             >
               WhatsApp Us
             </a>
@@ -845,12 +857,12 @@ export function UniversityDetailPage({ onOpenLeadModal }) {
         {/* 14.5. COMPARE WITH OTHER UNIVERSITIES */}
         {/* ========================================================================= */}
         {comparisonUnis.length > 0 && (
-          <section className="bg-white p-8 sm:p-10 rounded-3xl border border-[#D9E2EC] shadow-xs space-y-6">
+          <section className="bg-white p-8 sm:p-10 rounded-3xl border border-[#E5E7EB] shadow-xs space-y-6">
             <div className="space-y-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#063280] bg-[#EBF3FA] px-3.5 py-1 rounded-full border border-[#D9E2EC]">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#046C4E] bg-[#ECFDF5] px-3.5 py-1 rounded-full border border-[#E5E7EB]">
                 Side-by-Side Evaluation
               </span>
-              <h2 className="text-2xl sm:text-3xl font-black text-[#063280]">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#046C4E]">
                 Compare {uni.name} with Top Uzbekistan Medical Colleges
               </h2>
               <p className="text-xs text-[#475569]">
@@ -860,24 +872,24 @@ export function UniversityDetailPage({ onOpenLeadModal }) {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {comparisonUnis.map((compUni) => (
-                <div key={compUni.id} className="p-6 rounded-2xl bg-[#F7FAFC] border border-[#D9E2EC] space-y-4 flex flex-col justify-between">
+                <div key={compUni.id} className="p-6 rounded-2xl bg-[#F7FAFC] border border-[#E5E7EB] space-y-4 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#063280] text-white">
+                      <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#046C4E] text-white">
                         {compUni.type} Academy
                       </span>
                       <span className="text-xs text-[#475569]">{compUni.city}, Uzbekistan</span>
                     </div>
-                    <h3 className="text-lg font-bold text-[#063280] mt-3">{compUni.name}</h3>
+                    <h3 className="text-lg font-bold text-[#046C4E] mt-3">{compUni.name}</h3>
                     <p className="text-xs text-[#475569] mt-1 line-clamp-2">{compUni.hero?.description}</p>
                     <div className="grid grid-cols-2 gap-2 mt-4 text-xs">
-                      <div className="p-2.5 rounded-xl bg-white border border-[#D9E2EC]">
+                      <div className="p-2.5 rounded-xl bg-white border border-[#E5E7EB]">
                         <span className="text-[10px] text-[#475569]">Annual Tuition</span>
-                        <p className="font-bold text-[#063280]">${compUni.fees?.annualTuitionUSD?.toLocaleString()}/yr</p>
+                        <p className="font-bold text-[#046C4E]">${compUni.fees?.annualTuitionUSD?.toLocaleString()}/yr</p>
                       </div>
-                      <div className="p-2.5 rounded-xl bg-white border border-[#D9E2EC]">
+                      <div className="p-2.5 rounded-xl bg-white border border-[#E5E7EB]">
                         <span className="text-[10px] text-[#475569]">Clinical Beds</span>
-                        <p className="font-bold text-[#063280]">
+                        <p className="font-bold text-[#046C4E]">
                           {compUni.quickHighlights?.find((h) => h.label.includes("Beds"))?.value || "2,500+ Beds"}
                         </p>
                       </div>
@@ -885,7 +897,7 @@ export function UniversityDetailPage({ onOpenLeadModal }) {
                   </div>
                   <Link
                     to={`/universities/uzbekistan/${compUni.slug}`}
-                    className="inline-flex items-center justify-between text-xs font-bold text-[#063280] hover:text-[#1558A9] pt-2 border-t border-[#D9E2EC]"
+                    className="inline-flex items-center justify-between text-xs font-bold text-[#046C4E] hover:text-[#057A55] pt-2 border-t border-[#E5E7EB]"
                   >
                     <span>Compare Fees & Admission with {compUni.name}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -901,22 +913,22 @@ export function UniversityDetailPage({ onOpenLeadModal }) {
         {/* ========================================================================= */}
         <section className="space-y-6">
           <div className="space-y-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#063280] bg-[#EBF3FA] px-3.5 py-1 rounded-full border border-[#D9E2EC]">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#046C4E] bg-[#ECFDF5] px-3.5 py-1 rounded-full border border-[#E5E7EB]">
               Medical Education Hubs
             </span>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#063280]">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#046C4E]">
               Popular MBBS Destinations for Indian Students in Uzbekistan
             </h2>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {uni.popularDestinations.map((dest, i) => (
-              <div key={i} className="bg-white p-5 rounded-2xl border border-[#D9E2EC] shadow-2xs space-y-3 flex flex-col justify-between">
+              <div key={i} className="bg-white p-5 rounded-2xl border border-[#E5E7EB] shadow-2xs space-y-3 flex flex-col justify-between">
                 <div>
-                  <h4 className="font-extrabold text-base text-[#063280]">{dest.city}</h4>
+                  <h4 className="font-extrabold text-base text-[#046C4E]">{dest.city}</h4>
                   <p className="text-xs text-[#475569] mt-1 line-clamp-3">{dest.description}</p>
                 </div>
-                <Link to={dest.link} className="text-xs font-bold text-[#063280] hover:text-[#1558A9] hover:underline flex items-center gap-1">
+                <Link to={dest.link} className="text-xs font-bold text-[#046C4E] hover:text-[#057A55] hover:underline flex items-center gap-1">
                   View {dest.city} Guide <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
@@ -927,12 +939,12 @@ export function UniversityDetailPage({ onOpenLeadModal }) {
         {/* ========================================================================= */}
         {/* 16. FREQUENTLY ASKED QUESTIONS */}
         {/* ========================================================================= */}
-        <section className="bg-white p-8 sm:p-10 rounded-3xl border border-[#D9E2EC] shadow-xs space-y-6">
+        <section className="bg-white p-8 sm:p-10 rounded-3xl border border-[#E5E7EB] shadow-xs space-y-6">
           <div className="space-y-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#063280] bg-[#EBF3FA] px-3.5 py-1 rounded-full border border-[#D9E2EC]">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#046C4E] bg-[#ECFDF5] px-3.5 py-1 rounded-full border border-[#E5E7EB]">
               University Q&A
             </span>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#063280]">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#046C4E]">
               Frequently Asked Questions
             </h2>
             <p className="text-xs text-[#475569]">
@@ -942,20 +954,20 @@ export function UniversityDetailPage({ onOpenLeadModal }) {
 
           <div className="space-y-3">
             {uni.faqs.map((faq, i) => (
-              <div key={i} className="rounded-2xl border border-[#D9E2EC] overflow-hidden shadow-2xs">
+              <div key={i} className="rounded-2xl border border-[#E5E7EB] overflow-hidden shadow-2xs">
                 <button
                   onClick={() => setOpenFaqIndex(openFaqIndex === i ? null : i)}
-                  className="w-full p-4 sm:p-5 text-left flex items-center justify-between gap-4 font-bold text-xs sm:text-sm text-[#0F172A] hover:text-[#063280] transition-colors"
+                  className="w-full p-4 sm:p-5 text-left flex items-center justify-between gap-4 font-bold text-xs sm:text-sm text-[#0F172A] hover:text-[#046C4E] transition-colors"
                 >
                   <span>{i + 1}. {faq.q}</span>
                   {openFaqIndex === i ? (
-                    <ChevronUp className="w-4 h-4 text-[#063280] shrink-0" />
+                    <ChevronUp className="w-4 h-4 text-[#046C4E] shrink-0" />
                   ) : (
                     <ChevronDown className="w-4 h-4 text-[#475569] shrink-0" />
                   )}
                 </button>
                 {openFaqIndex === i && (
-                  <div className="p-4 sm:p-5 pt-0 text-xs sm:text-sm text-[#475569] leading-relaxed border-t border-[#D9E2EC] bg-[#F7FAFC]">
+                  <div className="p-4 sm:p-5 pt-0 text-xs sm:text-sm text-[#475569] leading-relaxed border-t border-[#E5E7EB] bg-[#F7FAFC]">
                     {faq.a}
                   </div>
                 )}
@@ -967,9 +979,9 @@ export function UniversityDetailPage({ onOpenLeadModal }) {
         {/* ========================================================================= */}
         {/* SOURCES & INFORMATION VERIFICATION FOOTNOTE */}
         {/* ========================================================================= */}
-        <section className="bg-[#EBF3FA] p-6 rounded-3xl border border-[#D9E2EC] space-y-3 text-xs text-[#063280]">
-          <div className="flex items-center gap-2 font-bold text-sm text-[#063280]">
-            <ShieldCheck className="w-5 h-5 text-[#063280]" />
+        <section className="bg-[#ECFDF5] p-6 rounded-3xl border border-[#E5E7EB] space-y-3 text-xs text-[#046C4E]">
+          <div className="flex items-center gap-2 font-bold text-sm text-[#046C4E]">
+            <ShieldCheck className="w-5 h-5 text-[#046C4E]" />
             <span>Sources & Information Verification</span>
           </div>
           <p>
@@ -980,7 +992,7 @@ export function UniversityDetailPage({ onOpenLeadModal }) {
             <ul className="list-disc pl-5 space-y-0.5">
               {uni.sources.map((src, idx) => (
                 <li key={idx}>
-                  <a href={src.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-[#1558A9]">
+                  <a href={src.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-[#057A55]">
                     {src.title}
                   </a>
                 </li>
@@ -995,7 +1007,7 @@ export function UniversityDetailPage({ onOpenLeadModal }) {
         {/* ========================================================================= */}
         {/* FINAL BOTTOM CTA */}
         {/* ========================================================================= */}
-        <section className="bg-linear-to-r from-[#063280] via-[#0E438D] to-[#1558A9] text-white p-8 sm:p-12 rounded-3xl text-center space-y-4 shadow-xl border border-[#9ABAD9]/20">
+        <section className="bg-linear-to-r from-[#046C4E] via-[#057A55] to-[#057A55] text-white p-8 sm:p-12 rounded-3xl text-center space-y-4 shadow-xl border border-[#A7F3D0]/20">
           <h3 className="text-2xl sm:text-3xl font-black">
             Ready to Begin Your MBBS at {uni.name}?
           </h3>
@@ -1005,7 +1017,7 @@ export function UniversityDetailPage({ onOpenLeadModal }) {
           <div className="pt-2">
             <button
               onClick={() => onOpenLeadModal(`Start MBBS Journey at ${uni.name}`)}
-              className="px-8 py-4 bg-[#9B193A] hover:bg-[#7E142F] text-white font-black rounded-2xl text-sm sm:text-base transition-all shadow-lg cursor-pointer"
+              className="px-8 py-4 bg-[#057A55] hover:bg-[#046C4E] text-white font-black rounded-2xl text-sm sm:text-base transition-all shadow-lg cursor-pointer"
             >
               Start Your MBBS Journey
             </button>
@@ -1017,10 +1029,10 @@ export function UniversityDetailPage({ onOpenLeadModal }) {
       {/* ========================================================================= */}
       {/* MOBILE STICKY BOTTOM BAR */}
       {/* ========================================================================= */}
-      <div className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#D9E2EC] p-3 sm:hidden shadow-lg flex items-center gap-2">
+      <div className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#E5E7EB] p-3 sm:hidden shadow-lg flex items-center gap-2">
         <Link
           to="/mbbs-eligibility"
-          className="flex-1 py-2.5 bg-[#063280] text-white font-bold rounded-xl text-xs text-center shadow-xs"
+          className="flex-1 py-2.5 bg-[#046C4E] text-white font-bold rounded-xl text-xs text-center shadow-xs"
         >
           Check Eligibility
         </Link>
@@ -1028,7 +1040,7 @@ export function UniversityDetailPage({ onOpenLeadModal }) {
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex-1 py-2.5 bg-[#9B193A] text-white font-bold rounded-xl text-xs text-center shadow-xs"
+          className="flex-1 py-2.5 bg-[#057A55] text-white font-bold rounded-xl text-xs text-center shadow-xs"
         >
           WhatsApp Us
         </a>

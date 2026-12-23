@@ -55,11 +55,11 @@ export default function App({ url }) {
   };
 
   const appContent = (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-800 font-sans selection:bg-teal-500 selection:text-white">
+    <div className="min-h-screen flex flex-col overflow-x-hidden bg-[#F7FAF9] text-[#141A18] font-sans selection:bg-[#0A7866] selection:text-white">
       <ScrollToTop />
       <Navbar onOpenLeadModal={handleOpenLeadModal} />
 
-      <main className="flex-1">
+      <main className="flex-1 w-full min-w-0">
         <Routes>
           {/* Core Pillars */}
           <Route path="/" element={<HomePage onOpenLeadModal={handleOpenLeadModal} />} />

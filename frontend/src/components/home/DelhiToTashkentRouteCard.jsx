@@ -4,13 +4,13 @@ import { CANONICAL_PRICING_SUMMARY } from "../../data/universitiesData";
 
 export function DelhiToTashkentRouteCard({ onOpenLeadModal }) {
   return (
-    <div className="bg-linear-to-br from-[#063280] via-[#0E438D] to-[#1558A9] rounded-3xl p-6 sm:p-10 text-white shadow-xl relative overflow-hidden border border-[#9ABAD9]/20 font-sans">
-      <div className="absolute top-0 right-0 w-80 h-80 bg-[#9ABAD9]/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div className="bg-linear-to-br from-[#046C4E] via-[#057A55] to-[#057A55] rounded-3xl p-6 sm:p-10 text-white shadow-xl relative overflow-hidden border border-[#A7F3D0]/20 font-sans">
+      <div className="absolute top-0 right-0 w-80 h-80 bg-[#A7F3D0]/10 rounded-full blur-3xl pointer-events-none"></div>
 
       <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         {/* Left: Flight Details & Timeline (7 cols) */}
         <div className="lg:col-span-7 space-y-6">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-[#9ABAD9] text-xs font-bold uppercase tracking-wider border border-[#9ABAD9]/30">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-[#A7F3D0] text-xs font-bold uppercase tracking-wider border border-[#A7F3D0]/30">
             <Plane className="w-3.5 h-3.5" />
             <span>Fastest International Route for Indian Students</span>
           </div>
@@ -28,7 +28,7 @@ export function DelhiToTashkentRouteCard({ onOpenLeadModal }) {
             <div className="flex items-center justify-between">
               {/* Origin */}
               <div className="text-left space-y-0.5">
-                <span className="text-[10px] font-bold text-[#9ABAD9] uppercase">Departure</span>
+                <span className="text-[10px] font-bold text-[#A7F3D0] uppercase">Departure</span>
                 <p className="text-base font-black text-white">New Delhi (DEL)</p>
                 <p className="text-[11px] text-slate-300">Terminal 3, IGI Airport</p>
               </div>
@@ -46,7 +46,7 @@ export function DelhiToTashkentRouteCard({ onOpenLeadModal }) {
 
               {/* Destination */}
               <div className="text-right space-y-0.5">
-                <span className="text-[10px] font-bold text-[#9ABAD9] uppercase">Arrival</span>
+                <span className="text-[10px] font-bold text-[#A7F3D0] uppercase">Arrival</span>
                 <p className="text-base font-black text-white">Tashkent (TAS)</p>
                 <p className="text-[11px] text-slate-300">Islam Karimov Airport</p>
               </div>
@@ -72,7 +72,7 @@ export function DelhiToTashkentRouteCard({ onOpenLeadModal }) {
 
         {/* Right: Airport Reception Card (5 cols) */}
         <div className="lg:col-span-5 bg-white/10 rounded-2xl p-6 border border-white/20 space-y-4">
-          <div className="flex items-center gap-2 text-[#9ABAD9]">
+          <div className="flex items-center gap-2 text-[#A7F3D0]">
             <ShieldCheck className="w-5 h-5 text-white" />
             <h4 className="font-bold text-sm text-white">End-to-End Travel & Arrival Facilitation</h4>
           </div>
@@ -99,7 +99,7 @@ export function DelhiToTashkentRouteCard({ onOpenLeadModal }) {
           <div className="pt-2">
             <button
               onClick={() => onOpenLeadModal("Travel & Visa Assistance Consultation")}
-              className="w-full py-3 bg-white text-[#063280] hover:bg-slate-100 font-extrabold text-xs rounded-xl transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-3 bg-white text-[#046C4E] hover:bg-slate-100 font-extrabold text-xs rounded-xl transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
             >
               <span>Ask About 2026 Flight & Visa Schedules</span>
               <ArrowRight className="w-4 h-4" />

@@ -8,12 +8,12 @@ import { saveLead } from "../data/mockLeads";
 import { submitLeadAPI } from "./api";
 
 // Default or configured Webhook URL (Can be set via .env or in /admin settings)
-const DEFAULT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbz1VKH-FJGbHBwh4YfCkR5nabyLnPyitw2U2N9-qgPLcA9El3JPhwjFPn61ZdKVOoH0yA/exec";
+const DEFAULT_WEBHOOK_URL = "";
 const DEFAULT_WEBHOOK_STORAGE_KEY = "mh_medical_google_sheet_webhook_url";
 
 export const getGoogleSheetWebhookUrl = () => {
   if (typeof window === "undefined" || typeof localStorage === "undefined") {
-    return DEFAULT_WEBHOOK_URL;
+    return import.meta.env.VITE_GOOGLE_SHEET_WEBHOOK_URL || DEFAULT_WEBHOOK_URL;
   }
   return (
     localStorage.getItem(DEFAULT_WEBHOOK_STORAGE_KEY) ||
@@ -47,7 +47,7 @@ export const submitToGoogleSheet = async (leadData) => {
     NEET_Status: leadData.neetStatus || (leadData.neetScore ? "Qualified" : "Appearing 2026"),
     NEET_Score: leadData.neetScore || "",
     PCB_Percentage: leadData.pcbPercentage || "",
-    Preferred_University: leadData.preferredUniversity || "Tashkent Medical Academy",
+    Preferred_University: leadData.preferredUniversity ?? "Tashkent Medical Academy",
     Budget_Range: leadData.budget || leadData.budgetRange || "₹20L - ₹25L",
     Source_Page: leadData.sourcePage || (typeof window !== "undefined" ? window.location.pathname : ""),
     Source_CTA: leadData.source || leadData.sourceCta || "Website Form",

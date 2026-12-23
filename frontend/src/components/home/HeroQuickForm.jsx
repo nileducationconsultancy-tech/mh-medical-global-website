@@ -79,44 +79,40 @@ export function HeroQuickForm({ onOpenLeadModal }) {
   const waUrl = isWaPlaceholder ? "#" : `https://wa.me/${siteConfig.whatsappNumber}?text=${defaultWaMessage}`;
 
   return (
-    <div className="bg-white/10 backdrop-blur-md rounded-3xl p-6 sm:p-8 border border-white/20 shadow-2xl space-y-5 text-white font-sans">
+    <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xs space-y-5 text-[#111827] font-sans">
       {/* Header */}
-      <div className="flex items-center justify-between pb-4 border-b border-white/15">
-        <div>
-          <span className="text-[10px] font-extrabold tracking-wider uppercase text-rose-300 block">
-            Admissions Intake 2026-27
-          </span>
-          <h3 className="font-extrabold text-lg text-white">Get Direct Eligibility & Seat Matrix</h3>
-        </div>
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-semibold">
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          Direct Support
-        </span>
+      <div className="pb-2">
+        <p className="text-[11px] font-extrabold tracking-[0.14em] uppercase text-[#057A55]">
+          Request a Counselling Call
+        </p>
+        <h3 className="font-extrabold text-xl sm:text-2xl text-[#111827] mt-1">
+          Tell us a little about your plans.
+        </h3>
       </div>
 
       {isSubmitted ? (
-        <div className="p-6 rounded-2xl bg-white/15 border border-white/20 text-center space-y-3 animate-in fade-in duration-300">
-          <div className="w-12 h-12 rounded-full bg-emerald-500/20 border border-emerald-400 text-emerald-300 mx-auto flex items-center justify-center">
+        <div className="p-6 rounded-2xl bg-[#ECFDF5] border border-emerald-200 text-center space-y-3">
+          <div className="w-12 h-12 rounded-full bg-[#057A55] text-white mx-auto flex items-center justify-center">
             <CheckCircle2 className="w-6 h-6" />
           </div>
-          <h4 className="font-bold text-base text-white">Request Received Successfully!</h4>
-          <p className="text-xs text-slate-200">
-            A senior medical admissions advisor will contact you on <strong>+91 {formData.phone}</strong> within 15 minutes with the itemized fee structure and eligibility report.
+          <h4 className="font-bold text-base text-[#111827]">Request Received</h4>
+          <p className="text-xs text-slate-600">
+            Our admissions counselor will contact you on <strong>+91 {formData.phone}</strong> shortly with the itemized fee structure and eligibility report.
           </p>
           <div className="pt-2">
             <a
               href={waUrl}
-              target="_blank"
+              target={isWaPlaceholder ? "_self" : "_blank"}
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold transition-all shadow-md"
+              className="inline-flex items-center justify-center gap-2 w-full py-3 bg-[#057A55] hover:bg-[#046C4E] text-white rounded-full text-xs font-bold transition-all"
             >
               <MessageCircle className="w-4 h-4" />
-              <span>Connect on WhatsApp Instantly</span>
+              <span>Connect on WhatsApp</span>
             </a>
           </div>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="space-y-3.5">
+        <form onSubmit={handleSubmit} className="space-y-4">
           {/* Honeypot field for bot protection */}
           <input
             type="text"
@@ -128,50 +124,51 @@ export function HeroQuickForm({ onOpenLeadModal }) {
             autoComplete="off"
           />
 
-          {/* 1. Student Full Name */}
-          <div>
-            <label className="block text-xs font-bold text-slate-200 mb-1">
-              Student Full Name <span className="text-rose-400">*</span>
-            </label>
-            <input
-              type="text"
-              name="name"
-              required
-              value={formData.name}
-              onChange={handleChange}
-              placeholder="e.g. Rahul Sharma"
-              className="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-white/25 text-white placeholder-slate-300 text-xs sm:text-sm focus:outline-hidden focus:ring-2 focus:ring-rose-400/80 focus:bg-white/20 transition-all"
-            />
-          </div>
-
-          {/* 2. Mobile Number (+91 format & OTP-ready) */}
-          <div>
-            <label className="block text-xs font-bold text-slate-200 mb-1">
-              WhatsApp / Mobile Number <span className="text-rose-400">*</span>
-            </label>
-            <div className="relative flex rounded-xl border border-white/25 bg-white/10 focus-within:ring-2 focus-within:ring-rose-400/80 focus-within:bg-white/20 transition-all overflow-hidden">
-              <span className="inline-flex items-center px-3 text-xs font-bold text-slate-200 border-r border-white/20 bg-white/5">
-                +91
-              </span>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {/* 1. Student Full Name */}
+            <div>
+              <label className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">
+                Student Name <span className="text-rose-500">*</span>
+              </label>
               <input
-                type="tel"
-                name="phone"
+                type="text"
+                name="name"
                 required
-                maxLength="10"
-                value={formData.phone}
+                value={formData.name}
                 onChange={handleChange}
-                onBlur={handlePhoneBlur}
-                placeholder="10-digit mobile number"
-                className="w-full px-3 py-2.5 bg-transparent text-white placeholder-slate-300 text-xs sm:text-sm focus:outline-hidden"
+                placeholder="Your full name"
+                className="w-full px-4 py-2.5 rounded-xl bg-[#F4F7F5] border border-slate-200 text-[#111827] placeholder-slate-400 text-xs sm:text-sm focus:outline-hidden focus:ring-2 focus:ring-[#057A55] focus:bg-white transition-all"
               />
+            </div>
+
+            {/* 2. Mobile Number (+91 format) */}
+            <div>
+              <label className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">
+                WhatsApp Number <span className="text-rose-500">*</span>
+              </label>
+              <div className="relative flex rounded-xl border border-slate-200 bg-[#F4F7F5] focus-within:ring-2 focus-within:ring-[#057A55] focus-within:bg-white transition-all overflow-hidden">
+                <span className="inline-flex items-center px-3 text-xs font-bold text-slate-600 border-r border-slate-200">
+                  +91
+                </span>
+                <input
+                  type="tel"
+                  name="phone"
+                  required
+                  maxLength="10"
+                  value={formData.phone}
+                  onChange={handleChange}
+                  onBlur={handlePhoneBlur}
+                  placeholder="10-digit mobile number"
+                  className="w-full px-3 py-2.5 bg-transparent text-[#111827] placeholder-slate-400 text-xs sm:text-sm focus:outline-hidden"
+                />
+              </div>
             </div>
           </div>
 
-          {/* Optional OTP-ready verification indicator */}
           {showOtpField && (
-            <div className="flex items-center justify-between text-[11px] text-slate-300 px-1">
+            <div className="flex items-center justify-between text-[11px] text-slate-500 px-1">
               <span>Mobile verification ready</span>
-              <span className="text-emerald-300 font-semibold flex items-center gap-1">
+              <span className="text-[#057A55] font-semibold flex items-center gap-1">
                 <CheckCircle2 className="w-3 h-3" /> Valid Indian Format
               </span>
             </div>
@@ -179,21 +176,21 @@ export function HeroQuickForm({ onOpenLeadModal }) {
 
           {/* 3. NEET Score / Status */}
           <div>
-            <label className="block text-xs font-bold text-slate-200 mb-1">
-              NEET Score (or Expected)
+            <label className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">
+              NEET Score (Optional)
             </label>
             <input
               type="text"
               name="neetScore"
               value={formData.neetScore}
               onChange={handleChange}
-              placeholder="e.g. 350 / Appearing NEET 2026"
-              className="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-white/25 text-white placeholder-slate-300 text-xs sm:text-sm focus:outline-hidden focus:ring-2 focus:ring-rose-400/80 focus:bg-white/20 transition-all"
+              placeholder="Enter score / appearing year (e.g. 2027)"
+              className="w-full px-4 py-2.5 rounded-xl bg-[#F4F7F5] border border-slate-200 text-[#111827] placeholder-slate-400 text-xs sm:text-sm focus:outline-hidden focus:ring-2 focus:ring-[#057A55] focus:bg-white transition-all"
             />
           </div>
 
           {errorMessage && (
-            <p className="text-xs text-rose-300 bg-rose-900/40 p-2 rounded-lg border border-rose-500/30">
+            <p className="text-xs text-rose-700 bg-rose-50 p-2.5 rounded-xl border border-rose-200">
               {errorMessage}
             </p>
           )}
@@ -202,26 +199,24 @@ export function HeroQuickForm({ onOpenLeadModal }) {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full py-3.5 bg-[#9B193A] hover:bg-[#7E142F] text-white font-black text-xs sm:text-sm rounded-xl transition-all shadow-lg hover:shadow-rose-950/30 cursor-pointer flex items-center justify-center gap-2 active:scale-98 disabled:opacity-70"
+            className="w-full py-3.5 bg-[#057A55] hover:bg-[#046C4E] text-white font-extrabold text-xs sm:text-sm rounded-full transition-all shadow-sm cursor-pointer flex items-center justify-center gap-2 active:scale-[0.99] disabled:opacity-70"
           >
             {isSubmitting ? (
               <span>Verifying Eligibility...</span>
             ) : (
               <>
-                <Send className="w-4 h-4 text-white" />
-                <span>Get Free 2026 Seat & Fee Breakdown</span>
+                <span>Get Free 2027 Seat &amp; Fee Breakdown</span>
+                <Send className="w-3.5 h-3.5 text-white" />
               </>
             )}
           </button>
 
-          {/* Anxiety-Reduction Microcopy */}
-          <div className="flex items-center justify-center gap-1.5 text-[10px] text-slate-300 text-center">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-            <span>100% Free Guidance • No Hidden Fees • Zero Spam Policy</span>
-          </div>
-
-          {/* WhatsApp Direct Alternative Button */}
-          <div className="pt-2 border-t border-white/15">
+          {/* Anxiety-Reduction Microcopy & WhatsApp link */}
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-slate-500">
+            <span className="inline-flex items-center gap-1">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#057A55] shrink-0" />
+              <span>100% Free Guidance • Zero Spam</span>
+            </span>
             <a
               href={waUrl}
               target={isWaPlaceholder ? "_self" : "_blank"}
@@ -233,10 +228,9 @@ export function HeroQuickForm({ onOpenLeadModal }) {
                   onOpenLeadModal("Hero WhatsApp Alternative");
                 }
               }}
-              className="w-full py-2.5 bg-emerald-600/90 hover:bg-emerald-600 text-white font-bold text-xs rounded-xl transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer"
+              className="font-bold text-[#057A55] hover:underline"
             >
-              <MessageCircle className="w-4 h-4 text-white" />
-              <span>Or WhatsApp Senior Counsellor Directly</span>
+              WhatsApp directly →
             </a>
           </div>
         </form>
