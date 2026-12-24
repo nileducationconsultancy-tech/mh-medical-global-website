@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   MessageCircle,
   Phone,
@@ -132,6 +132,23 @@ export function LeadCaptureModal({ isOpen, onClose, initialTitle = "Book Free MB
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  const handleReset = () => {
+    setSubmitted(false);
+    onClose();
+  };
+
+  useEffect(() => {
+    if (!isOpen || typeof window === "undefined") return;
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setSubmitted(false);
+        onClose();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   const handleSubmit = async (e) => {
@@ -168,11 +185,6 @@ export function LeadCaptureModal({ isOpen, onClose, initialTitle = "Book Free MB
     setSubmitted(true);
   };
 
-  const handleReset = () => {
-    setSubmitted(false);
-    onClose();
-  };
-
   // User-facing heading (sanitizes internal button tracking labels like "Navbar...", "Mobile...", etc.)
   const getUserFacingTitle = () => {
     if (!initialTitle) return "Free MBBS Counsellor Session";
@@ -195,7 +207,12 @@ export function LeadCaptureModal({ isOpen, onClose, initialTitle = "Book Free MB
   const displayTitle = getUserFacingTitle();
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 backdrop-blur-xs p-3 sm:p-4 overflow-y-auto font-sans">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 backdrop-blur-xs p-3 sm:p-4 overflow-y-auto font-sans"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) handleReset();
+      }}
+    >
       <div className="relative bg-white w-full max-w-md sm:max-w-lg rounded-2xl sm:rounded-3xl shadow-2xl border border-slate-200/90 overflow-hidden animate-in fade-in zoom-in-95 duration-200 my-auto max-h-[92vh] flex flex-col">
         {/* ========================================================= */}
         {/* 1. TOP HEADER */}

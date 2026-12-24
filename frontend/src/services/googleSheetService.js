@@ -40,18 +40,18 @@ export const submitToGoogleSheet = async (leadData) => {
   
   const formattedData = {
     Timestamp: timestamp,
-    Name: leadData.name || "",
-    Phone: leadData.phone || leadData.whatsapp || "",
-    Email: leadData.email || "",
-    City_State: leadData.city || leadData.state || "",
-    NEET_Status: leadData.neetStatus || (leadData.neetScore ? "Qualified" : "Appearing 2026"),
-    NEET_Score: leadData.neetScore || "",
-    PCB_Percentage: leadData.pcbPercentage || "",
-    Preferred_University: leadData.preferredUniversity ?? "Tashkent Medical Academy",
-    Budget_Range: leadData.budget || leadData.budgetRange || "₹20L - ₹25L",
-    Source_Page: leadData.sourcePage || (typeof window !== "undefined" ? window.location.pathname : ""),
-    Source_CTA: leadData.source || leadData.sourceCta || "Website Form",
-    Message_Notes: leadData.message || leadData.initialNote || leadData.notes || ""
+    Name: leadData.name || leadData.Name || "",
+    Phone: leadData.phone || leadData.Phone || leadData.whatsapp || "",
+    Email: leadData.email || leadData.Email || "",
+    City_State: leadData.city || leadData.state || leadData.City_State || "",
+    NEET_Status: leadData.neetStatus || leadData.NEET_Status || (leadData.neetScore ? "Qualified" : "Appearing 2026"),
+    NEET_Score: leadData.neetScore || leadData.NEETScore || leadData.NEET_Score || "",
+    PCB_Percentage: leadData.pcbPercentage || leadData.PCB_Percentage || "",
+    Preferred_University: leadData.preferredUniversity ?? leadData.Preferred_University ?? "Tashkent Medical Academy",
+    Budget_Range: leadData.budget || leadData.budgetRange || leadData.Budget_Range || "₹20L - ₹25L",
+    Source_Page: leadData.sourcePage || leadData.Source_Page || (typeof window !== "undefined" ? window.location.pathname : ""),
+    Source_CTA: leadData.source || leadData.Source || leadData.sourceCta || "Website Form",
+    Message_Notes: leadData.message || leadData.initialNote || leadData.notes || leadData.Notes || ""
   };
 
   // 1. Mirror lead locally in CRM store
@@ -114,7 +114,7 @@ export const submitToGoogleSheet = async (leadData) => {
       method: "POST",
       mode: "no-cors",
       headers: {
-        "Content-Type": "application/json"
+        "Content-Type": "text/plain;charset=utf-8"
       },
       body: JSON.stringify(formattedData)
     });

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { BrowserRouter, StaticRouter, Routes, Route, useLocation } from "react-router-dom";
 import { Navbar } from "./components/layout/Navbar";
 import { Footer } from "./components/layout/Footer";
@@ -41,6 +41,48 @@ function ScrollToTop() {
   return null;
 }
 
+const GLOBAL_POPUP_SESSION_KEY = "mh_global_lead_popup_shown";
+
+// Automatically opens the global lead capture popup once per session when a visitor opens the website
+function GlobalAutoLeadPopup({ isLeadModalOpen, onOpenLeadModal }) {
+  const location = useLocation();
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (location?.pathname?.startsWith("/admin")) return;
+    if (isLeadModalOpen) {
+      try {
+        sessionStorage.setItem(GLOBAL_POPUP_SESSION_KEY, "1");
+      } catch {
+        // Ignore storage errors in restricted browsing modes
+      }
+      return;
+    }
+
+    let alreadyShown = false;
+    try {
+      alreadyShown = sessionStorage.getItem(GLOBAL_POPUP_SESSION_KEY) === "1";
+    } catch {
+      alreadyShown = false;
+    }
+
+    if (alreadyShown) return;
+
+    const timer = window.setTimeout(() => {
+      try {
+        sessionStorage.setItem(GLOBAL_POPUP_SESSION_KEY, "1");
+      } catch {
+        // Ignore storage errors in restricted browsing modes
+      }
+      onOpenLeadModal("Book Free MBBS Counselling (Welcome Popup)");
+    }, 1200);
+
+    return () => window.clearTimeout(timer);
+  }, [location?.pathname, isLeadModalOpen, onOpenLeadModal]);
+
+  return null;
+}
+
 export default function App({ url }) {
   const [isLeadModalOpen, setIsLeadModalOpen] = useState(false);
   const [modalTitle, setModalTitle] = useState("Book Free MBBS Counselling");
@@ -57,6 +99,10 @@ export default function App({ url }) {
   const appContent = (
     <div className="min-h-screen flex flex-col overflow-x-hidden bg-[#F7FAF9] text-[#141A18] font-sans selection:bg-[#0A7866] selection:text-white">
       <ScrollToTop />
+      <GlobalAutoLeadPopup
+        isLeadModalOpen={isLeadModalOpen}
+        onOpenLeadModal={handleOpenLeadModal}
+      />
       <Navbar onOpenLeadModal={handleOpenLeadModal} />
 
       <main className="flex-1 w-full min-w-0">
