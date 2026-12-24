@@ -66,13 +66,16 @@
    - Hostel Fee: $1,000 USD / year
    - URL: https://www.mhglobalmedical.in/universities/uzbekistan/central-asian-university
 
-7. International University of Turkic States (IUTS), Tashkent
+7. International University of Turkic States (IUTS / IUTS College), Tashkent
+   - Aliases: IUTS College, IUTS Medical College Uzbekistan, Turkiy davlatlar xalqaro universiteti (TDXU)
    - Type: Non-Governmental International University (Est. 2025 by Presidential Decree PQ-24)
    - Direct Tie-up: MH Global Medical is the direct institutional admission assistance partner
+   - Course: 6-Year MBBS / General Medicine (MD Physician) — 54 months academic + 12 months clinical internship
    - Tuition Fee: ~$3,500 – $4,200 USD / year (6-Yr Tuition: ~₹17.7L – ₹21.3L)
-   - Hostel Fee: ~$600 – $800 USD / year
-   - Location: Tashkent (Uchtepa District), Uzbekistan
-   - Medium: 100% English Medium
+   - Hostel & Mess Fee: Hostel ~$600 – $800 USD / year; Indian Mess ~$1,000 – $1,200 USD / year
+   - Eligibility: 10+2 PCB (50% General / 40% Reserved) + Mandatory NEET-UG Qualified
+   - Location: Kichik halqa avtomobil yo'li street 3/3A, Uchtepa District, Tashkent, Uzbekistan
+   - Medium: English, Turkish & Uzbek (confirm English-medium MBBS track in admission letter)
    - Canonical URL: https://www.mhglobalmedical.in/universities/international-university-of-turkic-states-uzbekistan
 
 ## Primary Navigation & Interactive Tools

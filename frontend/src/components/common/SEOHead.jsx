@@ -7,6 +7,8 @@ export default function SEOHead({
   description = "Study MBBS in Uzbekistan at NMC-compliant government medical universities. 100% English medium, 6-year budget from ₹20 Lakhs total. Calculate your fees now!",
   canonicalUrl = siteConfig.siteUrl,
   robots = "index, follow",
+  keywords = "",
+  geo = null,
   schema = null,
   ogImage = `${siteConfig.siteUrl}/mh-medical-logo.png`,
   ogType = "website"
@@ -28,6 +30,8 @@ export default function SEOHead({
     headContext.description = description;
     headContext.canonicalUrl = cleanCanonical;
     headContext.robots = robots;
+    headContext.keywords = keywords;
+    headContext.geo = geo;
     headContext.og = {
       title,
       description,
@@ -114,6 +118,35 @@ export default function SEOHead({
     setTwitterMeta("twitter:description", description);
     setTwitterMeta("twitter:image", ogImage);
 
+    // Meta Keywords (optional)
+    if (keywords) {
+      let metaKeywords = document.querySelector('meta[name="keywords"]');
+      if (!metaKeywords) {
+        metaKeywords = document.createElement("meta");
+        metaKeywords.name = "keywords";
+        document.head.appendChild(metaKeywords);
+      }
+      metaKeywords.content = keywords;
+    }
+
+    // GEO Meta Tags (optional)
+    const setNamedMeta = (name, content) => {
+      if (!content) return;
+      let tag = document.querySelector(`meta[name="${name}"]`);
+      if (!tag) {
+        tag = document.createElement("meta");
+        tag.name = name;
+        document.head.appendChild(tag);
+      }
+      tag.content = content;
+    };
+    if (geo) {
+      setNamedMeta("geo.region", geo.region);
+      setNamedMeta("geo.placename", geo.placename);
+      setNamedMeta("geo.position", geo.position);
+      setNamedMeta("ICBM", geo.position ? geo.position.replace(";", ", ") : "");
+    }
+
     // Dynamic JSON-LD Schema
     let scriptTag = document.querySelector("#page-jsonld-schema");
     if (schema) {
@@ -128,7 +161,7 @@ export default function SEOHead({
     } else if (scriptTag) {
       scriptTag.remove();
     }
-  }, [title, description, cleanCanonical, robots, schema, ogImage, ogType]);
+  }, [title, description, cleanCanonical, robots, keywords, geo, schema, ogImage, ogType]);
 
   return null;
 }

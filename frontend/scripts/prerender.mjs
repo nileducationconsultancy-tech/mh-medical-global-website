@@ -81,6 +81,21 @@ async function prerender() {
         html = html.replace(/<meta\s+name="description"\s+content="[\s\S]*?"\s*\/?>/, `<meta name="description" content="${headState.description.replace(/"/g, '&quot;')}" />`);
       }
 
+      // Meta Keywords
+      if (headState.keywords) {
+        html = html.replace(/<meta\s+name="keywords"\s+content="[\s\S]*?"\s*\/?>/, `<meta name="keywords" content="${headState.keywords.replace(/"/g, '&quot;')}" />`);
+      }
+
+      // GEO Meta Tags
+      if (headState.geo) {
+        if (headState.geo.region) headTags.push(`<meta name="geo.region" content="${headState.geo.region}" />`);
+        if (headState.geo.placename) headTags.push(`<meta name="geo.placename" content="${headState.geo.placename}" />`);
+        if (headState.geo.position) {
+          headTags.push(`<meta name="geo.position" content="${headState.geo.position}" />`);
+          headTags.push(`<meta name="ICBM" content="${headState.geo.position.replace(';', ', ')}" />`);
+        }
+      }
+
       // Meta Robots
       if (headState.robots) {
         headTags.push(`<meta name="robots" content="${headState.robots}" />`);

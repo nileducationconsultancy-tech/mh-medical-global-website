@@ -181,27 +181,75 @@ export function IutsUniversityPage({ onOpenLeadModal }) {
       "@id": `${canonicalUrl}#university`,
       "name": "International University of Turkic States (IUTS)",
       "alternateName": [
+        "IUTS College",
+        "IUTS Medical College Uzbekistan",
+        "International University of Turkic States Tashkent",
         "Turkiy davlatlar xalqaro universiteti",
         "TDXU",
         "IUTS Uzbekistan",
         "IUTS Tashkent"
       ],
       "url": "https://iuts.org.uz",
+      "sameAs": [
+        "https://iuts.org.uz",
+        "https://iuts.org.uz/eng"
+      ],
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "Kichik halqa avtomobil yo'li street 3/3A, Uchtepa District",
         "addressLocality": "Tashkent",
-        "addressCountry": "Uzbekistan"
+        "addressRegion": "Tashkent",
+        "addressCountry": "UZ"
       },
-      "description": "International university in Tashkent, Uzbekistan, established under Presidential Decree No. PQ-24 on January 24, 2025 in collaboration with the Council of Higher Education of Türkiye (YÖK). Delivering dual-credential medical education including 6-year General Medicine (MBBS equivalent) in 100% English.",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 41.2995,
+        "longitude": 69.2401
+      },
+      "areaServed": ["IN", "UZ"],
+      "description": "International University of Turkic States (IUTS College) in Tashkent, Uzbekistan, established under Presidential Decree No. PQ-24 on January 24, 2025 in collaboration with the Council of Higher Education of Türkiye (YÖK). Offers 6-year MBBS / General Medicine (MD Physician) in English for Indian and international students.",
       "foundingDate": "2025-01-24"
+    },
+    {
+      "@type": "Course",
+      "@id": `${canonicalUrl}#mbbs-course`,
+      "name": "MBBS in Uzbekistan (General Medicine / MD Physician) at IUTS",
+      "description": "6-year undergraduate General Medicine (MBBS equivalent) degree at International University of Turkic States (IUTS), Tashkent, Uzbekistan, including 54 months academic study and 12 months clinical internship.",
+      "provider": {
+        "@id": `${canonicalUrl}#university`
+      },
+      "courseMode": "full-time",
+      "timeRequired": "P6Y",
+      "inLanguage": "en",
+      "educationalCredentialAwarded": "MD Physician (MBBS Equivalent)",
+      "offers": {
+        "@type": "Offer",
+        "category": "Tuition Fee",
+        "priceCurrency": "USD",
+        "price": "3500",
+        "availability": "https://schema.org/InStock",
+        "url": canonicalUrl
+      }
     },
     {
       "@type": "WebPage",
       "@id": canonicalUrl,
       "url": canonicalUrl,
-      "name": "Study MBBS at International University of Turkic States (IUTS), Uzbekistan",
-      "description": "Explore MBBS admission opportunities at International University of Turkic States (IUTS), Uzbekistan. Get university details, eligibility and admission guidance from MH Global Medical.",
+      "inLanguage": "en-IN",
+      "datePublished": "2026-01-15",
+      "dateModified": "2026-12-24",
+      "name": "IUTS College Uzbekistan MBBS 2027: Fees, Admission & Details",
+      "description": "Study MBBS in Uzbekistan at International University of Turkic States (IUTS College), Tashkent. Check 2027 MBBS college fees ($3,500–$4,200/yr), NEET eligibility, hostel & NMC rules.",
+      "mainEntity": {
+        "@id": `${canonicalUrl}#university`
+      },
+      "about": {
+        "@id": `${canonicalUrl}#mbbs-course`
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": ["h1", "#iuts-ai-summary", "#faq"]
+      },
       "breadcrumb": {
         "@type": "BreadcrumbList",
         "itemListElement": [
@@ -261,10 +309,16 @@ export function IutsUniversityPage({ onOpenLeadModal }) {
     <div className="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-[#057A55] selection:text-white">
       {/* 0. SEO HEAD META & STRUCTURED DATA */}
       <SEOHead
-        title="IUTS Uzbekistan MBBS Admission 2027 | MH Global Medical"
-        description="Explore MBBS admission opportunities at International University of Turkic States (IUTS), Uzbekistan. Get university details, eligibility and admission guidance from MH Global Medical."
+        title="IUTS College Uzbekistan MBBS 2027: Fees, Admission & Details | MH Global Medical"
+        description="Study MBBS in Uzbekistan at International University of Turkic States (IUTS College), Tashkent. Check 2027 MBBS college fees ($3,500–$4,200/yr), NEET eligibility, hostel & NMC rules."
+        keywords="IUTS college, IUTS university Uzbekistan, International University of Turkic States Uzbekistan, MBBS in Uzbekistan, MBBS in Uzbekistan 2027, IUTS Tashkent MBBS fees, Uzbekistan MBBS college details, IUTS medical college admission"
         canonicalUrl={canonicalUrl}
-        robots="index, follow"
+        robots="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+        geo={{
+          region: "UZ-TK",
+          placename: "Tashkent, Uzbekistan",
+          position: "41.2995;69.2401"
+        }}
         schema={pageSchema}
         ogType="article"
       />
@@ -409,6 +463,40 @@ export function IutsUniversityPage({ onOpenLeadModal }) {
                     </span>
                   </div>
                 </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================
+          AI & SEARCH QUICK FACTS SUMMARY (GEO / AI SEO)
+         ======================================================== */}
+      <section id="iuts-ai-summary" className="py-6 bg-[#F7FAF9] border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-white rounded-2xl border border-[#CFE5DF] p-5 sm:p-6 shadow-2xs">
+            <p className="text-xs font-extrabold uppercase tracking-wider text-[#046C4E] mb-2">
+              IUTS College Uzbekistan — MBBS Key Details (2026–2027)
+            </p>
+            <p className="text-xs sm:text-sm text-slate-700 leading-relaxed mb-4">
+              <strong>International University of Turkic States (IUTS College)</strong> is a medical and multidisciplinary university in <strong>Tashkent, Uzbekistan</strong>, established under Presidential Decree PQ-24 (2025). For Indian students searching for <strong>MBBS in Uzbekistan</strong>, IUTS offers a <strong>6-year General Medicine (MD Physician / MBBS)</strong> program with estimated tuition of <strong>$3,500–$4,200 USD/year</strong>, NEET-UG mandatory eligibility, and direct admission assistance through <strong>MH Global Medical</strong>.
+            </p>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+              <div className="bg-[#F8FAFC] rounded-xl p-3 border border-slate-200/80">
+                <span className="block text-[11px] font-bold text-slate-500">University / College</span>
+                <span className="font-extrabold text-[#0B2C5A]">IUTS, Tashkent</span>
+              </div>
+              <div className="bg-[#F8FAFC] rounded-xl p-3 border border-slate-200/80">
+                <span className="block text-[11px] font-bold text-slate-500">Course &amp; Duration</span>
+                <span className="font-extrabold text-[#0B2C5A]">6-Year MBBS (MD)</span>
+              </div>
+              <div className="bg-[#F8FAFC] rounded-xl p-3 border border-slate-200/80">
+                <span className="block text-[11px] font-bold text-slate-500">Est. Tuition Fee</span>
+                <span className="font-extrabold text-[#046C4E]">$3,500 – $4,200 / yr</span>
+              </div>
+              <div className="bg-[#F8FAFC] rounded-xl p-3 border border-slate-200/80">
+                <span className="block text-[11px] font-bold text-slate-500">Eligibility</span>
+                <span className="font-extrabold text-[#0B2C5A]">50% PCB + NEET-UG</span>
               </div>
             </div>
           </div>
